@@ -1,3 +1,4 @@
+// throwaway: CI path filter test, do not merge
 // Shared pieces of the windows: DPI scaling, child controls, text formatting and the small dialogs. Everything shown
 // comes from the core (core.h) already decoded; nothing here parses mail data.
 #pragma once
