@@ -104,3 +104,5 @@ A step run alone sees only what it seeds itself, not what the steps before it le
   `linux/src/e2e.rs`. `PE_E2E_SMOKE=1` runs the smoke pass (reading, writing and sending, a conversation, Preferences)
   and `PE_E2E_PART=<n>` one of the parts CI runs in parallel, each from a fresh start: a step that begins a part
   (`PART_STARTS`) seeds what it needs itself.
+
+A throwaway line to try the path filters on a docs-only change.
