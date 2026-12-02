@@ -1,3 +1,4 @@
+// throwaway: CI path filter test, do not merge
 //! JavaScript regular expressions on the `regex` crate, shared by the ports of JavaScript
 //! libraries (pe-content, pe-bounce) so their patterns can be kept as the original writes them.
 //!
