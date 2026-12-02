@@ -611,3 +611,5 @@ mod tests {
         regex(r"^\s*(?=a)a", "");
     }
 }
+
+fn  badly_formatted( ) {}
