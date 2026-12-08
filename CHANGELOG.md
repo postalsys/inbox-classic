@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.29.1](https://github.com/postalsys/inbox-classic/compare/v0.29.0...v0.29.1) (2026-12-08)
+
+
+### Bug Fixes
+
+* **scripts:** leave mac/.build out of the copy to the build machine ([a12ef7d](https://github.com/postalsys/inbox-classic/commit/a12ef7ddf6cd62654e76f7c300c139355f9236cd))
+* **scripts:** the copy to the build machine leaves out the Mac's build output ([aa6b280](https://github.com/postalsys/inbox-classic/commit/aa6b280eac4875f907daf73c0441f07ad6f9b0c5))
+
 ## [0.29.0](https://github.com/postalsys/inbox-classic/compare/v0.28.1...v0.29.0) (2026-12-08)
 
 
