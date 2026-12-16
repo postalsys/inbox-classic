@@ -19,7 +19,7 @@ fn summary() -> String {
 
 /// Compiles pe-content's patterns ahead of the first message shown, which would otherwise wait for them
 pub(crate) fn warm_up() {
-    crate::content_thread::run(|| {
+    crate::content_thread::run(crate::content_thread::Lane::Now, || {
         let content = MessageContent {
             text: Some("Hi\n\nOn Mon, Oct 6, 2025 at 10:00 AM Ann <ann@example.com> wrote:\n> x\n"),
             ..Default::default()
@@ -79,7 +79,7 @@ pub(crate) fn analysis(message: &Message, text: Option<&str>, html: Option<&str>
     let (text, html) = (text.map(str::to_string), html.map(str::to_string));
     let (subject, in_reply_to) = (message.subject.clone(), message.in_reply_to.clone());
     // on the analysis thread, whose patterns' automata are built once ([`crate::content_thread`])
-    crate::content_thread::run(move || {
+    crate::content_thread::run(crate::content_thread::Lane::Now, move || {
         let content = MessageContent {
             text: text.as_deref(),
             html: html.as_deref(),
