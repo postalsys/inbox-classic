@@ -19,11 +19,13 @@ fn summary() -> String {
 
 /// Compiles pe-content's patterns ahead of the first message shown, which would otherwise wait for them
 pub(crate) fn warm_up() {
-    let content = MessageContent {
-        text: Some("Hi\n\nOn Mon, Oct 6, 2025 at 10:00 AM Ann <ann@example.com> wrote:\n> x\n"),
-        ..Default::default()
-    };
-    let _ = std::panic::catch_unwind(|| pe_content::analyze(&content, &AnalyzeOptions::default()));
+    crate::content_thread::run(|| {
+        let content = MessageContent {
+            text: Some("Hi\n\nOn Mon, Oct 6, 2025 at 10:00 AM Ann <ann@example.com> wrote:\n> x\n"),
+            ..Default::default()
+        };
+        let _ = pe_content::analyze(&content, &AnalyzeOptions::default());
+    });
 }
 
 /// The body of `message` for the preview, as HTML (not yet sanitized), its history folded
@@ -74,18 +76,22 @@ fn key_of(message: &Message, representation: Representation, shown: &str) -> u64
 pub(crate) fn analysis(message: &Message, text: Option<&str>, html: Option<&str>) -> Option<pe_content::AnalyzeResult> {
     let from = text_addresses(message.from.as_slice());
     let references = message.reference_ids();
-    let content = MessageContent {
-        text,
-        html,
-        subject: message.subject.as_deref(),
-        from: Some(from.as_str()).filter(|f| !f.is_empty()),
-        in_reply_to: message.in_reply_to.as_deref(),
-        references: references.iter().map(String::as_str).collect(),
-        ..Default::default()
-    };
-    std::panic::catch_unwind(|| pe_content::analyze(&content, &AnalyzeOptions::default()))
-        .ok()?
-        .ok()
+    let (text, html) = (text.map(str::to_string), html.map(str::to_string));
+    let (subject, in_reply_to) = (message.subject.clone(), message.in_reply_to.clone());
+    // on the analysis thread, whose patterns' automata are built once ([`crate::content_thread`])
+    crate::content_thread::run(move || {
+        let content = MessageContent {
+            text: text.as_deref(),
+            html: html.as_deref(),
+            subject: subject.as_deref(),
+            from: Some(from.as_str()).filter(|f| !f.is_empty()),
+            in_reply_to: in_reply_to.as_deref(),
+            references: references.iter().map(String::as_str).collect(),
+            ..Default::default()
+        };
+        pe_content::analyze(&content, &AnalyzeOptions::default()).ok()
+    })
+    .flatten()
 }
 
 /// Every segment of an analysis, the hidden ones too, in the order of the body

@@ -165,10 +165,17 @@ pub fn regex(source: &str, flags: &str) -> Regex {
     }
 }
 
+/// The most memory the lazy automaton of one pattern keeps for each thread that matched with it, for as long as the
+/// program runs. A larger cache is barely faster on mail's lines: pe-content's patterns, a run of up to 200 of any
+/// character before a word (`.{3,200}?\bwrote`), grew theirs to one or two megabytes each, some 60 MB for a thread
+/// that read a few thousand messages. Past the limit the automaton starts again, or the pattern is matched without
+/// one.
+const DFA_CACHE: usize = 512 << 10;
+
 fn build(pattern: &str) -> Result<Regex, String> {
     RegexBuilder::new(pattern)
         .size_limit(64 << 20)
-        .dfa_size_limit(16 << 20)
+        .dfa_size_limit(DFA_CACHE)
         .build()
         .map_err(|err| err.to_string())
 }

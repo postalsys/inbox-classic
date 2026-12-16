@@ -106,6 +106,9 @@ pub struct Generation {
     changes: u64,
 }
 
+/// The most bytes the write-ahead log's file keeps once it has been checkpointed and starts again
+const WAL_LIMIT: i64 = 32 << 20;
+
 impl Store {
     /// Opens the store at `path`, creating it or bringing its schema up to date
     pub fn open(path: impl AsRef<Path>) -> Result<Store> {
@@ -122,6 +125,10 @@ impl Store {
         db.pragma_update(None, "journal_mode", "WAL")?;
         db.pragma_update(None, "foreign_keys", true)?;
         db.pragma_update(None, "synchronous", "NORMAL")?;
+        // the write-ahead log is used again from its start after each checkpoint, but its file stays as large as it
+        // ever grew (a reader that holds an old snapshot through a large download lets it grow, to a gigabyte on a
+        // big mailbox): cut back to this when it starts again
+        db.pragma_update(None, "journal_size_limit", WAL_LIMIT)?;
         db.busy_timeout(std::time::Duration::from_secs(5))?;
         static OPENED: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
         let id = OPENED.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
@@ -290,6 +297,47 @@ mod tests {
         let store = Store::open(&path).unwrap();
         assert_eq!(store.accounts().unwrap().len(), 1);
         drop(store);
+        std::fs::remove_dir_all(&dir).unwrap();
+    }
+
+    /// A write-ahead log that grew behind a reader is cut back once it starts again, rather than staying as large
+    #[test]
+    fn the_write_ahead_log_shrinks_after_it_grew() {
+        let dir = std::env::temp_dir().join(format!("pe-store-wal-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let path = dir.join("store.db");
+        let wal = dir.join("store.db-wal");
+        let store = Store::open(&path).unwrap();
+        let reader = Store::open(&path).unwrap();
+        // a reader on an old snapshot: no checkpoint can start the log again under it
+        reader.db.execute_batch("BEGIN").unwrap();
+        reader.accounts().unwrap();
+        let value = "x".repeat(32 * 1024);
+        for i in 0..2_000 {
+            store
+                .db
+                .execute(
+                    "INSERT OR REPLACE INTO settings (key, value) VALUES (?1, ?2)",
+                    rusqlite::params![format!("test.{i}"), value],
+                )
+                .unwrap();
+        }
+        let grown = std::fs::metadata(&wal).unwrap().len();
+        assert!(grown > 2 * WAL_LIMIT as u64, "the log grew behind the reader: {grown}");
+        reader.db.execute_batch("COMMIT").unwrap();
+        // the next commits checkpoint it (its pages past the automatic checkpoint's) and start it again
+        for i in 0..2 {
+            store
+                .db
+                .execute(
+                    "INSERT OR REPLACE INTO settings (key, value) VALUES ('test.after', ?1)",
+                    [i],
+                )
+                .unwrap();
+        }
+        let after = std::fs::metadata(&wal).unwrap().len();
+        assert!(after <= WAL_LIMIT as u64, "{grown} bytes then {after}");
+        drop((store, reader));
         std::fs::remove_dir_all(&dir).unwrap();
     }
 

@@ -14,8 +14,9 @@ const READ: usize = 8 * 1024;
 /// The snippet of a message whose text (plain, or HTML as text) is `text`; empty when it has none
 pub(crate) fn of(text: &str) -> String {
     let head = head(text, READ);
-    let written = std::panic::catch_unwind(|| written(head))
-        .ok()
+    // on the analysis thread, whose patterns' automata are built once ([`crate::content_thread`]); a panic is caught
+    let owned = head.to_string();
+    let written = crate::content_thread::run(move || written(&owned))
         .flatten()
         .unwrap_or_default();
     let mut shown = clean(&written);
