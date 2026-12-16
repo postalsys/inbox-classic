@@ -22,6 +22,7 @@ pub mod card_pictures;
 mod compose;
 pub mod compose_keys;
 mod connections;
+mod content_thread;
 mod contentline;
 pub mod conversation;
 pub mod details;
