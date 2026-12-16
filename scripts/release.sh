@@ -27,7 +27,8 @@
 #            clean Fedora 44 and 45 containers and started, and after the release published to the dnf repository
 #            https://rpm.inboxclassic.com (scripts/dnf-repo.sh)
 # then writes hashes.txt signed with the release GPG key, uploads all of it to the draft release and publishes it,
-# and puts the Mac update (Sparkle's appcast.xml, signed with the update key in this Mac's keychain) on the homepage.
+# opens the pull request of the Windows installer to winget's package list (scripts/winget.sh), and puts the Mac
+# update (Sparkle's appcast.xml, signed with the update key in this Mac's keychain) on the homepage.
 #
 # Needs: SIGN_WIN_ACCOUNT and SIGN_WIN_PROFILE (and the keychain item of scripts/sign-win.sh), the Developer ID
 # certificate and the notarytool profile (scripts/mac-package.sh), Docker, gpg with the release key, rpmsign
@@ -306,7 +307,13 @@ if building linux; then
     ./scripts/dnf-repo.sh
     # Omarchy's package repository builds the release from its source on its own (an upstream watch on our GitHub
     # Releases, omacom-io/omarchy-pkgs pkgbuilds/inbox-classic); its bot's pull request is where to follow it
-    echo "Omarchy picks up ${TAG} at https://github.com/omacom-io/omarchy-pkgs/pulls?q=inbox-classic"
+    echo "Omarchy picks up ${TAG} at https://github.com/omacom/omarchy-pkgs/pulls?q=inbox-classic"
+fi
+
+# the Windows installer to winget's package list, where `winget upgrade` finds it; a failure here does not undo the
+# release, scripts/winget.sh can run again on its own
+if gh release view "$TAG" --repo "$REPO" --json assets --jq '.assets[].name' | grep -qx InboxClassic-Setup.exe; then
+    ./scripts/winget.sh || echo "winget: no pull request for ${TAG}; run scripts/winget.sh again" >&2
 fi
 
 # the Mac update: the appcast lists the DMG of the release, signed with the update key, with the release notes
