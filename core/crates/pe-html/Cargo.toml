@@ -9,6 +9,8 @@ publish.workspace = true
 [dependencies]
 pe-i18n.workspace = true
 ammonia.workspace = true
+# the version ammonia parses with
+html5ever = "0.40"
 base64.workspace = true
 getrandom.workspace = true
 pulldown-cmark = { version = "0.13", default-features = false, features = ["html"] }

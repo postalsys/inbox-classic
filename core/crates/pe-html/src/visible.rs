@@ -2,9 +2,8 @@
 //! pane draws invisibly. Mail can hide text from people (a `display:none` block, white on white, a font size of 0, the
 //! "preheader" squeezed to no height) that a plain text extraction would still hand an agent, so an attacker could
 //! show the user one thing and tell the agent another. Best effort: CSS is not evaluated in full, only the patterns
-//! that hide text in practice, in style attributes and in the top-level rules of style elements that name elements
-//! (`span { display: none }`; the sanitizer drops `class` and `id`, so rules that name those hide nothing in the
-//! reading pane either).
+//! that hide text in practice, in style attributes and in the rules of style elements that name elements, classes or
+//! ids (`span { display: none }`, `.preheader { font-size: 0 }`).
 
 use std::collections::HashSet;
 
@@ -15,10 +14,19 @@ pub fn visible_html(html: &str) -> String {
     without_hidden(&clean, &rules)
 }
 
-/// The elements that the top-level rules of the style elements hide, by name, `*` for all
+/// What the rules of the style elements hide: elements by name (`*` for all), and elements by their classes and id
 #[derive(Default)]
 struct HiddenRules {
     elements: HashSet<String>,
+    /// Each a compound selector's classes and id (`p.a.b#c`): an element with all of them is hidden
+    named: Vec<Named>,
+}
+
+/// The classes and id of a compound selector, as the sanitized markup writes them ([`crate::scope`])
+#[derive(Default)]
+struct Named {
+    classes: Vec<String>,
+    id: Option<String>,
 }
 
 impl HiddenRules {
@@ -38,52 +46,220 @@ impl HiddenRules {
         rules
     }
 
+    /// The rules that apply in the reading pane: at the top, nested in other rules, and in `@layer`, `@supports` and
+    /// `@media` for every screen (`screen`, `all`); a rule for other screens (`@media (max-width: 600px)`) or for
+    /// paper hides nothing here
     fn read_css(&mut self, css: &str) {
-        // rules inside @media and the like apply to other screens; only the top level counts
-        let mut depth = 0usize;
-        let mut selector_start = 0;
-        let mut in_at_rule = Vec::new();
-        let mut block_start = 0;
-        for (index, c) in css.char_indices() {
+        // the open blocks: a rule's selectors and its own declarations, or an at-rule's; whether they apply
+        let mut blocks: Vec<Block> = Vec::new();
+        // the text since the last `{`, `}` or `;`: a selector, an at-rule's prelude or a declaration
+        let mut pending = String::new();
+        for c in css.chars() {
             match c {
                 '{' => {
-                    let selector = css[selector_start..index].trim();
-                    in_at_rule.push(selector.starts_with('@'));
-                    depth += 1;
-                    block_start = index + 1;
+                    let applies = blocks.last().is_none_or(|block| block.applies);
+                    let prelude = std::mem::take(&mut pending);
+                    let prelude = prelude.trim();
+                    blocks.push(match prelude.strip_prefix('@') {
+                        Some(at_rule) => Block {
+                            selectors: None,
+                            applies: applies && at_rule_applies(at_rule),
+                            own: String::new(),
+                        },
+                        None => Block {
+                            selectors: Some(prelude.to_string()),
+                            applies,
+                            own: String::new(),
+                        },
+                    });
+                }
+                ';' => {
+                    if let Some(block) = blocks.last_mut() {
+                        block.own.push_str(&pending);
+                        block.own.push(';');
+                    }
+                    pending.clear();
                 }
                 '}' => {
-                    let at_rule = in_at_rule.pop().unwrap_or(false);
-                    if depth == 1 && !at_rule {
-                        let selectors = css[selector_start..block_start.saturating_sub(1)].trim();
-                        if hides(&css[block_start..index]) {
-                            self.add(selectors);
-                        }
+                    let Some(mut block) = blocks.pop() else {
+                        pending.clear();
+                        continue;
+                    };
+                    block.own.push_str(&pending);
+                    pending.clear();
+                    if let Some(selectors) = block.selectors.filter(|_| block.applies)
+                        && hides(&block.own)
+                    {
+                        self.add(&selectors);
                     }
-                    depth = depth.saturating_sub(1);
-                    selector_start = index + 1;
                 }
-                _ => {}
+                _ => pending.push(c),
             }
         }
     }
 
-    /// The selectors of a rule that hides: the ones that name an element alone (`span`, `*`), and the last element
-    /// of a descendant selector (`div span`), which hides it wherever it is, as the others may match too
+    /// The selectors of a rule that hides, by their last compound selector, which hides it wherever it is, as the
+    /// others may match too: an element alone (`span`, `div span`, `*`), or classes and an id (`.a`, `td.a.b`,
+    /// `#m .c`), what follows a colon left out (`.a:hover` as `.a`)
     fn add(&mut self, selectors: &str) {
         for selector in selectors.split(',') {
-            let Some(last) = selector.split_whitespace().last() else {
+            let Some(last) = last_compound(selector) else {
                 continue;
             };
             if last == "*" || last.chars().all(|c| c.is_ascii_alphanumeric()) {
                 self.elements.insert(last.to_ascii_lowercase());
+                continue;
+            }
+            let named = compound_names(last);
+            if !named.classes.is_empty() || named.id.is_some() {
+                self.named.push(named);
             }
         }
     }
 
     fn hidden(&self, name: &str, tag: &Tag) -> bool {
-        tag.attribute("style").is_some_and(hides) || self.elements.contains(name) || self.elements.contains("*")
+        if tag.attribute("style").is_some_and(hides) || self.elements.contains(name) || self.elements.contains("*") {
+            return true;
+        }
+        if self.named.is_empty() {
+            return false;
+        }
+        // as the selectors name them: the serializer's entities read
+        let classes = decoded(tag.attribute("class").unwrap_or_default());
+        let classes: Vec<&str> = classes.split_ascii_whitespace().collect();
+        let id = tag.attribute("id").map(decoded);
+        self.named.iter().any(|named| {
+            named.classes.iter().all(|class| classes.contains(&class.as_str()))
+                && named
+                    .id
+                    .as_ref()
+                    .is_none_or(|wanted| id.as_deref() == Some(wanted.as_str()))
+        })
     }
+}
+
+/// An attribute value as the sanitizer's serializer writes it, its entities read (`&amp;`, `&quot;`, `&nbsp;`, `&lt;`,
+/// `&gt;`, the only ones it writes)
+fn decoded(value: &str) -> String {
+    value
+        .replace("&quot;", "\"")
+        .replace("&nbsp;", "\u{a0}")
+        .replace("&lt;", "<")
+        .replace("&gt;", ">")
+        .replace("&amp;", "&")
+}
+
+/// A block of a style element being read
+struct Block {
+    /// A rule's selectors; None for an at-rule's block
+    selectors: Option<String>,
+    /// Whether its rules apply in the reading pane
+    applies: bool,
+    /// Its own declarations, without the rules nested in it
+    own: String,
+}
+
+/// Whether the rules in the block of an at-rule (its name and prelude, after the `@`) apply in the reading pane
+fn at_rule_applies(at_rule: &str) -> bool {
+    let at_rule = at_rule.to_ascii_lowercase();
+    let (name, prelude) = at_rule
+        .split_once(|c: char| c.is_whitespace() || c == '(')
+        .unwrap_or((&at_rule, ""));
+    match name {
+        "layer" | "supports" | "scope" => true,
+        // a query for every screen: `screen`, `all`, `only screen`, one of a list
+        "media" => prelude.split(',').any(|query| {
+            let words: Vec<&str> = query.split_whitespace().filter(|word| *word != "only").collect();
+            matches!(words.as_slice(), ["screen"] | ["all"])
+        }),
+        _ => false,
+    }
+}
+
+/// The last compound selector of a complex one (`td.a` of `div > td.a`): after its last combinator (a space, `>`,
+/// `+`, `~`) outside brackets and parentheses, the space that ends a hex escape (`.\\70 re`) no combinator
+fn last_compound(selector: &str) -> Option<&str> {
+    let selector = selector.trim();
+    let mut start = 0;
+    let mut nested = 0usize;
+    let mut chars = selector.char_indices().peekable();
+    while let Some((at, c)) = chars.next() {
+        match c {
+            '\\' => {
+                let mut hex = 0;
+                while hex < 6 && chars.peek().is_some_and(|(_, c)| c.is_ascii_hexdigit()) {
+                    chars.next();
+                    hex += 1;
+                }
+                if hex == 0 || chars.peek().is_some_and(|(_, c)| c.is_whitespace()) {
+                    chars.next();
+                }
+            }
+            '(' | '[' => nested += 1,
+            ')' | ']' => nested = nested.saturating_sub(1),
+            c if nested == 0 && (c.is_whitespace() || matches!(c, '>' | '+' | '~')) => start = at + c.len_utf8(),
+            _ => {}
+        }
+    }
+    let last = selector[start..].trim();
+    (!last.is_empty()).then_some(last)
+}
+
+/// The classes and id of a compound selector (`td.a.b#c:hover`), its escapes read; what is in brackets or in a
+/// pseudo-class's parentheses left out
+fn compound_names(compound: &str) -> Named {
+    let mut named = Named::default();
+    let mut chars = compound.chars().peekable();
+    let mut nested = 0usize;
+    while let Some(c) = chars.next() {
+        match c {
+            '(' | '[' => nested += 1,
+            ')' | ']' => nested = nested.saturating_sub(1),
+            '.' | '#' if nested == 0 => {
+                let name = css_name(&mut chars);
+                if name.is_empty() {
+                    continue;
+                }
+                if c == '.' {
+                    named.classes.push(name);
+                } else {
+                    named.id = Some(name);
+                }
+            }
+            _ => {}
+        }
+    }
+    named
+}
+
+/// A CSS name at the cursor, its escapes read (`\61` is `a`, `\:` is `:`)
+fn css_name(chars: &mut std::iter::Peekable<std::str::Chars>) -> String {
+    let mut name = String::new();
+    while let Some(&c) = chars.peek() {
+        if c.is_ascii_alphanumeric() || matches!(c, '-' | '_') || !c.is_ascii() {
+            name.push(c);
+            chars.next();
+        } else if c == '\\' {
+            chars.next();
+            let mut hex = String::new();
+            while hex.len() < 6 && chars.peek().is_some_and(char::is_ascii_hexdigit) {
+                hex.extend(chars.next());
+            }
+            if hex.is_empty() {
+                name.extend(chars.next());
+            } else {
+                // one white space after a hex escape is part of it
+                if chars.peek().is_some_and(|c| c.is_whitespace()) {
+                    chars.next();
+                }
+                let code = u32::from_str_radix(&hex, 16).unwrap_or(0xFFFD);
+                name.push(char::from_u32(code).filter(|c| *c != '\0').unwrap_or('\u{FFFD}'));
+            }
+        } else {
+            break;
+        }
+    }
+    name
 }
 
 /// Whether CSS declarations hide what they apply to
@@ -424,6 +600,40 @@ mod tests {
         }
     }
 
+    /// Classes and ids are the message's own names in the reading pane, so the rules that name them hide as there
+    #[test]
+    fn rules_of_classes_and_ids_hide() {
+        let cases = [
+            r#"<style>.pre{display:none}</style><div class="x pre">secret</div>"#,
+            r#"<style>#m{font-size:0}</style><span id="m">secret</span>"#,
+            r#"<style>td.a.b:hover , i{visibility:hidden}</style><p class="b a">secret</p>"#,
+            r#"<style>div > .\70 re{opacity:0}</style><p class="pre">secret</p>"#,
+            r#"<style>@media screen{.pre{display:none}}</style><p class="pre">secret</p>"#,
+            r#"<style>@layer x{@supports (display:grid){.pre{display:none}}}</style><p class="pre">secret</p>"#,
+            r#"<style>.o{color:red;.pre{display:none}}</style><p class="pre">secret</p>"#,
+            r#"<style>.a\26 b , #c\22 d{display:none}</style><p class="a&amp;b">secret</p><p id='c"d'>secret</p>"#,
+            r#"<style>.a\a0 b{display:none}</style><p class="a&nbsp;b">secret</p>"#,
+        ];
+        for html in cases {
+            let shown = text(&format!("<p>Hello</p>{html}<p>Bye</p>"));
+            assert!(shown.starts_with("Hello") && shown.ends_with("Bye"), "{html}: {shown}");
+            assert!(!shown.contains("secret"), "{html}: {shown}");
+        }
+        // the body's class is on a div around the message
+        let body = r#"<html><head><style>.pre{display:none}</style></head><body class="pre">secret</body></html>"#;
+        assert!(!text(body).contains("secret"), "{}", text(body));
+        let shown = [
+            r#"<style>.pre{display:none}</style><p class="pres">shown</p>"#,
+            r#"<style>.a.b{display:none}</style><p class="a">shown</p>"#,
+            r#"<style>@media print{.a{display:none}}</style><p class="a">shown</p>"#,
+            r#"<style>@media (max-width:600px){.a{display:none}}</style><p class="a">shown</p>"#,
+            r#"<style>.o{display:none;}.a{color:red}</style><p class="a">shown</p>"#,
+        ];
+        for html in shown {
+            assert!(text(html).ends_with("shown"), "{html}: {}", text(html));
+        }
+    }
+
     #[test]
     fn what_is_shown_stays() {
         // nested elements of the same name inside a hidden one end where it ends
@@ -434,7 +644,7 @@ mod tests {
         // a rule for another screen does not hide anything here
         assert_eq!(
             text(r#"<style>@media (max-width: 600px) { .desk { display: none } }</style><p class="desk">Desk</p>"#),
-            "@media (max-width: 600px) { .desk { display: none } } Desk"
+            "@media (max-width: 600px) { .msg-desk { display: none } } Desk"
         );
         // colors that differ, sizes that are readable, an empty style
         assert_eq!(
@@ -448,8 +658,6 @@ mod tests {
             text(r#"a<br>b <span style="display:none"><img src="x.png">c</span> d"#),
             "a b d"
         );
-        // class and id do not get through the sanitizer, so rules that name them hide nothing in the reading pane
-        assert!(text(r#"<style>.x { display: none }</style><p class="x">shown</p>"#).ends_with("shown"));
         // white on a dark background is read, and so is text of a color that differs enough from its page
         assert_eq!(
             text(r##"<table bgcolor="#003366"><tr><td><font color="white">Shown</font></td></tr></table>"##),

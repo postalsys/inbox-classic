@@ -148,10 +148,36 @@ fn look_with(body: &str, dark: bool) -> Look {
     if own_dark_styles(&lower) {
         return Look::Dark { adapt: false };
     }
-    if has_backgrounds(&lower) {
+    if has_backgrounds(&lower) || styles_dark_text(&lower) {
         return Look::Light;
     }
     Look::Dark { adapt: true }
+}
+
+/// Whether a style element of the markup gives text a color too dark for a dark window: the rules of its classes
+/// apply to the message's elements, which [`mark_dark_text`] can not see, so it is shown light, as designed
+fn styles_dark_text(lower: &str) -> bool {
+    lower.split("<style").skip(1).any(|rest| {
+        let css = rest.split("</style").next().unwrap_or("");
+        let mut at = 0;
+        while let Some(found) = css[at..].find("color") {
+            let start = at + found;
+            at = start + "color".len();
+            // `color`, not `background-color` or `border-color`
+            let before = css[..start].chars().next_back();
+            if before.is_some_and(|c| c.is_ascii_alphanumeric() || c == '-' || c == '_') {
+                continue;
+            }
+            let Some(value) = css[at..].trim_start().strip_prefix(':') else {
+                continue;
+            };
+            let end = value.find([';', '}', '!']).unwrap_or(value.len());
+            if is_dark(&value[..end]) {
+                return true;
+            }
+        }
+        false
+    })
 }
 
 /// Whether a style element of the markup has styles for a dark window (`prefers-color-scheme` in it, not merely in
@@ -499,6 +525,21 @@ mod tests {
         assert_eq!(
             look("<style>@media (prefers-color-scheme: dark){body{background:#000}}</style><p>x</p>"),
             Look::Dark { adapt: false }
+        );
+        // the message's own rules give its text a dark color: shown light, as designed
+        assert_eq!(
+            look_with(
+                "<style>.msg-a{font-size:2em;color:rgb(51, 51, 51)}</style><p class=\"msg-a\">x</p>",
+                true
+            ),
+            Look::Light
+        );
+        assert_eq!(
+            look_with(
+                "<style>.msg-a{border-color:#000;background-color:transparent}</style><p>x</p>",
+                true
+            ),
+            Look::Dark { adapt: true }
         );
         assert_eq!(look_with("<p>x</p>", false), Look::Light);
     }
