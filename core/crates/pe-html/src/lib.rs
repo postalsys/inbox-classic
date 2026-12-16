@@ -24,6 +24,7 @@ mod markdown;
 mod otp;
 mod platform;
 mod previews;
+mod scope;
 mod secure;
 mod visible;
 pub use bounce::{
@@ -109,13 +110,11 @@ pub(crate) fn mail_builder() -> ammonia::Builder<'static> {
             "size",
             "dir",
         ])
-        .url_schemes(HashSet::from(["http", "https", "mailto", "cid", "data"]))
-        // the folds of earlier messages (pe-core fold.rs), styled by the preview document
-        .add_allowed_classes("details", ["pe-fold"])
-        // the signature in a message being written, which the editor swaps for another account's
-        .add_allowed_classes("div", ["pe-signature"])
-        // a plain text message (pe-core fold.rs), its lines kept to a length that reads well in a wide reading pane
-        .add_allowed_classes("div", ["pe-plain"]);
+        .url_schemes(HashSet::from(["http", "https", "mailto", "cid", "data"]));
+    // the app's own classes the core writes into a message's markup; every other class is dropped
+    for (element, class) in scope::OURS {
+        builder.add_allowed_classes(element, [class]);
+    }
     builder
 }
 
@@ -167,7 +166,16 @@ fn scheme_of(address: &str) -> String {
 /// hands it over)
 fn reading_builder(router: Arc<inline::Router>, remote: Arc<AtomicBool>) -> ammonia::Builder<'static> {
     let mut builder = mail_builder();
+    // every class and id kept for the message's own style elements, as the message's names ([`scope`])
+    builder
+        .allowed_classes(HashMap::new())
+        .add_generic_attributes(["class", "id"]);
     builder.attribute_filter(move |element, attribute, value| {
+        match attribute {
+            "class" => return Some(Cow::Owned(scope::class_names(element, value))),
+            "id" => return scope::id(value).map(Cow::Owned),
+            _ => {}
+        }
         let img_src = element == "img" && attribute == "src";
         let address = url_text(value);
         let loads = match attribute {
@@ -251,7 +259,9 @@ impl Embedder {
 /// frames, `meta` and `base`. Returns a body fragment, whose pictures of its own (`cid:`, `data:`) show nothing.
 pub fn sanitize(html: &str) -> String {
     let router = Arc::new(inline::Router::new(&[], None, false));
-    css::clean_style_elements(&reading_builder(router, Arc::default()).clean(html).to_string())
+    let html = scope::lift_body(html);
+    let body = reading_builder(router, Arc::default()).clean(&html).to_string();
+    scope::style_elements(&css::clean_style_elements(&body))
 }
 
 /// Sanitizes `html` and wraps it in a complete document with a Content-Security-Policy, ready for the preview.
@@ -497,11 +507,13 @@ pub fn render_view_cards(
 ) -> Rendered {
     let remote = Arc::new(AtomicBool::new(false));
     let router = Arc::new(inline::Router::new(images, cards.inline, options.allow_remote_images));
-    let body = reading_builder(router.clone(), remote.clone()).clean(html).to_string();
-    // the style elements' text, which is no attribute: as the style attributes, without pictures or fonts of its own
+    let html = scope::lift_body(html);
+    let body = reading_builder(router.clone(), remote.clone()).clean(&html).to_string();
+    // the style elements' text, which is no attribute: as the style attributes, without pictures or fonts of its own,
+    // and its selectors of classes and ids the message's
     let routed = |url: &str| router.remote(url).address();
     let route: Option<css::Route> = router.routes_remote().then_some(&routed);
-    let body = css::clean_style_elements_routed(&body, route);
+    let body = scope::style_elements(&css::clean_style_elements_routed(&body, route));
     let (pictures, embedded) = router.finish(images);
     // the options and the start of the preview addresses of the pictures of the text, when it has any
     let routed = cards
@@ -1227,7 +1239,8 @@ mod tests {
     fn plain_text_keeps_a_line_length() {
         let out = sanitize("<div class=\"pe-plain\">a line</div><div class=\"other\">b</div>");
         assert!(out.contains("<div class=\"pe-plain\">a line</div>"), "{out}");
-        assert!(!out.contains("other"), "{out}");
+        // the message's own class, as the message's
+        assert!(out.contains("<div class=\"msg-other\">b</div>"), "{out}");
         let document = render_message("<div class=\"pe-plain\">a line</div>", &RenderOptions::default(), &[]);
         assert!(document.contains("div.pe-plain{max-width:46em}"));
     }

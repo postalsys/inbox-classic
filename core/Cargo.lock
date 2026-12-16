@@ -2612,6 +2612,7 @@ dependencies = [
  "ammonia",
  "base64",
  "getrandom 0.4.3",
+ "html5ever",
  "pe-i18n",
  "pulldown-cmark",
  "serde_json",
