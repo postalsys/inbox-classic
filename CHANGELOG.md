@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.29.1](https://github.com/postalsys/inbox-classic/compare/v0.29.0...v0.29.1) (2026-12-16)
+
+
+### Bug Fixes
+
+* **core:** bound the memory of reply detection, cut the store's log back ([939c255](https://github.com/postalsys/inbox-classic/commit/939c2555f8ad538b0fd17af99c99bd73c6acd5ac))
+* **core:** bound the memory of reply detection, cut the store's log back ([9f3dced](https://github.com/postalsys/inbox-classic/commit/9f3dced9814ede7702f4c0c64b7156a8e3868e30))
+* **core:** keep a message's classes and ids for its own style elements ([0ceae0a](https://github.com/postalsys/inbox-classic/commit/0ceae0af050b4a9da65de658a9cfef1aee088647))
+* **core:** keep a message's classes and ids for its own style elements ([3f4eecb](https://github.com/postalsys/inbox-classic/commit/3f4eecb751e312c3229f79903dd85507697a2060))
+* **core:** the reading pane's analysis goes before queued snippets ([1c48fc7](https://github.com/postalsys/inbox-classic/commit/1c48fc72d4df29e6c89f9e8c9470b9585cc3b4cb))
+* **core:** the reading pane's analysis goes before queued snippets ([20be566](https://github.com/postalsys/inbox-classic/commit/20be566249476baaf474d263996f027e29e42376))
+* **linux:** the lockfile names html5ever for pe-html ([4e724d8](https://github.com/postalsys/inbox-classic/commit/4e724d8a8341131a04beb0ceeb02f5fd8a1128b9))
+* **scripts:** leave mac/.build out of the copy to the build machine ([a12ef7d](https://github.com/postalsys/inbox-classic/commit/a12ef7ddf6cd62654e76f7c300c139355f9236cd))
+* **scripts:** the copy to the build machine leaves out the Mac's build output ([aa6b280](https://github.com/postalsys/inbox-classic/commit/aa6b280eac4875f907daf73c0441f07ad6f9b0c5))
+
 ## [0.29.0](https://github.com/postalsys/inbox-classic/compare/v0.28.1...v0.29.0) (2026-12-08)
 
 
