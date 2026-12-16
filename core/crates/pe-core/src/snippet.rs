@@ -16,7 +16,7 @@ pub(crate) fn of(text: &str) -> String {
     let head = head(text, READ);
     // on the analysis thread, whose patterns' automata are built once ([`crate::content_thread`]); a panic is caught
     let owned = head.to_string();
-    let written = crate::content_thread::run(move || written(&owned))
+    let written = crate::content_thread::run(crate::content_thread::Lane::Later, move || written(&owned))
         .flatten()
         .unwrap_or_default();
     let mut shown = clean(&written);

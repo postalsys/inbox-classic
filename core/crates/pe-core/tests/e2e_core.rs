@@ -5718,11 +5718,13 @@ fn inspects_a_message_and_its_servers_body_structure() {
         s.core.refresh_inspection(inbox, uid, &mut inspection).unwrap(),
         pe_core::inspect::Refreshed::Whole
     );
-    assert!(inspection.wire_fetching);
-    s.wait(|e| *e == Event::StructureFetched { folder: inbox, uid });
-    assert_eq!(
-        s.core.refresh_inspection(inbox, uid, &mut inspection).unwrap(),
-        pe_core::inspect::Refreshed::Wire
-    );
+    // the server's answer may be here before the inspector is refreshed: then the whole one carries it already
+    if inspection.wire_fetching {
+        s.wait(|e| *e == Event::StructureFetched { folder: inbox, uid });
+        assert_eq!(
+            s.core.refresh_inspection(inbox, uid, &mut inspection).unwrap(),
+            pe_core::inspect::Refreshed::Wire
+        );
+    }
     assert_eq!(inspection.wire_text.as_deref(), Some(copied.as_str()));
 }
