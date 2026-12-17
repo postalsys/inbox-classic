@@ -5,6 +5,7 @@
 #include "settings.h"
 
 #include <shellapi.h>
+#include <shlwapi.h>
 #include <shobjidl.h>
 #include <windowsx.h>
 #include <wrl/client.h>
@@ -187,8 +188,16 @@ void TrustedSendersDialog(HWND owner, PeCore* core, std::vector<int64_t>& remove
 
 // ---- default apps ----
 
-// whether `name` (a file extension or a link's protocol, of `type`) opens with `ours` now
+// whether `name` (a file extension or a link's protocol, of `type`) opens with `ours` now; for a Microsoft Store copy,
+// whose package names its own ProgIDs, with its application id
 bool OpensWithUs(const wchar_t* name, ASSOCIATIONTYPE type, const wchar_t* ours) {
+    if (std::wstring app = StoreAppId(); !app.empty()) {
+        wchar_t current[512] = L"";
+        DWORD length = ARRAYSIZE(current);
+        ASSOCF flags = type == AT_URLPROTOCOL ? ASSOCF_IS_PROTOCOL : ASSOCF_NONE;
+        return SUCCEEDED(AssocQueryStringW(flags, ASSOCSTR_APPID, name, nullptr, current, &length)) &&
+               _wcsicmp(current, app.c_str()) == 0;
+    }
     Microsoft::WRL::ComPtr<IApplicationAssociationRegistration> associations;
     LPWSTR current = nullptr;
     if (FAILED(CoCreateInstance(CLSID_ApplicationAssociationRegistration, nullptr, CLSCTX_INPROC_SERVER, IID_PPV_ARGS(&associations))) ||
@@ -200,15 +209,23 @@ bool OpensWithUs(const wchar_t* name, ASSOCIATIONTYPE type, const wchar_t* ours)
     return same;
 }
 
-// whether the installer listed this copy among the apps Windows' Default Apps settings offer
+// whether the installer, or a Microsoft Store copy's package, listed this copy among the apps Windows' Default Apps
+// settings offer
 bool Registered() {
+    if (StoreCopy()) {
+        return true;
+    }
     DWORD size = 0;
     return RegGetValueW(HKEY_CURRENT_USER, L"Software\\RegisteredApplications", kRegisteredName, RRF_RT_REG_SZ, nullptr, nullptr, &size) ==
            ERROR_SUCCESS;
 }
 
+// Default Apps at this app's page: the installer's copy by its registered name, a Microsoft Store copy by its id
 void OpenDefaultAppsSettings(HWND owner) {
-    ShellExecuteW(owner, L"open", L"ms-settings:defaultapps?registeredAppUser=Inbox%20Classic", nullptr, nullptr, SW_SHOWNORMAL);
+    std::wstring app = StoreAppId();
+    std::wstring page = app.empty() ? L"ms-settings:defaultapps?registeredAppUser=Inbox%20Classic"
+                                    : L"ms-settings:defaultapps?registeredAUMID=" + app;
+    ShellExecuteW(owner, L"open", page.c_str(), nullptr, nullptr, SW_SHOWNORMAL);
 }
 
 void Tell(HWND owner, const std::wstring& text) {
@@ -533,7 +550,7 @@ void UpdateOptions(const OptionsState& state) {
     EnableWindow(state.controls[PE_SETTING_DARK_MESSAGES],
                  SendMessageW(state.controls[PE_SETTING_APPEARANCE], CB_GETCURSEL, 0, 0) != PE_APPEARANCE_LIGHT);
     // the Microsoft Store updates its copy, as the Mac's Settings leave the box off in a build without updates
-    EnableWindow(state.controls[PE_SETTING_CHECK_FOR_UPDATES], !UpdatesFromStore());
+    EnableWindow(state.controls[PE_SETTING_CHECK_FOR_UPDATES], !StoreCopy());
     bool changed = ShownValues(state) != state.applied || !state.untrusted.empty();
     HWND apply = GetDlgItem(state.dialog, IDC_OPTIONS_APPLY);
     if (!changed && GetFocus() == apply) {

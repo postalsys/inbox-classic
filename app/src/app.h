@@ -566,8 +566,11 @@ bool ComposeWindowsOpen();
 void ComposeAccountStateChanged(int64_t account);
 // ---- updates.cpp ----
 
-// whether this copy came from the Microsoft Store (runs in a package), which updates it: no checks of the app's own
-bool UpdatesFromStore();
+// whether this copy came from the Microsoft Store (runs in a package): the Store updates it, so it has no checks of
+// its own, and its package, not the installer, registers it for mailto links and .eml files
+bool StoreCopy();
+// a Microsoft Store copy's application user model id (its package's family name and app id), empty otherwise
+std::wstring StoreAppId();
 // a check for a new version (pe_update_check_start): `asked` for Help > Check for Updates, whose answer is shown
 // whatever it is; otherwise the core checks only when it is due, and tells only of a version it did not tell of
 void CheckForUpdates(PeCore* core, bool asked);
