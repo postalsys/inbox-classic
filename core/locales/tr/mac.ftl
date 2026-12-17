@@ -24,7 +24,6 @@ mac-no-updates = Inbox Classic'in bu sürümü otomatik güncellemeleri destekle
 ## Ayarlar
 
 mac-settings-title = Ayarlar
-mac-check-updates-automatically = Güncellemeleri otomatik olarak denetle
 mac-settings-updates = Güncellemeler
 
 ## Sorular

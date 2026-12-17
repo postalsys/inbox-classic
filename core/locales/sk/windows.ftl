@@ -140,3 +140,20 @@ win-installer-welcome-update =
 win-installer-older-ask = Je nainštalovaný Inbox Classic { $installed }, ktorý je novší ako { $version }. Nainštalovať aj tak staršiu verziu?
 win-installer-still-running = Inbox Classic je stále spustený. Zatvorte ho a skúste to znova.
 win-installer-remove-mail-ask = Odstrániť aj miestne údaje Inbox Classic vrátane kont, pošty čakajúcej na odoslanie, nastavení, kontaktov a kľúčov? Pošta na serveroch zostane. Záznamy v systémovom úložisku prihlasovacích údajov sa neodstránia.
+
+## Updates (the installer's copy; the Microsoft Store and the other platforms update themselves)
+
+# review: new
+win-check-updates = &Vyhľadať aktualizácie...
+# review: new
+win-update-available-title = Je k dispozícii Inbox Classic { $version }
+# review: new
+win-update-available = Máte verziu { $current }. Ak chcete aktualizovať, stiahnite inštalačný program zo stránky vydania a spustite ho. Pošta aj nastavenia zostanú zachované.
+# review: new
+win-update-notify = Kliknutím ho stiahnete.
+# review: new
+win-update-download = &Stiahnuť
+# review: new
+win-update-current = Máte najnovšiu verziu, Inbox Classic { $version }.
+# review: new
+win-update-failed = Aktualizácie sa nepodarilo vyhľadať. Skontrolujte pripojenie na internet a skúste to znova.

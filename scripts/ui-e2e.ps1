@@ -1260,7 +1260,8 @@ try {
     }
     $arguments = @('--store', "`"$store`"", '--memory-passwords', '--pin-certificate', "`"$($ports.cert)`"",
         '--sign-in-page-file', "`"$signInPage`"", '--opened-files-log', "`"$openedLog`"", '--test-hooks',
-        '--key-server', "http://127.0.0.1:$($ports.pgp)", '--picture-server', "http://127.0.0.1:$($ports.pgp)")
+        '--key-server', "http://127.0.0.1:$($ports.pgp)", '--picture-server', "http://127.0.0.1:$($ports.pgp)",
+        '--update-server', "http://127.0.0.1:$($ports.pgp)/releases/latest")
     Remove-ItemProperty -Path $preferencesKey -Name GroupByConversation -ErrorAction SilentlyContinue
     Remove-ItemProperty -Path $preferencesKey -Name ClosedFolderRows -ErrorAction SilentlyContinue
     Remove-ItemProperty -Path $preferencesKey -Name CodesInNotifications -ErrorAction SilentlyContinue
@@ -10304,6 +10305,33 @@ public static class Dragger {
         Shot $about 'help-1-about'
         [void][Native.Win]::PostMessage($about, $WM_CLOSE, [IntPtr]::Zero, [IntPtr]::Zero)
         [void](WaitFor { [Native.Win]::FindWindow('#32770', 'About Inbox Classic') -eq [IntPtr]::Zero })
+    }
+
+    Step 'check for updates'
+    # the harness plays GitHub's latest release: a version newer than any, then Help > Check for Updates (Windows' own,
+    # app.h IDM_CHECK_FOR_UPDATES) shows it with Download, which opens its release's page
+    $IDM_CHECK_FOR_UPDATES = 920
+    [void](Invoke-RestMethod -Method Post "http://127.0.0.1:$($ports.pgp)/releases/latest?version=999.0.0")
+    Command $main $IDM_CHECK_FOR_UPDATES
+    $update = WaitShown 'InboxClassicAsk' 30
+    $updateText = if ($update) { Statics $update } else { '' }
+    Check ($updateText -match 'Inbox Classic 999\.0\.0 is available' -and $updateText -match 'You have version') "Check for Updates shows the newer version ($updateText)"
+    if ($update) {
+        Shot $update 'help-1b-update'
+        $before = @(OpenedFiles).Count
+        Click $update 1
+        $page = WaitFor { $o = @(OpenedFiles); if ($o.Count -gt $before) { $o[-1] } } 10
+        Check ($page -eq 'https://github.com/postalsys/inbox-classic/releases/tag/v999.0.0') "Download opens the release's page ($page)"
+    }
+    # the newest already: it says so
+    [void](Invoke-RestMethod -Method Post "http://127.0.0.1:$($ports.pgp)/releases/latest?version=0.0.1")
+    Command $main $IDM_CHECK_FOR_UPDATES
+    $box = BoxOf $main 30
+    $boxText = if ($box) { Statics $box } else { '' }
+    Check ($boxText -match 'You have the newest version') "and says when this is the newest ($boxText)"
+    if ($box) {
+        [void][Native.Win]::PostMessage($box, $WM_CLOSE, [IntPtr]::Zero, [IntPtr]::Zero)
+        [void](WaitFor { -not [Native.Win]::IsWindow($box) } 5)
     }
 
     Step 'help'

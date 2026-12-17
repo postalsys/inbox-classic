@@ -138,3 +138,20 @@ win-installer-welcome-update =
 win-installer-older-ask = Η εγκατεστημένη έκδοση του Inbox Classic ({ $installed }) είναι νεότερη από την έκδοση { $version }. Θέλετε να εγκαταστήσετε την παλαιότερη έκδοση;
 win-installer-still-running = Το Inbox Classic εκτελείται ακόμη. Κλείστε το και δοκιμάστε ξανά.
 win-installer-remove-mail-ask = Θέλετε να διαγραφούν επίσης όλα τα τοπικά δεδομένα του Inbox Classic, μαζί με λογαριασμούς, μηνύματα, ρυθμίσεις, επαφές, κανόνες και κλειδιά κρυπτογράφησης; Η αλληλογραφία στους διακομιστές και οι εγγραφές στην αποθήκη διαπιστευτηρίων του συστήματος θα παραμείνουν.
+
+## Updates (the installer's copy; the Microsoft Store and the other platforms update themselves)
+
+# review: new
+win-check-updates = Έλεγχος για &ενημερώσεις...
+# review: new
+win-update-available-title = Το Inbox Classic { $version } είναι διαθέσιμο
+# review: new
+win-update-available = Έχετε την έκδοση { $current }. Για ενημέρωση, κατεβάστε το πρόγραμμα εγκατάστασης από τη σελίδα της έκδοσης και εκτελέστε το. Η αλληλογραφία και οι ρυθμίσεις σας διατηρούνται.
+# review: new
+win-update-notify = Κάντε κλικ για να το κατεβάσετε.
+# review: new
+win-update-download = &Λήψη
+# review: new
+win-update-current = Έχετε την πιο πρόσφατη έκδοση, Inbox Classic { $version }.
+# review: new
+win-update-failed = Δεν ήταν δυνατός ο έλεγχος για ενημερώσεις. Ελέγξτε τη σύνδεσή σας στο διαδίκτυο και δοκιμάστε ξανά.

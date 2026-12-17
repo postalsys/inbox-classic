@@ -370,6 +370,8 @@ int CurrentValue(const OptionsState& state, PeSetting setting, const WindowOptio
         return static_cast<int>(pe_download_ahead(state.core));
     case PE_SETTING_DOWNLOAD_LIMIT:
         return static_cast<int>(pe_download_limit_index(state.core));
+    case PE_SETTING_CHECK_FOR_UPDATES:
+        return pe_checks_for_updates(state.core);
     case PE_SETTING_SYNC_ACCOUNTS:
     case PE_SETTING_SYNC_PASSWORDS:
     case PE_SETTING_SYNC_SIGN_INS:
@@ -450,6 +452,9 @@ void StoreValue(PeCore* core, PeSetting setting, int value, WindowOptions& windo
     case PE_SETTING_DOWNLOAD_LIMIT:
         pe_set_download_limit_index(core, static_cast<size_t>(value));
         return;
+    case PE_SETTING_CHECK_FOR_UPDATES:
+        pe_set_checks_for_updates(core, value != 0);
+        return;
     // What to sync is set at once for all of them (ApplySyncChoice); the rest of the Sync tab sets nothing
     case PE_SETTING_SYNC_ACCOUNTS:
     case PE_SETTING_SYNC_PASSWORDS:
@@ -527,6 +532,8 @@ void UpdateOptions(const OptionsState& state) {
     // dark messages are moot while the app is always light
     EnableWindow(state.controls[PE_SETTING_DARK_MESSAGES],
                  SendMessageW(state.controls[PE_SETTING_APPEARANCE], CB_GETCURSEL, 0, 0) != PE_APPEARANCE_LIGHT);
+    // the Microsoft Store updates its copy, as the Mac's Settings leave the box off in a build without updates
+    EnableWindow(state.controls[PE_SETTING_CHECK_FOR_UPDATES], !UpdatesFromStore());
     bool changed = ShownValues(state) != state.applied || !state.untrusted.empty();
     HWND apply = GetDlgItem(state.dialog, IDC_OPTIONS_APPLY);
     if (!changed && GetFocus() == apply) {
@@ -624,6 +631,7 @@ std::vector<std::wstring> ChoiceItems(const OptionsState& state, PeSetting setti
         return {core::T(PE_TEXT_UI_APPEARANCE_SYSTEM), core::T(PE_TEXT_UI_APPEARANCE_LIGHT), core::T(PE_TEXT_UI_APPEARANCE_DARK)};
     case PE_SETTING_NOTIFY_NEW_MAIL:
     case PE_SETTING_CODES_IN_NOTIFICATIONS:
+    case PE_SETTING_CHECK_FOR_UPDATES:
     case PE_SETTING_DEFAULT_MAIL_APP:
     case PE_SETTING_EML_DEFAULT:
     case PE_SETTING_GROUP_BY_CONVERSATION:
@@ -692,6 +700,8 @@ SettingIds Ids(PeSetting setting) {
         return {IDC_OPTIONS_DARK_MESSAGES};
     case PE_SETTING_APPEARANCE:
         return {IDC_OPTIONS_APPEARANCE};
+    case PE_SETTING_CHECK_FOR_UPDATES:
+        return {IDC_OPTIONS_CHECK_UPDATES};
     case PE_SETTING_SHOW_PREVIEWS:
         return {IDC_OPTIONS_PREVIEWS, IDC_OPTIONS_PREVIEWS_NOTE};
     case PE_SETTING_PDF_PREVIEWS:

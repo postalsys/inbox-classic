@@ -47,6 +47,7 @@ mod trusted;
 #[cfg(test)]
 mod turkish;
 mod unsubscribed;
+mod updates;
 
 use std::path::Path;
 

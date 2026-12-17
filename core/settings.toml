@@ -115,11 +115,13 @@ platforms = ["linux"]
 id = "updates"
 label = "mac-settings-updates"
 
+# the Mac's is Sparkle's; Windows asks GitHub once a day (pe-core updates.rs), not in a Microsoft Store copy, which the
+# Store updates; Linux has its package managers
 [[page.group.setting]]
 id = "check_for_updates"
 kind = "switch"
-label = "mac-check-updates-automatically"
-platforms = ["mac"]
+label = "ui-check-updates-automatically"
+platforms = ["mac", "windows"]
 
 [[page]]
 id = "reading"

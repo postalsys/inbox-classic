@@ -137,3 +137,20 @@ win-installer-welcome-update =
 win-installer-older-ask = Inbox Classic { $installed } yüklü ve bu sürüm { $version } sürümünden daha yeni. Eski sürüm yine de yüklensin mi?
 win-installer-still-running = Inbox Classic hâlâ çalışıyor. Kapatıp yeniden deneyin.
 win-installer-remove-mail-ask = Inbox Classic'in bu bilgisayardaki tüm yerel verileri de silinsin mi? Buna hesaplar, iletiler, taslaklar, bekleyen gönderimler, kişiler, anahtarlar ve ayarlar dahildir. Sunucudaki posta ve sistemin kimlik bilgileri deposundaki kayıtlar korunur.
+
+## Updates (the installer's copy; the Microsoft Store and the other platforms update themselves)
+
+# review: new
+win-check-updates = &Güncellemeleri Denetle...
+# review: new
+win-update-available-title = Inbox Classic { $version } kullanılabilir
+# review: new
+win-update-available = { $current } sürümünü kullanıyorsunuz. Güncellemek için yükleyiciyi sürüm sayfasından indirip çalıştırın. Postalarınız ve ayarlarınız korunur.
+# review: new
+win-update-notify = İndirmek için tıklayın.
+# review: new
+win-update-download = &İndir
+# review: new
+win-update-current = En yeni sürümü kullanıyorsunuz: Inbox Classic { $version }.
+# review: new
+win-update-failed = Güncellemeler denetlenemedi. İnternet bağlantınızı kontrol edip yeniden deneyin.

@@ -124,3 +124,20 @@ win-installer-welcome-update =
 win-installer-older-ask = Inbox Classic { $installed } đã được cài đặt, mới hơn { $version }. Vẫn cài phiên bản cũ hơn?
 win-installer-still-running = Inbox Classic vẫn đang chạy. Hãy đóng ứng dụng rồi thử lại.
 win-installer-remove-mail-ask = Xóa cả dữ liệu cục bộ của Inbox Classic, bao gồm tài khoản, thư đã tải xuống, thư trong hàng đợi, cài đặt, liên hệ, quy tắc và khóa mã hóa? Thư trên máy chủ và các mục trong kho thông tin xác thực của hệ thống vẫn được giữ lại.
+
+## Updates (the installer's copy; the Microsoft Store and the other platforms update themselves)
+
+# review: new
+win-check-updates = &Kiểm tra cập nhật...
+# review: new
+win-update-available-title = Đã có Inbox Classic { $version }
+# review: new
+win-update-available = Bạn đang dùng phiên bản { $current }. Để cập nhật, hãy tải trình cài đặt từ trang phát hành và chạy nó. Thư và cài đặt của bạn được giữ nguyên.
+# review: new
+win-update-notify = Bấm để tải xuống.
+# review: new
+win-update-download = &Tải xuống
+# review: new
+win-update-current = Bạn đang dùng phiên bản mới nhất, Inbox Classic { $version }.
+# review: new
+win-update-failed = Không thể kiểm tra cập nhật. Hãy kiểm tra kết nối Internet rồi thử lại.

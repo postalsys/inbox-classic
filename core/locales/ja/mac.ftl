@@ -21,7 +21,6 @@ mac-no-updates = このバージョンのInbox Classicは自動アップデー�
 ## Settings
 
 mac-settings-title = 設定
-mac-check-updates-automatically = アップデートを自動的に確認
 mac-settings-updates = アップデート
 
 ## Dialogs

@@ -743,6 +743,7 @@ ui-book-exported = { $count ->
 ui-book-not-exported = The address book could not be saved: { $reason }
 ui-code-copied = Copied the code
 ui-codes-in-notifications = Show sign-in &codes in new mail notifications
+ui-check-updates-automatically = Check &for updates automatically
 ui-tool-unread-only = Unread
 ui-no-unread = There are no unread messages here.
 ui-pictures-always-sender = Always download pictures from { $sender }

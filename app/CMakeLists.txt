@@ -48,6 +48,7 @@ add_executable(InboxClassic WIN32
     src/compose.cpp
     src/complete.cpp
     src/tray.cpp
+    src/updates.cpp
     src/editor.cpp
     src/core.cpp
     src/help.cpp

@@ -730,6 +730,8 @@ ui-book-exported = { $count ->
 ui-book-not-exported = Neizdevās saglabāt adrešu grāmatu: { $reason }
 ui-code-copied = Kods nokopēts
 ui-codes-in-notifications = &Rādīt pierakstīšanās kodus paziņojumos par jauniem ziņojumiem
+# review: new
+ui-check-updates-automatically = Automātiski &meklēt atjauninājumus
 ui-tool-unread-only = Nelasītie
 ui-no-unread = Šeit nav nelasītu ziņojumu.
 ui-pictures-always-sender = Vienmēr lejupielādēt attēlus no šī sūtītāja: { $sender }

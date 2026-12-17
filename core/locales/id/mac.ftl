@@ -25,7 +25,6 @@ mac-no-updates = Versi Inbox Classic ini tidak mendukung pembaruan otomatis. Und
 
 mac-settings-title = Pengaturan
 # the Mac only: Sparkle's automatic check for a new version, in General
-mac-check-updates-automatically = Periksa pembaruan secara otomatis
 # the title of that group, in the label column of the pane
 mac-settings-updates = Pembaruan
 

@@ -208,6 +208,8 @@ pub enum PeEventKind {
     /// takes it in (`pe_inspection_refresh`), a Copy BODYSTRUCTURE waiting for it copies
     /// `pe_message_body_structure_to_copy`
     StructureFetched = 45,
+    /// The check `uid` of `pe_update_check_start` is done: `pe_update_check_result`
+    UpdateChecked = 46,
 }
 
 #[repr(C)]
@@ -296,6 +298,7 @@ impl Callback {
             Event::RulesApplied { account, .. } => (PeEventKind::RulesApplied, *account, 0, 0),
             Event::DraftSaved { account, .. } => (PeEventKind::DraftSaved, *account, 0, 0),
             Event::AutoconfigDone { request } => (PeEventKind::AutoconfigDone, 0, 0, *request),
+            Event::UpdateChecked { request } => (PeEventKind::UpdateChecked, 0, 0, *request),
             Event::KeysFound { request, .. } => (PeEventKind::KeysFound, 0, 0, *request),
             Event::KeyPublished { request } => (PeEventKind::KeyPublished, 0, 0, *request),
             Event::SignInDone { request } => (PeEventKind::SignInDone, 0, 0, *request),

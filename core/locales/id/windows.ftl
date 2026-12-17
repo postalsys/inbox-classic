@@ -124,3 +124,20 @@ win-installer-welcome-update =
 win-installer-older-ask = Inbox Classic { $installed } sudah terinstal, yang lebih baru daripada { $version }. Tetap instal versi yang lebih lama?
 win-installer-still-running = Inbox Classic masih berjalan. Tutup program ini, lalu coba lagi.
 win-installer-remove-mail-ask = Hapus juga data lokal Inbox Classic, termasuk akun, email yang diunduh, pesan dalam antrean, pengaturan, kontak, aturan, dan kunci enkripsi? Email di server dan entri di penyimpanan kredensial sistem tetap ada.
+
+## Updates (the installer's copy; the Microsoft Store and the other platforms update themselves)
+
+# review: new
+win-check-updates = &Periksa Pembaruan...
+# review: new
+win-update-available-title = Inbox Classic { $version } tersedia
+# review: new
+win-update-available = Anda memiliki versi { $current }. Untuk memperbarui, unduh penginstal dari halaman rilis lalu jalankan. Email dan pengaturan Anda tetap tersimpan.
+# review: new
+win-update-notify = Klik untuk mengunduhnya.
+# review: new
+win-update-download = &Unduh
+# review: new
+win-update-current = Anda memiliki versi terbaru, Inbox Classic { $version }.
+# review: new
+win-update-failed = Tidak dapat memeriksa pembaruan. Periksa koneksi internet Anda lalu coba lagi.

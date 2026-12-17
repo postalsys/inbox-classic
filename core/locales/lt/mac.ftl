@@ -21,7 +21,6 @@ mac-no-updates = Ši Inbox Classic versija nepalaiko automatinių naujinimų. Na
 ## Settings
 
 mac-settings-title = Nustatymai
-mac-check-updates-automatically = Automatiškai ieškoti naujinių
 mac-settings-updates = Naujiniai
 
 ## Dialogs

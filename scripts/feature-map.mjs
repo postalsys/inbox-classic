@@ -2206,6 +2206,13 @@ const sections = [
                 what: 'The version of the program and of its Rust core.',
                 how: 'Help > About Inbox Classic.',
                 checked: ['It opens']
+            },
+            {
+                shot: 'help-1b-update',
+                name: 'Check for Updates',
+                what: 'The copy the installer installed asks GitHub for the latest release once a day (Options > General > Check for updates automatically) and tells of a newer version once, in a notification; Help > Check for Updates asks at once. Download opens the release page, whose installer updates the app in place, keeping mail and settings. A copy from the Microsoft Store has neither: the Store updates it. The Mac updates itself with Sparkle, Linux with its package manager.',
+                how: 'Help > Check for Updates, or a click on the notification.',
+                checked: ['A newer version is shown with Download', "Download opens the release's page", 'The newest version says so']
             }
         ]
     }
@@ -2234,6 +2241,8 @@ const notYet = {
         'omarchy-3-mail-keys'
     ],
     mac: [
+        // Windows only: the Mac's updates are Sparkle's
+        'help-1b-update',
         // Linux only: the Omarchy theme
         'omarchy-1-theme',
         // Linux only: Omarchy's mail keys
@@ -2270,6 +2279,8 @@ const notYet = {
         'write-16-link-menu'
     ],
     linux: [
+        // Windows only: Linux updates through its package managers
+        'help-1b-update',
         // Windows only: Linux's windows are drawn dark by the system
         'dark-7-windows',
         // the system's own file panels and the Dock or the top bar run in processes of their own: their pictures can

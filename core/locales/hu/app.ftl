@@ -716,6 +716,8 @@ ui-book-exported = { $count ->
 ui-book-not-exported = A címjegyzéket nem sikerült menteni: { $reason }
 ui-code-copied = A kód vágólapra másolva
 ui-codes-in-notifications = &Bejelentkezési kódok megjelenítése az új levelek értesítéseiben
+# review: new
+ui-check-updates-automatically = &Frissítések automatikus keresése
 ui-tool-unread-only = Olvasatlan
 ui-no-unread = Itt nincsenek olvasatlan üzenetek.
 ui-pictures-always-sender = Képek automatikus letöltése ettől a feladótól: { $sender }

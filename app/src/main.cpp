@@ -814,6 +814,9 @@ void OnEvent(const UiEvent& event) {
     case PE_EVENT_KIND_ACCOUNT_STATE_CHANGED:
         AccountStateChanged(event.account, event.count == 1);
         break;
+    case PE_EVENT_KIND_UPDATE_CHECKED:
+        UpdateChecked(g_main, g_core.get(), event.uid);
+        break;
     default:
         break;
     }
@@ -950,6 +953,9 @@ HMENU BuildMenu() {
     HMENU help = CreatePopupMenu();
     AppendMenuW(help, MF_STRING, IDM_HELP, MenuItem(PE_TEXT_CMD_HELP, L"F1").c_str());
     AppendMenuW(help, MF_SEPARATOR, 0, nullptr);
+    if (!UpdatesFromStore()) {
+        AppendMenuW(help, MF_STRING, IDM_CHECK_FOR_UPDATES, MenuItem(PE_TEXT_WIN_CHECK_UPDATES).c_str());
+    }
     AppendMenuW(help, MF_STRING, IDM_ABOUT, MenuItem(PE_TEXT_CMD_ABOUT).c_str());
     HMENU bar = CreateMenu();
     AppendMenuW(bar, MF_POPUP, reinterpret_cast<UINT_PTR>(file), MenuItem(PE_TEXT_MENU_FILE).c_str());
@@ -1362,6 +1368,9 @@ struct Arguments {
     // --picture-server <url>: with --test-hooks only, the UI test's picture server on this computer, the one address
     // there that a message's pictures may come from
     std::wstring pictureServer;
+    // --update-server <url>: with --test-hooks only, checks for a new version ask the UI test's server on this
+    // computer in place of GitHub; a test run without it never checks by itself
+    std::wstring updateServer;
     // --language <code>: the windows in that language (`de`; `qps` the pseudo-language of the UI test), whatever
     // Options says
     std::wstring language;
@@ -1370,6 +1379,13 @@ struct Arguments {
     std::wstring restart;
 };
 Arguments g_arguments;
+
+// a check for a new version by itself, which the core runs once a day; never in a test run that did not ask for it
+void CheckForUpdatesWhenDue() {
+    if (!g_arguments.testHooks || !g_arguments.updateServer.empty()) {
+        CheckForUpdates(g_core.get(), false);
+    }
+}
 
 // where a mailto: link starts in the command line, npos for none
 size_t MailtoStart(const std::wstring& line) {
@@ -1447,6 +1463,9 @@ void ReadArguments() {
         } else if (arg == L"--picture-server" && i + 1 < count) {
             g_arguments.pictureServer = argv[++i];
             keep(g_arguments.pictureServer);
+        } else if (arg == L"--update-server" && i + 1 < count) {
+            g_arguments.updateServer = argv[++i];
+            keep(g_arguments.updateServer);
         } else if (arg == L"--pin-certificate" && i + 1 < count) {
             g_arguments.certificate = argv[++i];
             keep(g_arguments.certificate);
@@ -1496,6 +1515,9 @@ bool OpenCore(HWND hwnd) {
     // the test's picture server only for a test run, as --opened-files-log
     if (g_core && g_arguments.testHooks && !g_arguments.pictureServer.empty()) {
         pe_core_use_test_picture_server(g_core.get(), core::Narrow(g_arguments.pictureServer).c_str());
+    }
+    if (g_core && g_arguments.testHooks && !g_arguments.updateServer.empty()) {
+        pe_core_use_test_update_server(g_core.get(), core::Narrow(g_arguments.updateServer).c_str());
     }
     if (g_core && g_arguments.testHooks) {
         pe_set_download_ahead(g_core.get(), PE_DOWNLOAD_AHEAD_NEVER);
@@ -2267,6 +2289,9 @@ void OnCommand(WORD id, WORD code) {
     case IDM_ABOUT:
         ShowAbout();
         return;
+    case IDM_CHECK_FOR_UPDATES:
+        CheckForUpdates(g_core.get(), true);
+        return;
     case IDM_HELP:
         OpenHelp();
         return;
@@ -2314,6 +2339,11 @@ LRESULT CALLBACK MainProc(HWND hwnd, UINT message, WPARAM wParam, LPARAM lParam)
         ShowMain();
         Prompt(noteAccount);
         return 0;
+    case TrayAction::Update:
+        // a notification about a new version: the window, then the version's dialog
+        ShowMain();
+        ShowUpdate(g_main);
+        return 0;
     }
     switch (message) {
     case WM_CREATE:
@@ -2328,6 +2358,7 @@ LRESULT CALLBACK MainProc(HWND hwnd, UINT message, WPARAM wParam, LPARAM lParam)
         // what waits from the last run
         ShowOutbox();
         SetTimer(hwnd, TIMER_SYNC, kSyncInterval, nullptr);
+        CheckForUpdatesWhenDue();
         TrayCreate(hwnd);
         TrayCount(hwnd, pe_inbox_unread(g_core.get()));
         // another start of the app for this mail store hands over to this one
@@ -2569,6 +2600,7 @@ LRESULT CALLBACK MainProc(HWND hwnd, UINT message, WPARAM wParam, LPARAM lParam)
     case WM_TIMER:
         if (wParam == TIMER_SYNC) {
             SyncAll(true);
+            CheckForUpdatesWhenDue();
         } else if (wParam == TIMER_SEND_WAITING) {
             ShowOutbox();
         } else {

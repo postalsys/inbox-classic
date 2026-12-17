@@ -138,3 +138,20 @@ win-installer-welcome-update =
 win-installer-older-ask = Está instalado o Inbox Classic { $installed }, que é mais recente do que { $version }. Instalar mesmo assim a versão mais antiga?
 win-installer-still-running = O Inbox Classic continua em execução. Feche-o e tente novamente.
 win-installer-remove-mail-ask = Remover também todos os dados locais do Inbox Classic, incluindo contas, mensagens, contactos, regras e chaves? O correio nos servidores e as credenciais no armazenamento do sistema mantêm-se.
+
+## Updates (the installer's copy; the Microsoft Store and the other platforms update themselves)
+
+# review: new
+win-check-updates = &Procurar atualizações...
+# review: new
+win-update-available-title = O Inbox Classic { $version } está disponível
+# review: new
+win-update-available = Tem a versão { $current }. Para atualizar, transfira o instalador da página da versão e execute-o. O seu correio e as suas definições são mantidos.
+# review: new
+win-update-notify = Clique para o transferir.
+# review: new
+win-update-download = &Transferir
+# review: new
+win-update-current = Tem a versão mais recente, Inbox Classic { $version }.
+# review: new
+win-update-failed = Não foi possível procurar atualizações. Verifique a ligação à Internet e tente novamente.

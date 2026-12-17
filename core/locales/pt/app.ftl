@@ -724,6 +724,8 @@ ui-book-exported = { $count ->
 ui-book-not-exported = Não foi possível guardar o livro de endereços: { $reason }
 ui-code-copied = Código copiado
 ui-codes-in-notifications = &Mostrar códigos de início de sessão nas notificações de correio novo
+# review: new
+ui-check-updates-automatically = P&rocurar atualizações automaticamente
 ui-tool-unread-only = Não lidas
 ui-no-unread = Não há mensagens não lidas aqui.
 ui-pictures-always-sender = Transferir sempre imagens de { $sender }

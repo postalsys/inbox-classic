@@ -25,6 +25,7 @@ mod selection;
 mod setup;
 mod sync;
 mod texts;
+mod updates;
 #[cfg(windows)]
 mod windows;
 
@@ -44,6 +45,7 @@ pub use rules::*;
 pub use selection::*;
 pub use setup::*;
 pub use texts::*;
+pub use updates::*;
 
 use std::ffi::{CString, c_char};
 use std::panic::{AssertUnwindSafe, catch_unwind};

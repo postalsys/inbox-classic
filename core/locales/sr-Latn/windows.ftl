@@ -145,3 +145,20 @@ win-installer-welcome-update =
 win-installer-older-ask = Instaliran je Inbox Classic { $installed }, koji je noviji od verzije { $version }. Da li ipak želite da instalirate stariju verziju?
 win-installer-still-running = Inbox Classic je još uvek pokrenut. Zatvorite ga i pokušajte ponovo.
 win-installer-remove-mail-ask = Da li želite da uklonite sve lokalne podatke programa Inbox Classic, uključujući naloge, poruke, radne verzije, red za slanje, kontakte, podešavanja i ključeve? Pošta na serverima i podaci u sistemskom skladištu akreditiva ostaju.
+
+## Updates (the installer's copy; the Microsoft Store and the other platforms update themselves)
+
+# review: new
+win-check-updates = &Potraži ažuriranja...
+# review: new
+win-update-available-title = Dostupan je Inbox Classic { $version }
+# review: new
+win-update-available = Imate verziju { $current }. Za ažuriranje preuzmite instalacioni program sa stranice izdanja i pokrenite ga. Vaša pošta i podešavanja ostaju sačuvani.
+# review: new
+win-update-notify = Kliknite da ga preuzmete.
+# review: new
+win-update-download = &Preuzmi
+# review: new
+win-update-current = Imate najnoviju verziju, Inbox Classic { $version }.
+# review: new
+win-update-failed = Provera ažuriranja nije uspela. Proverite internet vezu i pokušajte ponovo.

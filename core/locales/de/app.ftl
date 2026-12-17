@@ -713,6 +713,8 @@ ui-book-exported = { $count ->
 ui-book-not-exported = Das Adressbuch konnte nicht gespeichert werden: { $reason }
 ui-code-copied = Code kopiert
 ui-codes-in-notifications = &Anmeldecodes in Benachrichtigungen über neue E-Mails anzeigen
+# review: new
+ui-check-updates-automatically = Automatisch &nach Updates suchen
 ui-tool-unread-only = Ungelesen
 ui-no-unread = Hier gibt es keine ungelesenen Nachrichten.
 ui-pictures-always-sender = Bilder von { $sender } immer herunterladen

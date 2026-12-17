@@ -147,3 +147,20 @@ win-installer-welcome-update =
 win-installer-older-ask = Уже встановлено Inbox Classic { $installed }. Ця версія новіша за { $version }. Усе одно встановити старішу версію?
 win-installer-still-running = Inbox Classic досі працює. Закрийте програму й спробуйте знову.
 win-installer-remove-mail-ask = Видалити також усі локальні дані Inbox Classic, зокрема облікові записи, повідомлення, контакти, параметри та ключі? Пошта на серверах залишиться. Записи в системному сховищі облікових даних залишаться.
+
+## Updates (the installer's copy; the Microsoft Store and the other platforms update themselves)
+
+# review: new
+win-check-updates = Перевірити &наявність оновлень...
+# review: new
+win-update-available-title = Доступна версія Inbox Classic { $version }
+# review: new
+win-update-available = У вас версія { $current }. Щоб оновити програму, завантажте інсталятор зі сторінки випуску й запустіть його. Ваша пошта та налаштування збережуться.
+# review: new
+win-update-notify = Натисніть, щоб завантажити.
+# review: new
+win-update-download = &Завантажити
+# review: new
+win-update-current = У вас найновіша версія, Inbox Classic { $version }.
+# review: new
+win-update-failed = Не вдалося перевірити наявність оновлень. Перевірте підключення до інтернету й спробуйте ще раз.

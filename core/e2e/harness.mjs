@@ -9,6 +9,9 @@
 // `--picture-server http://127.0.0.1:<pgp>`, the one address on this computer the core then fetches pictures from):
 // `GET /pictures/<name>.png` answers the PNG of that name in `pictures/` (404 for any other), and
 // `GET /pictures/requests` lists the paths asked so far, so a test sees what the core fetched and how often.
+// It plays GitHub's latest release for the Windows app's check for a new version (`--update-server
+// http://127.0.0.1:<pgp>/releases/latest`): `GET /releases/latest` redirects to the tag of the version last set with
+// `POST /releases/latest?version=x.y.z`, 0.0.0 (older than any) until then.
 // It also answers `POST http://127.0.0.1:<pgp>/pgp/check` (`"pgp": port` in that line): a sent message checked with
 // OpenPGP.js (pgp.mjs `check`), for the UI tests to see that what they signed and encrypted reads as such elsewhere.
 // `storageFile` names a JSON file of ImapKit's `storage` to start from, in place of `storage` (the deep test's
@@ -227,6 +230,8 @@ function lookup(path, query) {
 
 // The paths of `/pictures/` asked, in order
 const pictureRequests = [];
+// The version the latest release redirects to (`/releases/latest`)
+let latestRelease = '0.0.0';
 const here = dirname(fileURLToPath(import.meta.url));
 
 const pgp = createServer((req, res) => {
@@ -236,6 +241,14 @@ const pgp = createServer((req, res) => {
     };
     const url = new URL(req.url, 'http://127.0.0.1');
     const path = url.pathname;
+    if (path === '/releases/latest') {
+        if (req.method === 'POST') {
+            latestRelease = url.searchParams.get('version') || latestRelease;
+            return answer(200, { version: latestRelease });
+        }
+        res.writeHead(302, { Location: `https://github.com/postalsys/inbox-classic/releases/tag/v${latestRelease}` });
+        return res.end();
+    }
     if (req.method === 'GET' && path === '/pictures/requests') {
         return answer(200, pictureRequests);
     }

@@ -25,7 +25,6 @@ mac-no-updates = 이 버전의 Inbox Classic은 자동 업데이트를 지원하
 
 mac-settings-title = 설정
 # the Mac only: Sparkle's automatic check for a new version, in General
-mac-check-updates-automatically = 자동으로 업데이트 확인
 # the title of that group, in the label column of the pane
 mac-settings-updates = 업데이트
 

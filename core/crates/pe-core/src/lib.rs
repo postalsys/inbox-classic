@@ -66,6 +66,7 @@ pub mod transit;
 pub mod tree;
 mod undo_send;
 pub mod unsubscribe;
+pub mod updates;
 pub mod vcard;
 mod view;
 mod watch;
@@ -263,6 +264,10 @@ pub enum Event {
     },
     /// The servers of an address were looked up: [`Core::autoconfig_result`]
     AutoconfigDone {
+        request: u64,
+    },
+    /// A check for a new version is done: [`Core::update_check_result`]
+    UpdateChecked {
         request: u64,
     },
     /// OpenPGP keys were looked up, and what was found is in the key book already: [`Core::pgp_find_result`] gives
@@ -640,6 +645,10 @@ pub struct Core {
     attachment_files: Arc<opening::Files>,
     /// Lookups of servers; None when the address has no domain
     autoconfig: Requests<Option<pe_autoconfig::Settings>>,
+    /// Checks for a new version (updates.rs)
+    updates: Requests<updates::Answer>,
+    /// Where they ask in place of GitHub: tests
+    updates_url: Mutex<Option<String>>,
     /// Lookups of OpenPGP keys and what they came to, learned once they end (lookup.rs)
     pgp_lookups: Requests<lookup::FindOutcome>,
     pgp_publishes: Requests<lookup::PublishOutcome>,
@@ -785,6 +794,8 @@ impl Core {
             mail_changes,
             attachment_files: Arc::default(),
             autoconfig: Requests::default(),
+            updates: Requests::default(),
+            updates_url: Mutex::default(),
             pgp_lookups: Requests::default(),
             pgp_publishes: Requests::default(),
             pgp_looking: Mutex::default(),

@@ -24,7 +24,6 @@ mac-no-updates = 這個版本的 Inbox Classic 不支援自動更新。請從 in
 
 mac-settings-title = 設定
 # the Mac only: Sparkle's automatic check for a new version, in General
-mac-check-updates-automatically = 自動檢查更新項目
 # the title of that group, in the label column of the pane
 mac-settings-updates = 更新
 
