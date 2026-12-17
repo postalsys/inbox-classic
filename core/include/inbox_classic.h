@@ -2656,7 +2656,7 @@ uint32_t pe_agent_level_bit(size_t index);
 const char *pe_agent_level_label(size_t index);
 
 // What an agent's settings name to start this app as its MCP server: a JSON block for the `mcpServers` of Claude
-// Desktop, Cursor and the like, with this executable and `--mcp` (and `--store` when the store is not the usual
+// Desktop, Cursor and the like, with this executable (a Microsoft Store copy's alias) and `--mcp` (and `--store` when the store is not the usual
 // one, `store_argument` not NULL). Free with `pe_string_free`.
 //
 // # Safety

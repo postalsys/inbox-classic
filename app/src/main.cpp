@@ -953,7 +953,7 @@ HMENU BuildMenu() {
     HMENU help = CreatePopupMenu();
     AppendMenuW(help, MF_STRING, IDM_HELP, MenuItem(PE_TEXT_CMD_HELP, L"F1").c_str());
     AppendMenuW(help, MF_SEPARATOR, 0, nullptr);
-    if (!UpdatesFromStore()) {
+    if (!StoreCopy()) {
         AppendMenuW(help, MF_STRING, IDM_CHECK_FOR_UPDATES, MenuItem(PE_TEXT_WIN_CHECK_UPDATES).c_str());
     }
     AppendMenuW(help, MF_STRING, IDM_ABOUT, MenuItem(PE_TEXT_CMD_ABOUT).c_str());

@@ -275,3 +275,26 @@ mod tests {
         assert!(pipe_server_is_mine(client.as_raw_handle()));
     }
 }
+
+/// The command-line alias of a Microsoft Store copy (its package's `windows.appExecutionAlias`, installer/msix)
+const STORE_ALIAS: &str = "InboxClassic.exe";
+
+/// What other programs start to run this copy: its own file, or for a Microsoft Store copy the package's alias in
+/// `%LOCALAPPDATA%\Microsoft\WindowsApps`, since the package's own folder is named by its version and changes with
+/// every update
+pub(crate) fn executable_for_others() -> Option<std::path::PathBuf> {
+    let mut length = 0u32;
+    // SAFETY: with a length of 0 and no buffer, only the length is written
+    let packaged = unsafe {
+        windows_sys::Win32::Storage::Packaging::Appx::GetCurrentPackageFullName(&mut length, std::ptr::null_mut())
+    } != windows_sys::Win32::Foundation::APPMODEL_ERROR_NO_PACKAGE;
+    if packaged && let Some(local) = std::env::var_os("LOCALAPPDATA") {
+        return Some(
+            std::path::Path::new(&local)
+                .join("Microsoft")
+                .join("WindowsApps")
+                .join(STORE_ALIAS),
+        );
+    }
+    std::env::current_exe().ok()
+}

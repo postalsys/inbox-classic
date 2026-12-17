@@ -27,13 +27,27 @@ std::wstring Owned(char* text) {
 
 }  // namespace
 
-bool UpdatesFromStore() {
+bool StoreCopy() {
     UINT32 length = 0;
     return GetCurrentPackageFullName(&length, nullptr) != APPMODEL_ERROR_NO_PACKAGE;
 }
 
+std::wstring StoreAppId() {
+    UINT32 length = 0;
+    if (GetCurrentApplicationUserModelId(&length, nullptr) != ERROR_INSUFFICIENT_BUFFER || length == 0) {
+        return {};
+    }
+    std::wstring id(length, L'\0');
+    if (GetCurrentApplicationUserModelId(&length, id.data()) != ERROR_SUCCESS) {
+        return {};
+    }
+    // the length counts the closing NUL
+    id.resize(length - 1);
+    return id;
+}
+
 void CheckForUpdates(PeCore* core, bool asked) {
-    if (UpdatesFromStore()) {
+    if (StoreCopy()) {
         return;
     }
     uint64_t request = pe_update_check_start(core, asked);

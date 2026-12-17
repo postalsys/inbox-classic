@@ -153,7 +153,7 @@ pub extern "C" fn pe_agent_level_label(index: usize) -> *const c_char {
 }
 
 /// What an agent's settings name to start this app as its MCP server: a JSON block for the `mcpServers` of Claude
-/// Desktop, Cursor and the like, with this executable and `--mcp` (and `--store` when the store is not the usual
+/// Desktop, Cursor and the like, with this executable (a Microsoft Store copy's alias) and `--mcp` (and `--store` when the store is not the usual
 /// one, `store_argument` not NULL). Free with `pe_string_free`.
 ///
 /// # Safety
@@ -163,9 +163,11 @@ pub unsafe extern "C" fn pe_mcp_config(store_argument: *const c_char) -> *mut c_
     // SAFETY: as the caller guarantees
     let store = unsafe { arg(store_argument) };
     guard(|| {
-        let exe = std::env::current_exe()
-            .map(|p| p.to_string_lossy().into_owned())
-            .unwrap_or_default();
+        #[cfg(windows)]
+        let exe = crate::windows::executable_for_others();
+        #[cfg(not(windows))]
+        let exe = std::env::current_exe().ok();
+        let exe = exe.map(|p| p.to_string_lossy().into_owned()).unwrap_or_default();
         into_c_string(pe_core::agents::mcp_config(&exe, store))
     })
     .unwrap_or(null_mut())
