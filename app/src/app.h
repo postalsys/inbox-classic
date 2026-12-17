@@ -564,12 +564,25 @@ ComposeClose CloseComposeWindows();
 bool ComposeWindowsOpen();
 // `account` signed out, back in, or can not connect: the note under From of the compose windows writing from it follows
 void ComposeAccountStateChanged(int64_t account);
+// ---- updates.cpp ----
+
+// whether this copy came from the Microsoft Store (runs in a package), which updates it: no checks of the app's own
+bool UpdatesFromStore();
+// a check for a new version (pe_update_check_start): `asked` for Help > Check for Updates, whose answer is shown
+// whatever it is; otherwise the core checks only when it is due, and tells only of a version it did not tell of
+void CheckForUpdates(PeCore* core, bool asked);
+// UpdateChecked: a newer version in a notification, or after Help > Check for Updates in the dialog; that the copy is
+// the newest or that there was no answer only when asked
+void UpdateChecked(HWND main, PeCore* core, uint64_t request);
+// the dialog of the newer version found last, its Download button opening the release's page
+void ShowUpdate(HWND owner);
 // ---- tray.cpp ----
 
 // what the tray icon sends the main window, and what a message of it asks for
 constexpr UINT WM_TRAY = WM_APP + 60;
-// Account: a click on a notification about an account's sign-in (TrayNotifyAccount)
-enum class TrayAction { None, Handled, Open, Menu, Account };
+// Account: a click on a notification about an account's sign-in (TrayNotifyAccount); Update: on one about a new
+// version (TrayNotifyUpdate)
+enum class TrayAction { None, Handled, Open, Menu, Account, Update };
 // the icon in the notification area, from the window's creation until it is gone
 void TrayCreate(HWND main);
 void TrayRemove(HWND main);
@@ -588,6 +601,8 @@ bool TrayBadgeSheet(const std::wstring& path);
 void TrayNotify(HWND main, const std::wstring& title, const std::wstring& text, int64_t folder, uint64_t uid);
 // a Windows notification about `account` (it needs a sign-in); a click on it asks for what its state asks (Account)
 void TrayNotifyAccount(HWND main, const std::wstring& title, const std::wstring& text, int64_t account);
+// a Windows notification about a new version; a click on it asks for its dialog (Update)
+void TrayNotifyUpdate(HWND main, const std::wstring& title, const std::wstring& text);
 // the accounts' sign-in and connection: with `signIn` accounts needing a sign-in, a warning sign on the icon; the
 // core's words (`status`, empty while every account is connected) on a line of its tooltip
 void TrayAttention(HWND main, uint32_t signIn, const std::wstring& status);
@@ -1808,6 +1823,9 @@ constexpr WORD IDM_ACCOUNT_PROPERTIES = 912;
 // Move Up and Move Down of the account row's menu, and of the menu of its Inbox under All Inboxes
 constexpr WORD IDM_ACCOUNT_MOVE_UP = 913;
 constexpr WORD IDM_ACCOUNT_MOVE_DOWN = 914;
+// Help > Check for Updates, Windows' own (the Mac has Sparkle's, Linux its package managers): not in a copy from the
+// Microsoft Store
+constexpr WORD IDM_CHECK_FOR_UPDATES = 920;
 
 // what the message list tells the main window with WM_COMMAND of IDC_LIST: its selection was taken (the buttons and
 // counts follow it), or an action on messages was done (Mailbox::Said for the status bar)
@@ -1903,6 +1921,8 @@ enum OptionsControlId : WORD {
     IDC_OPTIONS_DARK_MESSAGES,
     // General > Appearance: the system's, light or dark
     IDC_OPTIONS_APPEARANCE,
+    // General > Updates: check for a new version by itself (updates.cpp)
+    IDC_OPTIONS_CHECK_UPDATES,
 };
 
 // the controls of the Address Book's windows (addressbook.cpp), which the UI test finds by them

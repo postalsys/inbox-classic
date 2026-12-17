@@ -136,3 +136,20 @@ win-installer-welcome-update = Inbox Classic päivitetään versiosta { $install
 win-installer-older-ask = Asennettuna on Inbox Classic { $installed }, joka on uudempi kuin { $version }. Asennetaanko vanhempi versio silti?
 win-installer-still-running = Inbox Classic on yhä käynnissä. Sulje se ja yritä uudelleen.
 win-installer-remove-mail-ask = Poistetaanko myös kaikki Inbox Classicin paikalliset tiedot, kuten tilit, viestit, asetukset, yhteystiedot ja avaimet? Palvelimilla olevat viestit ja Windowsin Tunnistetietojen hallinnan merkinnät säilyvät.
+
+## Updates (the installer's copy; the Microsoft Store and the other platforms update themselves)
+
+# review: new
+win-check-updates = Tarkista &päivitykset...
+# review: new
+win-update-available-title = Inbox Classic { $version } on saatavilla
+# review: new
+win-update-available = Sinulla on versio { $current }. Päivitä lataamalla asennusohjelma julkaisun sivulta ja suorittamalla se. Sähköpostisi ja asetuksesi säilyvät.
+# review: new
+win-update-notify = Lataa napsauttamalla.
+# review: new
+win-update-download = &Lataa
+# review: new
+win-update-current = Sinulla on uusin versio, Inbox Classic { $version }.
+# review: new
+win-update-failed = Päivityksiä ei voitu tarkistaa. Tarkista internetyhteys ja yritä uudelleen.

@@ -119,3 +119,20 @@ win-installer-welcome-update =
 win-installer-older-ask = { $version }より新しいInbox Classic { $installed }がインストールされています。それでも古いバージョンをインストールしますか？
 win-installer-still-running = Inbox Classicは実行中です。終了してから、もう一度お試しください。
 win-installer-remove-mail-ask = アカウント、ダウンロードしたメール、送信待ちのメッセージ、設定、連絡先、ルール、暗号化キーを含む、Inbox Classicのローカル データも削除しますか？サーバー上のメールと、システムの資格情報ストアのエントリは残ります。
+
+## Updates (the installer's copy; the Microsoft Store and the other platforms update themselves)
+
+# review: new
+win-check-updates = アップデートを確認(&U)...
+# review: new
+win-update-available-title = Inbox Classic { $version } を利用できます
+# review: new
+win-update-available = 現在のバージョンは { $current } です。アップデートするには、リリースのページからインストーラーをダウンロードして実行してください。メールと設定はそのまま残ります。
+# review: new
+win-update-notify = クリックしてダウンロードします。
+# review: new
+win-update-download = ダウンロード(&D)
+# review: new
+win-update-current = 最新バージョンの Inbox Classic { $version } を使用しています。
+# review: new
+win-update-failed = アップデートを確認できませんでした。インターネット接続を確認して、もう一度お試しください。

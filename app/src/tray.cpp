@@ -28,6 +28,8 @@ uint64_t g_unread = 0;
 int64_t g_noteFolder = 0;
 uint64_t g_noteUid = 0;
 int64_t g_noteAccount = 0;
+// the notification shown last is about a new version
+bool g_noteUpdate = false;
 // the accounts' state: how many need a sign-in (the warning sign on the icon while above 0) and the core's words for
 // all of them, and the icon with the sign
 uint32_t g_signIn = 0;
@@ -369,10 +371,16 @@ void TrayNotifyAccount(HWND main, const std::wstring& title, const std::wstring&
     g_noteAccount = account;
 }
 
+void TrayNotifyUpdate(HWND main, const std::wstring& title, const std::wstring& text) {
+    TrayNotify(main, title, text, 0, 0);
+    g_noteUpdate = true;
+}
+
 void TrayNotify(HWND main, const std::wstring& title, const std::wstring& text, int64_t folder, uint64_t uid) {
     g_noteFolder = folder;
     g_noteUid = uid;
     g_noteAccount = 0;
+    g_noteUpdate = false;
     NOTIFYICONDATAW data = Data(main);
     data.uFlags = NIF_INFO;
     wcsncpy_s(data.szInfoTitle, title.c_str(), _TRUNCATE);
@@ -408,6 +416,9 @@ TrayAction TrayMessage(HWND main, UINT message, WPARAM, LPARAM lParam, int64_t& 
     case WM_CONTEXTMENU:
         return TrayAction::Menu;
     case NIN_BALLOONUSERCLICK:
+        if (g_noteUpdate) {
+            return TrayAction::Update;
+        }
         if (g_noteAccount) {
             account = g_noteAccount;
             return TrayAction::Account;

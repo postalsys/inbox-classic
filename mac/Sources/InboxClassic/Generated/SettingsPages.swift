@@ -212,7 +212,7 @@ enum Setting {
         case .sendDelay: return .uiSendDelay
         case .defaultMailApp: return .cmdDefaultApp
         case .emlDefault: return .uiEmlDefault
-        case .checkForUpdates: return .macCheckUpdatesAutomatically
+        case .checkForUpdates: return .uiCheckUpdatesAutomatically
         case .layout: return .uiLayoutLabel
         case .groupByConversation: return .uiGroupByConversation
         case .conversationOrder: return .uiConversationOrder

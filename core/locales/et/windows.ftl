@@ -134,3 +134,20 @@ win-installer-welcome-update =
 win-installer-older-ask = Installitud on Inbox Classic { $installed }, mis on uuem kui { $version }. Kas installida vanem versioon siiski?
 win-installer-still-running = Inbox Classic töötab endiselt. Sulgege see ja proovige uuesti.
 win-installer-remove-mail-ask = Kas eemaldada ka kõik Inbox Classicu kohalikud andmed, sealhulgas kontod, kirjad, seaded, kontaktid ja võtmed? Serverites olevad kirjad ning Windowsi mandaadihalduri kirjed säilivad.
+
+## Updates (the installer's copy; the Microsoft Store and the other platforms update themselves)
+
+# review: new
+win-check-updates = &Kontrolli uuendusi...
+# review: new
+win-update-available-title = Inbox Classic { $version } on saadaval
+# review: new
+win-update-available = Teil on versioon { $current }. Uuendamiseks laadige väljalaske lehelt alla installer ja käivitage see. Teie e-kirjad ja sätted säilivad.
+# review: new
+win-update-notify = Klõpsake allalaadimiseks.
+# review: new
+win-update-download = &Laadi alla
+# review: new
+win-update-current = Teil on uusim versioon, Inbox Classic { $version }.
+# review: new
+win-update-failed = Uuendusi ei õnnestunud kontrollida. Kontrollige internetiühendust ja proovige uuesti.

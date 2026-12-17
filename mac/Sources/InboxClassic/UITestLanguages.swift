@@ -51,7 +51,7 @@ extension UITest {
         check(shown.pane == .general && settings.title == Text.uiSettingsGeneral.text, "it opens on the pane chosen last, titled by it (\(settings.title))")
         await showPane(shown, .general)
         check(settings.title == Text.uiSettingsGeneral.text, "General titles the window General (\(settings.title))")
-        check(shown.checkUpdates.title == Text.macCheckUpdatesAutomatically.text && !shown.checkUpdates.isEnabled,
+        check(shown.checkUpdates.title == Text.uiCheckUpdatesAutomatically.text && !shown.checkUpdates.isEnabled,
               "General has Check for updates automatically, disabled in a build without updates")
         let deutsch = titles.firstIndex(of: "Deutsch") ?? 2
         onMain { self.choose(popup, deutsch) }

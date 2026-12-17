@@ -726,6 +726,8 @@ ui-book-exported = { $count ->
 ui-book-not-exported = Adresář nelze uložit: { $reason }
 ui-code-copied = Kód zkopírován
 ui-codes-in-notifications = &Zobrazovat přihlašovací kódy v oznámeních o nové poště
+# review: new
+ui-check-updates-automatically = &Automaticky vyhledávat aktualizace
 ui-tool-unread-only = Nepřečtené
 ui-no-unread = Nejsou tu žádné nepřečtené zprávy.
 ui-pictures-always-sender = Vždy stahovat obrázky od { $sender }

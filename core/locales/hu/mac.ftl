@@ -23,7 +23,6 @@ mac-no-updates = Az Inbox Classic ezen verziója nem támogatja az automatikus f
 ## Settings
 
 mac-settings-title = Beállítások
-mac-check-updates-automatically = Frissítések automatikus keresése
 mac-settings-updates = Frissítések
 
 ## Dialogs

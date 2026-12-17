@@ -25,7 +25,6 @@ mac-no-updates = Phiên bản Inbox Classic này không hỗ trợ cập nhật 
 
 mac-settings-title = Cài đặt
 # the Mac only: Sparkle's automatic check for a new version, in General
-mac-check-updates-automatically = Tự động kiểm tra cập nhật
 # the title of that group, in the label column of the pane
 mac-settings-updates = Cập nhật
 

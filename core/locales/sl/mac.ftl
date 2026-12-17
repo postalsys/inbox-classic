@@ -23,7 +23,6 @@ mac-no-updates = Ta različica programa Inbox Classic ne podpira samodejnih poso
 ## Settings
 
 mac-settings-title = Nastavitve
-mac-check-updates-automatically = Samodejno preveri posodobitve
 mac-settings-updates = Posodobitve
 
 ## Dialogs

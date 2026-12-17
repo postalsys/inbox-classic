@@ -408,6 +408,8 @@ typedef enum PeEventKind {
   // takes it in (`pe_inspection_refresh`), a Copy BODYSTRUCTURE waiting for it copies
   // `pe_message_body_structure_to_copy`
   PE_EVENT_KIND_STRUCTURE_FETCHED = 45,
+  // The check `uid` of `pe_update_check_start` is done: `pe_update_check_result`
+  PE_EVENT_KIND_UPDATE_CHECKED = 46,
 } PeEventKind;
 
 typedef enum PeSecurity {
@@ -860,6 +862,17 @@ typedef enum PeSyncProbe {
   // It could not be reached: `pe_settings_sync_probe` says why
   PE_SYNC_PROBE_PROBLEM = 3,
 } PeSyncProbe;
+
+typedef enum PeUpdateState {
+  // No such check, or it is still running
+  PE_UPDATE_STATE_UNKNOWN = 0,
+  // This is the newest version
+  PE_UPDATE_STATE_CURRENT = 1,
+  // A newer version is out
+  PE_UPDATE_STATE_AVAILABLE = 2,
+  // The check got no answer
+  PE_UPDATE_STATE_FAILED = 3,
+} PeUpdateState;
 
 // The accounts; free with `pe_account_list_free`
 typedef struct PeAccountList PeAccountList;
@@ -2451,6 +2464,17 @@ typedef struct PeLanguage {
   // Its name in itself, `Deutsch`
   const char *name;
 } PeLanguage;
+
+// What a check found
+typedef struct PeUpdateCheck {
+  enum PeUpdateState state;
+  // Whether the app says so: always after Help > Check for Updates, once per new version after a check by itself
+  bool tell;
+  // UTF-8, the newest version for `Current` and `Available`, NULL otherwise: free with `pe_string_free`
+  char *version;
+  // UTF-8, the page of the newer version's release for `Available`, NULL otherwise: free with `pe_string_free`
+  char *page;
+} PeUpdateCheck;
 
 #ifdef __cplusplus
 extern "C" {
@@ -6776,6 +6800,39 @@ char *pe_date_locale(const char *region);
 // one Windows itself uses in that language (`Yu Gothic UI`), empty for the system's default GUI font. Free with
 // `pe_string_free`.
 char *pe_windows_font(void);
+
+// Whether the app checks for a new version by itself (Options' Check for updates automatically)
+//
+// # Safety
+// `core` must be a live handle.
+bool pe_checks_for_updates(const struct PeCore *core);
+
+// # Safety
+// `core` must be a live handle.
+bool pe_set_checks_for_updates(const struct PeCore *core, bool on);
+
+// Asks for the latest release in the background: `UpdateChecked` follows with the request this returns, for
+// `pe_update_check_result`. `asked` for Help > Check for Updates; otherwise the check runs only while the setting is
+// on and a day after the one before, and 0 says it was not due.
+//
+// # Safety
+// `core` must be a live handle.
+uint64_t pe_update_check_start(const struct PeCore *core,
+                               bool asked);
+
+// What the check `request` found, once (at `UpdateChecked`); `Unknown` while it runs or for no such check
+//
+// # Safety
+// `core` must be a live handle.
+struct PeUpdateCheck pe_update_check_result(const struct PeCore *core,
+                                            uint64_t request);
+
+// Checks ask `url` (`http://` too) in place of GitHub: the UI test's `--update-server`, with `--test-hooks` only
+//
+// # Safety
+// `core` must be a live handle, `url` a NUL-terminated string.
+void pe_core_use_test_update_server(const struct PeCore *core,
+                                    const char *url);
 
 #ifdef __cplusplus
 }  // extern "C"

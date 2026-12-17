@@ -21,7 +21,6 @@ mac-no-updates = See Inbox Classicu versioon ei toeta automaatseid uuendusi. Uus
 ## Settings
 
 mac-settings-title = Seaded
-mac-check-updates-automatically = Otsi uuendusi automaatselt
 mac-settings-updates = Uuendused
 
 ## Dialogs

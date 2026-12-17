@@ -140,3 +140,20 @@ win-installer-welcome-update =
 win-installer-older-ask = Inbox Classic { $installed } är installerat, vilket är nyare än { $version }. Vill du installera den äldre versionen ändå?
 win-installer-still-running = Inbox Classic körs fortfarande. Stäng programmet och försök igen.
 win-installer-remove-mail-ask = Vill du även ta bort alla lokala data för Inbox Classic, inklusive konton, inställningar, sparad e-post och meddelanden som väntar i Utkorgen? E-post på servrarna och poster i Windows Autentiseringshanterare finns kvar.
+
+## Updates (the installer's copy; the Microsoft Store and the other platforms update themselves)
+
+# review: new
+win-check-updates = &Sök efter uppdateringar...
+# review: new
+win-update-available-title = Inbox Classic { $version } finns
+# review: new
+win-update-available = Du har version { $current }. Uppdatera genom att hämta installationsprogrammet från versionens sida och köra det. Din e-post och dina inställningar behålls.
+# review: new
+win-update-notify = Klicka för att hämta den.
+# review: new
+win-update-download = &Hämta
+# review: new
+win-update-current = Du har den senaste versionen, Inbox Classic { $version }.
+# review: new
+win-update-failed = Det gick inte att söka efter uppdateringar. Kontrollera internetanslutningen och försök igen.

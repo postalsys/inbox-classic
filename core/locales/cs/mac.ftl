@@ -21,7 +21,6 @@ mac-no-updates = Tato verze Inbox Classic nepodporuje automatické aktualizace. 
 ## Settings
 
 mac-settings-title = Nastavení
-mac-check-updates-automatically = Automaticky vyhledávat aktualizace
 mac-settings-updates = Aktualizace
 
 ## Dialogs

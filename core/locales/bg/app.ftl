@@ -719,6 +719,8 @@ ui-book-exported = { $count ->
 ui-book-not-exported = Адресната книга не можа да бъде запазена: { $reason }
 ui-code-copied = Кодът е копиран
 ui-codes-in-notifications = Показва&не на кодовете за влизане в известията за нова поща
+# review: new
+ui-check-updates-automatically = &Автоматична проверка за обновления
 ui-tool-unread-only = Непрочетени
 ui-no-unread = Тук няма непрочетени съобщения.
 ui-pictures-always-sender = Винаги да се изтеглят изображенията от { $sender }

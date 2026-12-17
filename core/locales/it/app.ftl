@@ -718,6 +718,8 @@ ui-book-exported = { $count ->
 ui-book-not-exported = Impossibile salvare la rubrica: { $reason }
 ui-code-copied = Codice copiato
 ui-codes-in-notifications = &Mostra i codici di accesso nelle notifiche di nuova posta
+# review: new
+ui-check-updates-automatically = C&erca aggiornamenti automaticamente
 ui-tool-unread-only = Da leggere
 ui-no-unread = Qui non ci sono messaggi da leggere.
 ui-pictures-always-sender = Scarica sempre le immagini da { $sender }

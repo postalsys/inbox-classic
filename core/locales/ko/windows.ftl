@@ -126,3 +126,20 @@ win-installer-welcome-update =
 win-installer-older-ask = 설치하려는 { $version } 버전보다 새 버전인 Inbox Classic { $installed } 버전이 설치되어 있습니다. 그래도 이전 버전을 설치하시겠습니까?
 win-installer-still-running = Inbox Classic이 아직 실행 중입니다. 닫은 후 다시 시도하십시오.
 win-installer-remove-mail-ask = 계정, 다운로드한 메일, 대기 중인 메시지, 설정, 연락처, 규칙, 암호화 키를 포함한 Inbox Classic의 로컬 데이터도 제거하시겠습니까? 서버의 메일과 시스템 자격 증명 저장소의 항목은 남아 있습니다.
+
+## Updates (the installer's copy; the Microsoft Store and the other platforms update themselves)
+
+# review: new
+win-check-updates = 업데이트 확인(&U)...
+# review: new
+win-update-available-title = Inbox Classic { $version } 사용 가능
+# review: new
+win-update-available = 현재 버전은 { $current }입니다. 업데이트하려면 릴리스 페이지에서 설치 프로그램을 다운로드하여 실행하세요. 메일과 설정은 그대로 유지됩니다.
+# review: new
+win-update-notify = 클릭하여 다운로드하세요.
+# review: new
+win-update-download = 다운로드(&D)
+# review: new
+win-update-current = 최신 버전인 Inbox Classic { $version }을(를) 사용하고 있습니다.
+# review: new
+win-update-failed = 업데이트를 확인할 수 없습니다. 인터넷 연결을 확인한 후 다시 시도하세요.

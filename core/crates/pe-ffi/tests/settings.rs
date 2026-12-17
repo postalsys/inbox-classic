@@ -7,7 +7,7 @@ fn on(platform: &str) -> impl Iterator<Item = &'static str> + '_ {
     SETTINGS.iter().filter(move |s| s.6.contains(&platform)).map(|s| s.2)
 }
 
-/// The settings only some platforms have: the Mac's own updates; dark messages on all three, which all follow a dark
+/// The settings only some platforms have: updates on the Mac and Windows, not Linux; dark messages on all three, which all follow a dark
 /// system
 #[test]
 fn some_settings_are_on_some_platforms() {
@@ -15,6 +15,7 @@ fn some_settings_are_on_some_platforms() {
         assert!(on(platform).any(|id| id == "dark_messages"), "{platform}");
     }
     assert!(on("mac").any(|id| id == "check_for_updates"));
+    assert!(on("windows").any(|id| id == "check_for_updates"));
     assert!(!on("linux").any(|id| id == "check_for_updates"));
 }
 

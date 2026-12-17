@@ -1375,6 +1375,16 @@ Screenshots: `help-1-about`
 
 - About shows the version
 
+### Check for Updates (Windows)
+
+Screenshots: `help-1b-update`
+
+The test's server plays GitHub's latest release (`--update-server`); the Mac updates with Sparkle, Linux with its
+package managers.
+
+- Help > Check for Updates shows a newer version with Download, which opens its release's page
+- with the newest version already, it says so
+
 ## 48. Help
 
 Screenshots: `help-2-contents`, `help-3-search` (Windows, Linux), `help-4-topic`

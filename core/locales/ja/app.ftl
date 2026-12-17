@@ -678,6 +678,8 @@ ui-book-exported = { $count }件の連絡先を{ $file }に保存しました。
 ui-book-not-exported = アドレス帳を保存できませんでした：{ $reason }
 ui-code-copied = コードをコピーしました
 ui-codes-in-notifications = 新着メールの通知にサインイン コードを表示する(&C)
+# review: new
+ui-check-updates-automatically = アップデートを自動的に確認(&U)
 ui-tool-unread-only = 未読
 ui-no-unread = ここには未読メッセージはありません。
 ui-pictures-always-sender = { $sender }からの画像を常にダウンロードする

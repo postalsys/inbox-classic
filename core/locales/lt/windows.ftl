@@ -137,3 +137,20 @@ win-installer-welcome-update = Bus atnaujinta Inbox Classic: versija { $installe
 win-installer-older-ask = Jau įdiegta naujesnė Inbox Classic versija ({ $installed }). Vis tiek įdiegti senesnę versiją ({ $version })?
 win-installer-still-running = Inbox Classic vis dar veikia. Uždarykite ją ir bandykite dar kartą.
 win-installer-remove-mail-ask = Taip pat pašalinti visus vietinius Inbox Classic duomenis, įskaitant paskyras, laiškus, siuntimo eilę, nuostatas, adresatus, taisykles ir šifravimo raktus? Laiškai serveriuose ir įrašai sistemos prisijungimo duomenų saugykloje liks.
+
+## Updates (the installer's copy; the Microsoft Store and the other platforms update themselves)
+
+# review: new
+win-check-updates = &Ieškoti naujinių...
+# review: new
+win-update-available-title = Galima Inbox Classic { $version }
+# review: new
+win-update-available = Turite versiją { $current }. Norėdami atnaujinti, atsisiųskite diegimo programą iš leidimo puslapio ir ją paleiskite. Jūsų laiškai ir nuostatos išlieka.
+# review: new
+win-update-notify = Spustelėkite, kad atsisiųstumėte.
+# review: new
+win-update-download = &Atsisiųsti
+# review: new
+win-update-current = Turite naujausią versiją, Inbox Classic { $version }.
+# review: new
+win-update-failed = Nepavyko ieškoti naujinių. Patikrinkite interneto ryšį ir bandykite dar kartą.
