@@ -5,26 +5,25 @@
 #   1. fills in installer/msix/AppxManifest.xml and draws the package's logos from app/res (rsvg-convert)
 #   2. packs it with makeappx on the Windows build machine and copies it back
 #
-# MSIX_NAME and MSIX_PUBLISHER are the package identity from Partner Center (Product management > Product identity:
-# Package/Identity/Name and Package/Identity/Publisher); the defaults are a test identity. The Store signs what is
-# uploaded, so the package is left unsigned, unless TEST_SIGN=1: then it is signed with a self-signed certificate of
-# the test publisher on the build machine (made there once and trusted in LocalMachine\TrustedPeople), for
-# installing it there with Add-AppxPackage, which has to run on the desktop (a scheduled task), not over SSH.
+# The package identity is the one Partner Center gives the app (Apps and games > Inbox Classic > Product identity,
+# Store ID 9NHFWZ6LV51F): Package/Identity/Name, Package/Identity/Publisher and PublisherDisplayName, which the
+# manifest must carry exactly. MSIX_NAME and MSIX_PUBLISHER replace the first two. The Store signs what is uploaded,
+# so the package is left unsigned, unless TEST_SIGN=1: then it is built for the test publisher "CN=Postal Systems
+# Test" and signed with its self-signed certificate on the build machine (made there once and trusted in
+# LocalMachine\TrustedPeople), for installing it there with Add-AppxPackage, which has to run on the desktop (a
+# scheduled task), not over SSH.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 . scripts/win-env.sh
 
 NAME=${MSIX_NAME:-PostalSystems.InboxClassic}
-PUBLISHER=${MSIX_PUBLISHER:-CN=Postal Systems Test}
+PUBLISHER=${MSIX_PUBLISHER:-CN=C2A1BC25-684A-4250-A5DD-CAE0D1120ECD}
+[ "${TEST_SIGN:-}" = 1 ] && PUBLISHER="CN=Postal Systems Test"
 VERSION=$(sed -n 's/^version = "\([0-9.]*\)"/\1/p' core/Cargo.toml | head -1)
 SDK='C:\Program Files (x86)\Windows Kits\10\bin\10.0.26100.0\x64'
 
 if [ ! -f dist/InboxClassic/InboxClassic.exe ]; then
     echo "dist/InboxClassic/InboxClassic.exe is missing: run scripts/build-installer.sh first" >&2
-    exit 1
-fi
-if [ "${TEST_SIGN:-}" = 1 ] && [ "$PUBLISHER" != "CN=Postal Systems Test" ]; then
-    echo "TEST_SIGN is for the test identity only" >&2
     exit 1
 fi
 
