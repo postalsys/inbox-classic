@@ -1,5 +1,24 @@
 # Changelog
 
+## [0.30.0](https://github.com/postalsys/inbox-classic/compare/v0.29.1...v0.30.0) (2026-12-19)
+
+
+### Features
+
+* **release:** the Windows installer goes to winget's package list ([b8aa042](https://github.com/postalsys/inbox-classic/commit/b8aa042cbe2a6c6aa8350fee557b84bc0d5c4915))
+* **release:** the Windows installer goes to winget's package list ([a164c46](https://github.com/postalsys/inbox-classic/commit/a164c46cc41caf81cd07202d58bd1584910886d4))
+* **windows:** build the Store package with the identity Partner Center gave the app ([4118369](https://github.com/postalsys/inbox-classic/commit/41183696b50a45705654dd92d7b78175a99b6607))
+* **windows:** build the Store package with the identity Partner Center gave the app ([cf8a64f](https://github.com/postalsys/inbox-classic/commit/cf8a64fd13e3d5e82954f5ca5d1f06d611fba86f))
+* **windows:** check for a new version, Help &gt; Check for Updates ([def1b8f](https://github.com/postalsys/inbox-classic/commit/def1b8f56225d96322325018c22cf89a3ed9e730))
+* **windows:** check for a new version, Help &gt; Check for Updates ([fa35b93](https://github.com/postalsys/inbox-classic/commit/fa35b9314a4341e75b3587513c1fa143a28a8bb6))
+* **windows:** the Microsoft Store package (MSIX) ([6208cd6](https://github.com/postalsys/inbox-classic/commit/6208cd6cfae88daac92c405c9e8e19d842999d92))
+* **windows:** the Microsoft Store package, and a packaged copy's default apps and agent command ([81b44fc](https://github.com/postalsys/inbox-classic/commit/81b44fce3fcf3b9cf9e26f4da9989afd7af9772c))
+
+
+### Bug Fixes
+
+* **i18n:** review updates and affected help in every language ([e0f5bb7](https://github.com/postalsys/inbox-classic/commit/e0f5bb74cd315189388e335997865ef022e434d6))
+
 ## [0.29.1](https://github.com/postalsys/inbox-classic/compare/v0.29.0...v0.29.1) (2026-12-16)
 
 
