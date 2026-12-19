@@ -718,7 +718,6 @@ ui-book-exported = { $count ->
 ui-book-not-exported = Adressekartoteket kunne ikke gemmes: { $reason }
 ui-code-copied = Koden er kopieret
 ui-codes-in-notifications = &Vis loginkoder i notifikationer om ny mail
-# review: new
 ui-check-updates-automatically = Søg automatisk &efter opdateringer
 ui-tool-unread-only = Ulæste
 ui-no-unread = Der er ingen ulæste meddelelser her.

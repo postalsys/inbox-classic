@@ -717,7 +717,6 @@ ui-book-exported = { $count ->
 ui-book-not-exported = Het adresboek kon niet worden opgeslagen: { $reason }
 ui-code-copied = De code is gekopieerd
 ui-codes-in-notifications = Aanmeldcodes tonen &in meldingen van nieuwe e-mail
-# review: new
 ui-check-updates-automatically = Automatisch &controleren op updates
 ui-tool-unread-only = Ongelezen
 ui-no-unread = Er zijn hier geen ongelezen berichten.

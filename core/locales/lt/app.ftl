@@ -731,7 +731,6 @@ ui-book-exported = { $count ->
 ui-book-not-exported = Adresų knygelės įrašyti nepavyko: { $reason }
 ui-code-copied = Kodas nukopijuotas
 ui-codes-in-notifications = &Rodyti prisijungimo kodus pranešimuose apie naujus laiškus
-# review: new
 ui-check-updates-automatically = Automatiškai ieškoti &naujinių
 ui-tool-unread-only = Neskaityti
 ui-no-unread = Čia neskaitytų laiškų nėra.

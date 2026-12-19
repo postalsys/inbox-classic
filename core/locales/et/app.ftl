@@ -714,7 +714,6 @@ ui-book-exported = { $count ->
 ui-book-not-exported = Aadressiraamatut ei saanud salvestada: { $reason }
 ui-code-copied = Kood kopeeriti
 ui-codes-in-notifications = &Näita uute kirjade teatistes sisselogimiskoode
-# review: new
 ui-check-updates-automatically = &Otsi uuendusi automaatselt
 ui-tool-unread-only = Lugemata
 ui-no-unread = Siin pole lugemata kirju.

@@ -136,17 +136,10 @@ win-installer-remove-mail-ask = Az Inbox Classic összes helyi adatát is eltáv
 
 ## Updates (the installer's copy; the Microsoft Store and the other platforms update themselves)
 
-# review: new
 win-check-updates = &Frissítések keresése...
-# review: new
 win-update-available-title = Elérhető az Inbox Classic { $version }
-# review: new
-win-update-available = A(z) { $current } verzió van telepítve. A frissítéshez töltse le a telepítőt a kiadás oldaláról, és futtassa. A levelei és a beállításai megmaradnak.
-# review: new
-win-update-notify = Kattintson a letöltéshez.
-# review: new
+win-update-available = A telepített verzió: { $current }. A frissítéshez töltse le a telepítőt a kiadás oldaláról, és futtassa. A levelei és a beállításai megmaradnak.
+win-update-notify = Kattintson a frissítés részleteiért.
 win-update-download = &Letöltés
-# review: new
-win-update-current = A legújabb verzió van telepítve: Inbox Classic { $version }.
-# review: new
+win-update-current = Nem található újabb verzió. A telepített verzió: Inbox Classic { $version }.
 win-update-failed = Nem sikerült frissítéseket keresni. Ellenőrizze az internetkapcsolatot, és próbálja újra.

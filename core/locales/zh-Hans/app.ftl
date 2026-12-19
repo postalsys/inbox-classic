@@ -693,7 +693,6 @@ ui-book-exported = 已将{ $count }个联系人保存到{ $file }。
 ui-book-not-exported = 无法保存通讯簿：{ $reason }
 ui-code-copied = 已复制验证码
 ui-codes-in-notifications = 在新邮件通知中显示登录验证码(&C)
-# review: new
 ui-check-updates-automatically = 自动检查更新(&U)
 ui-tool-unread-only = 未读
 ui-no-unread = 这里没有未读邮件。

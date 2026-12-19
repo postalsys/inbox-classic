@@ -140,17 +140,10 @@ win-installer-remove-mail-ask = Taip pat pašalinti visus vietinius Inbox Classi
 
 ## Updates (the installer's copy; the Microsoft Store and the other platforms update themselves)
 
-# review: new
 win-check-updates = &Ieškoti naujinių...
-# review: new
-win-update-available-title = Galima Inbox Classic { $version }
-# review: new
-win-update-available = Turite versiją { $current }. Norėdami atnaujinti, atsisiųskite diegimo programą iš leidimo puslapio ir ją paleiskite. Jūsų laiškai ir nuostatos išlieka.
-# review: new
-win-update-notify = Spustelėkite, kad atsisiųstumėte.
-# review: new
+win-update-available-title = Išleista Inbox Classic { $version } versija
+win-update-available = Turite versiją { $current }. Norėdami atnaujinti, atsisiųskite diegimo programą iš leidimo puslapio ir ją paleiskite. Jūsų laiškai ir nustatymai išlieka.
+win-update-notify = Spustelėkite, jei norite peržiūrėti naujinimo informaciją.
 win-update-download = &Atsisiųsti
-# review: new
-win-update-current = Turite naujausią versiją, Inbox Classic { $version }.
-# review: new
+win-update-current = Naujesnės versijos nerasta. Turite Inbox Classic { $version }.
 win-update-failed = Nepavyko ieškoti naujinių. Patikrinkite interneto ryšį ir bandykite dar kartą.

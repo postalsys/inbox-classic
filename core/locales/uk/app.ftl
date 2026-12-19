@@ -739,7 +739,6 @@ ui-book-exported = { $count ->
 ui-book-not-exported = Не вдалося зберегти адресну книгу: { $reason }
 ui-code-copied = Код скопійовано
 ui-codes-in-notifications = &Показувати коди входу в сповіщеннях про нову пошту
-# review: new
 ui-check-updates-automatically = &Автоматично перевіряти наявність оновлень
 ui-tool-unread-only = Непрочитані
 ui-no-unread = Тут немає непрочитаних повідомлень.

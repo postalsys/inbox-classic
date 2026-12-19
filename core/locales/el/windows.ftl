@@ -141,17 +141,10 @@ win-installer-remove-mail-ask = Θέλετε να διαγραφούν επίσ�
 
 ## Updates (the installer's copy; the Microsoft Store and the other platforms update themselves)
 
-# review: new
 win-check-updates = Έλεγχος για &ενημερώσεις...
-# review: new
 win-update-available-title = Το Inbox Classic { $version } είναι διαθέσιμο
-# review: new
 win-update-available = Έχετε την έκδοση { $current }. Για ενημέρωση, κατεβάστε το πρόγραμμα εγκατάστασης από τη σελίδα της έκδοσης και εκτελέστε το. Η αλληλογραφία και οι ρυθμίσεις σας διατηρούνται.
-# review: new
-win-update-notify = Κάντε κλικ για να το κατεβάσετε.
-# review: new
+win-update-notify = Κάντε κλικ για λεπτομέρειες της ενημέρωσης.
 win-update-download = &Λήψη
-# review: new
-win-update-current = Έχετε την πιο πρόσφατη έκδοση, Inbox Classic { $version }.
-# review: new
+win-update-current = Δεν βρέθηκε νεότερη έκδοση. Έχετε το Inbox Classic { $version }.
 win-update-failed = Δεν ήταν δυνατός ο έλεγχος για ενημερώσεις. Ελέγξτε τη σύνδεσή σας στο διαδίκτυο και δοκιμάστε ξανά.

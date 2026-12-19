@@ -129,17 +129,10 @@ win-installer-remove-mail-ask = 계정, 다운로드한 메일, 대기 중인 �
 
 ## Updates (the installer's copy; the Microsoft Store and the other platforms update themselves)
 
-# review: new
 win-check-updates = 업데이트 확인(&U)...
-# review: new
 win-update-available-title = Inbox Classic { $version } 사용 가능
-# review: new
-win-update-available = 현재 버전은 { $current }입니다. 업데이트하려면 릴리스 페이지에서 설치 프로그램을 다운로드하여 실행하세요. 메일과 설정은 그대로 유지됩니다.
-# review: new
-win-update-notify = 클릭하여 다운로드하세요.
-# review: new
+win-update-available = 현재 버전은 { $current }입니다. 업데이트하려면 릴리스 페이지에서 설치 프로그램을 다운로드하여 실행하십시오. 메일과 설정은 그대로 유지됩니다.
+win-update-notify = 업데이트 세부 정보를 보려면 클릭하십시오.
 win-update-download = 다운로드(&D)
-# review: new
-win-update-current = 최신 버전인 Inbox Classic { $version }을(를) 사용하고 있습니다.
-# review: new
-win-update-failed = 업데이트를 확인할 수 없습니다. 인터넷 연결을 확인한 후 다시 시도하세요.
+win-update-current = 더 새로운 버전을 찾지 못했습니다. 현재 Inbox Classic { $version } 버전을 사용하고 있습니다.
+win-update-failed = 업데이트를 확인할 수 없습니다. 인터넷 연결을 확인한 후 다시 시도하십시오.

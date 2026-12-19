@@ -730,7 +730,6 @@ ui-book-exported = { $count ->
 ui-book-not-exported = Adresár sa nepodarilo uložiť: { $reason }
 ui-code-copied = Kód bol skopírovaný
 ui-codes-in-notifications = &Zobrazovať jednorazové kódy v upozorneniach na novú poštu
-# review: new
 ui-check-updates-automatically = &Automaticky vyhľadávať aktualizácie
 ui-tool-unread-only = Neprečítané
 ui-no-unread = Nie sú tu žiadne neprečítané správy.

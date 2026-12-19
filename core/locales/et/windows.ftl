@@ -137,17 +137,10 @@ win-installer-remove-mail-ask = Kas eemaldada ka kõik Inbox Classicu kohalikud 
 
 ## Updates (the installer's copy; the Microsoft Store and the other platforms update themselves)
 
-# review: new
 win-check-updates = &Kontrolli uuendusi...
-# review: new
 win-update-available-title = Inbox Classic { $version } on saadaval
-# review: new
-win-update-available = Teil on versioon { $current }. Uuendamiseks laadige väljalaske lehelt alla installer ja käivitage see. Teie e-kirjad ja sätted säilivad.
-# review: new
-win-update-notify = Klõpsake allalaadimiseks.
-# review: new
+win-update-available = Teil on versioon { $current }. Uuendamiseks laadige väljalaske lehelt alla installer ja käivitage see. Teie kirjad ja seaded säilivad.
+win-update-notify = Uuenduse üksikasjade vaatamiseks klõpsake teatisel.
 win-update-download = &Laadi alla
-# review: new
-win-update-current = Teil on uusim versioon, Inbox Classic { $version }.
-# review: new
+win-update-current = Uuemat versiooni ei leitud. Teil on Inbox Classic { $version }.
 win-update-failed = Uuendusi ei õnnestunud kontrollida. Kontrollige internetiühendust ja proovige uuesti.

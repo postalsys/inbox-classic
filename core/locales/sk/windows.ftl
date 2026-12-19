@@ -143,17 +143,10 @@ win-installer-remove-mail-ask = Odstrániť aj miestne údaje Inbox Classic vrá
 
 ## Updates (the installer's copy; the Microsoft Store and the other platforms update themselves)
 
-# review: new
 win-check-updates = &Vyhľadať aktualizácie...
-# review: new
 win-update-available-title = Je k dispozícii Inbox Classic { $version }
-# review: new
 win-update-available = Máte verziu { $current }. Ak chcete aktualizovať, stiahnite inštalačný program zo stránky vydania a spustite ho. Pošta aj nastavenia zostanú zachované.
-# review: new
-win-update-notify = Kliknutím ho stiahnete.
-# review: new
+win-update-notify = Kliknutím zobrazíte podrobnosti o aktualizácii.
 win-update-download = &Stiahnuť
-# review: new
-win-update-current = Máte najnovšiu verziu, Inbox Classic { $version }.
-# review: new
+win-update-current = Novšia verzia sa nenašla. Máte Inbox Classic { $version }.
 win-update-failed = Aktualizácie sa nepodarilo vyhľadať. Skontrolujte pripojenie na internet a skúste to znova.

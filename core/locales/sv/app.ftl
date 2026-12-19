@@ -717,7 +717,6 @@ ui-book-exported = { $count ->
 ui-book-not-exported = Det gick inte att spara adressboken: { $reason }
 ui-code-copied = Koden kopierades
 ui-codes-in-notifications = V&isa engångskoder i aviseringar om ny e-post
-# review: new
 ui-check-updates-automatically = Sök &efter uppdateringar automatiskt
 ui-tool-unread-only = Olästa
 ui-no-unread = Det finns inga olästa meddelanden här.

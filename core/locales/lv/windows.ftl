@@ -147,17 +147,10 @@ win-installer-remove-mail-ask = Vai dzēst arī Inbox Classic vietējos datus, t
 
 ## Updates (the installer's copy; the Microsoft Store and the other platforms update themselves)
 
-# review: new
 win-check-updates = &Meklēt atjauninājumus...
-# review: new
 win-update-available-title = Ir pieejama Inbox Classic { $version }
-# review: new
 win-update-available = Jums ir versija { $current }. Lai atjauninātu, lejupielādējiet instalētāju no laidiena lapas un palaidiet to. Jūsu pasts un iestatījumi tiek saglabāti.
-# review: new
-win-update-notify = Noklikšķiniet, lai to lejupielādētu.
-# review: new
+win-update-notify = Noklikšķiniet, lai skatītu informāciju par atjauninājumu.
 win-update-download = &Lejupielādēt
-# review: new
-win-update-current = Jums ir jaunākā versija, Inbox Classic { $version }.
-# review: new
+win-update-current = Jaunāka versija netika atrasta. Jums ir Inbox Classic { $version }.
 win-update-failed = Neizdevās pārbaudīt atjauninājumus. Pārbaudiet interneta savienojumu un mēģiniet vēlreiz.

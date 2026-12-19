@@ -745,7 +745,6 @@ ui-book-exported = { $count ->
 ui-book-not-exported = Imenika ni bilo mogoče shraniti: { $reason }
 ui-code-copied = Koda je kopirana
 ui-codes-in-notifications = &Pokaži kode za prijavo v obvestilih o novi pošti
-# review: new
 ui-check-updates-automatically = &Samodejno preveri posodobitve
 ui-tool-unread-only = Neprebrano
 ui-no-unread = Tukaj ni neprebranih sporočil.

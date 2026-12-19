@@ -148,17 +148,10 @@ win-installer-remove-mail-ask = Da li želite da uklonite sve lokalne podatke pr
 
 ## Updates (the installer's copy; the Microsoft Store and the other platforms update themselves)
 
-# review: new
 win-check-updates = &Potraži ažuriranja...
-# review: new
 win-update-available-title = Dostupan je Inbox Classic { $version }
-# review: new
 win-update-available = Imate verziju { $current }. Za ažuriranje preuzmite instalacioni program sa stranice izdanja i pokrenite ga. Vaša pošta i podešavanja ostaju sačuvani.
-# review: new
-win-update-notify = Kliknite da ga preuzmete.
-# review: new
+win-update-notify = Kliknite za detalje ažuriranja.
 win-update-download = &Preuzmi
-# review: new
-win-update-current = Imate najnoviju verziju, Inbox Classic { $version }.
-# review: new
+win-update-current = Novija verzija nije pronađena. Koristite Inbox Classic { $version }.
 win-update-failed = Provera ažuriranja nije uspela. Proverite internet vezu i pokušajte ponovo.

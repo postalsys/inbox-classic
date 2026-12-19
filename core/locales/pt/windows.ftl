@@ -141,17 +141,10 @@ win-installer-remove-mail-ask = Remover também todos os dados locais do Inbox C
 
 ## Updates (the installer's copy; the Microsoft Store and the other platforms update themselves)
 
-# review: new
 win-check-updates = &Procurar atualizações...
-# review: new
 win-update-available-title = O Inbox Classic { $version } está disponível
-# review: new
 win-update-available = Tem a versão { $current }. Para atualizar, transfira o instalador da página da versão e execute-o. O seu correio e as suas definições são mantidos.
-# review: new
-win-update-notify = Clique para o transferir.
-# review: new
+win-update-notify = Clique para ver os detalhes da atualização.
 win-update-download = &Transferir
-# review: new
-win-update-current = Tem a versão mais recente, Inbox Classic { $version }.
-# review: new
+win-update-current = Não foi encontrada uma versão mais recente. Tem o Inbox Classic { $version }.
 win-update-failed = Não foi possível procurar atualizações. Verifique a ligação à Internet e tente novamente.

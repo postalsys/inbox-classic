@@ -693,7 +693,6 @@ ui-book-exported = 연락처 { $count }개를 { $file }에 저장했습니다.
 ui-book-not-exported = 주소록을 저장할 수 없습니다: { $reason }
 ui-code-copied = 코드를 복사했습니다
 ui-codes-in-notifications = 새 메일 알림에 로그인 코드 표시(&C)
-# review: new
 ui-check-updates-automatically = 자동으로 업데이트 확인(&U)
 ui-tool-unread-only = 읽지 않음
 ui-no-unread = 여기에는 읽지 않은 메시지가 없습니다.

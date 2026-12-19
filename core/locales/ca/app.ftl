@@ -718,8 +718,7 @@ ui-book-exported = { $count ->
 ui-book-not-exported = No s’ha pogut desar la llibreta d’adreces: { $reason }
 ui-code-copied = S’ha copiat el codi
 ui-codes-in-notifications = &Mostra els codis d’inici de sessió a les notificacions de correu nou
-# review: new
-ui-check-updates-automatically = &Buscar actualitzacions automàticament
+ui-check-updates-automatically = &Busca actualitzacions automàticament
 ui-tool-unread-only = No llegits
 ui-no-unread = Aquí no hi ha cap missatge sense llegir.
 ui-pictures-always-sender = Baixa sempre les imatges de { $sender }

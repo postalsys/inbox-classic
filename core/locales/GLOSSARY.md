@@ -143,6 +143,22 @@ Hungarian uses `az` before the dark-message label beginning with `Üzenetek`; Sl
 have no access to the message at all. Next Unread can offer another folder only after the current folder has no unread
 messages left; keep both that condition and the optional offer.
 
+## Update checks and hidden message text
+
+Windows installer copies check for updates about once a day while running and automatic checking is enabled.
+A notification opens an update-details dialog; its Download button opens the release page in the browser.
+The user downloads and runs the installer separately. A successful check that finds no newer stable release
+does not prove the installed build is exactly the newest published version. Microsoft Store copies use the
+Store's updates, omit Check for Updates from Help, and disable the automatic-check setting. Mac builds without
+update support also disable that setting. Check the shared setting's access key against the whole General
+page including OK, Cancel and Apply; the Windows Help menu includes Help, Check for Updates and About.
+The update dialog pairs Download with the shared Close button.
+
+Hidden-text filtering for AI agents is best effort. It recognizes common hiding styles, including class and
+ID rules, but does not evaluate all CSS. Do not promise that it removes every piece of invisible text.
+Messages with dark text in their style rules can also stay light for readability, even without an authored
+background color. Reading help describes preserved readable colors; messages supplying a dark version use it.
+
 ## First download progress
 
 The first download fills each folder’s message list, newest messages first. It does not mean that every message
@@ -2097,6 +2113,9 @@ Swedish agent permissions and activity:
 
 ### Tiếng Việt (vi)
 
+Round 21: automatic update checking uses `Tự động &kiểm tra cập nhật` (K), a free ASCII access key
+across the whole General page, including its shared buttons.
+
 Terms (Microsoft's Vietnamese for Windows and Outlook): Hộp thư đến, Hộp thư đi, Mục đã gửi, Mục đã xóa, Thư nháp,
 Email rác, Lưu trữ, Tất cả Hộp thư đến; thư (message), thư mục, tài khoản, tệp đính kèm, cờ (Gắn cờ thư, Xóa cờ, Đã
 gắn cờ), Gửi/Nhận, Trả lời người gửi, Trả lời tất cả, Chuyển tiếp, Đánh dấu là thư rác / là không phải thư rác, Di
@@ -2150,6 +2169,9 @@ and Mark All Read uses Đánh dấu toàn bộ thư là đã đọc, with distin
 OAuth identifiers and search operators unchanged.
 
 ### Türkçe (tr)
+
+Round 21: the update dialog’s Download button uses `İ&ndir` (N), avoiding dotted/dotless I and
+remaining distinct from the shared Close button.
 
 Terms (Outlook / Outlook Express Turkish): Gelen Kutusu; Giden Kutusu; Gönderilmiş Öğeler; Silinmiş Öğeler; Taslaklar;
 Gereksiz E-posta; Arşiv; Tüm Gelen Kutuları; ileti; klasör; hesap; ek (ekli dosya in running text where clearer);

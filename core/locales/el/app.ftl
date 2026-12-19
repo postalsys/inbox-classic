@@ -718,7 +718,6 @@ ui-book-exported = { $count ->
 ui-book-not-exported = Δεν ήταν δυνατή η αποθήκευση του βιβλίου διευθύνσεων: { $reason }
 ui-code-copied = Ο κωδικός αντιγράφηκε
 ui-codes-in-notifications = Εμφάνιση &κωδικών σύνδεσης στις ειδοποιήσεις νέας αλληλογραφίας
-# review: new
 ui-check-updates-automatically = Αυτόματος έλεγχος για ε&νημερώσεις
 ui-tool-unread-only = Αδιάβαστα
 ui-no-unread = Δεν υπάρχουν αδιάβαστα μηνύματα εδώ.

@@ -150,17 +150,10 @@ win-installer-remove-mail-ask = Видалити також усі локаль�
 
 ## Updates (the installer's copy; the Microsoft Store and the other platforms update themselves)
 
-# review: new
 win-check-updates = Перевірити &наявність оновлень...
-# review: new
 win-update-available-title = Доступна версія Inbox Classic { $version }
-# review: new
 win-update-available = У вас версія { $current }. Щоб оновити програму, завантажте інсталятор зі сторінки випуску й запустіть його. Ваша пошта та налаштування збережуться.
-# review: new
-win-update-notify = Натисніть, щоб завантажити.
-# review: new
+win-update-notify = Натисніть, щоб переглянути відомості про оновлення.
 win-update-download = &Завантажити
-# review: new
-win-update-current = У вас найновіша версія, Inbox Classic { $version }.
-# review: new
+win-update-current = Новішої версії не знайдено. У вас Inbox Classic { $version }.
 win-update-failed = Не вдалося перевірити наявність оновлень. Перевірте підключення до інтернету й спробуйте ще раз.

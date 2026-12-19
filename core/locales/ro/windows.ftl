@@ -146,17 +146,10 @@ win-installer-remove-mail-ask = Eliminați și datele locale ale Inbox Classic: 
 
 ## Updates (the installer's copy; the Microsoft Store and the other platforms update themselves)
 
-# review: new
-win-check-updates = Caută &actualizări...
-# review: new
+win-check-updates = Căutare &actualizări...
 win-update-available-title = Inbox Classic { $version } este disponibil
-# review: new
 win-update-available = Aveți versiunea { $current }. Pentru actualizare, descărcați programul de instalare de pe pagina versiunii și rulați-l. E-mailurile și setările dvs. se păstrează.
-# review: new
-win-update-notify = Faceți clic pentru a-l descărca.
-# review: new
+win-update-notify = Faceți clic pentru detalii despre actualizare.
 win-update-download = &Descărcare
-# review: new
-win-update-current = Aveți cea mai nouă versiune, Inbox Classic { $version }.
-# review: new
+win-update-current = Nu a fost găsită o versiune mai nouă. Aveți Inbox Classic { $version }.
 win-update-failed = Nu s-au putut căuta actualizări. Verificați conexiunea la internet și încercați din nou.

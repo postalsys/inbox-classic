@@ -719,7 +719,6 @@ ui-book-exported = { $count ->
 ui-book-not-exported = Osoitekirjaa ei voitu tallentaa: { $reason }
 ui-code-copied = Koodi kopioitu
 ui-codes-in-notifications = &Näytä kirjautumiskoodit uuden postin ilmoituksissa
-# review: new
 ui-check-updates-automatically = Tarkista &päivitykset automaattisesti
 ui-tool-unread-only = Lukemattomat
 ui-no-unread = Täällä ei ole lukemattomia viestejä.

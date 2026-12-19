@@ -140,17 +140,10 @@ win-installer-remove-mail-ask = Voleu eliminar també les dades locals d’Inbox
 
 ## Updates (the installer's copy; the Microsoft Store and the other platforms update themselves)
 
-# review: new
-win-check-updates = &Buscar actualitzacions...
-# review: new
+win-check-updates = &Busca actualitzacions...
 win-update-available-title = Inbox Classic { $version } ja està disponible
-# review: new
-win-update-available = Teniu la versió { $current }. Per actualitzar, baixeu l'instal·lador de la pàgina de la versió i executeu-lo. El correu i la configuració es conserven.
-# review: new
-win-update-notify = Feu clic per baixar-lo.
-# review: new
+win-update-available = Teniu la versió { $current }. Per actualitzar, baixeu l’instal·lador de la pàgina de la versió i executeu-lo. El correu i la configuració es conserven.
+win-update-notify = Feu clic per veure els detalls de l’actualització.
 win-update-download = &Baixa
-# review: new
-win-update-current = Teniu la versió més recent, Inbox Classic { $version }.
-# review: new
-win-update-failed = No s'han pogut buscar actualitzacions. Comproveu la connexió a Internet i torneu-ho a provar.
+win-update-current = No s’ha trobat cap versió més recent. Teniu Inbox Classic { $version }.
+win-update-failed = No s’han pogut buscar actualitzacions. Comproveu la connexió a Internet i torneu-ho a provar.

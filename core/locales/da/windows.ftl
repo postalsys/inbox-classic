@@ -145,17 +145,10 @@ win-installer-remove-mail-ask = Vil du også fjerne alle lokale data fra Inbox C
 
 ## Updates (the installer's copy; the Microsoft Store and the other platforms update themselves)
 
-# review: new
 win-check-updates = &Søg efter opdateringer...
-# review: new
 win-update-available-title = Inbox Classic { $version } er tilgængelig
-# review: new
 win-update-available = Du har version { $current }. For at opdatere skal du hente installationsprogrammet fra udgivelsessiden og køre det. Din post og dine indstillinger bevares.
-# review: new
-win-update-notify = Klik for at hente den.
-# review: new
+win-update-notify = Klik for at se oplysninger om opdateringen.
 win-update-download = &Hent
-# review: new
-win-update-current = Du har den nyeste version, Inbox Classic { $version }.
-# review: new
+win-update-current = Der blev ikke fundet en nyere version. Du har Inbox Classic { $version }.
 win-update-failed = Der kunne ikke søges efter opdateringer. Kontroller din internetforbindelse, og prøv igen.

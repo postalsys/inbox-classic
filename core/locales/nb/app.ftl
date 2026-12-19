@@ -719,7 +719,6 @@ ui-book-exported = { $count ->
 ui-book-not-exported = Adresseboken kunne ikke lagres: { $reason }
 ui-code-copied = Koden er kopiert
 ui-codes-in-notifications = Vis &påloggingskoder i varsler om ny e-post
-# review: new
 ui-check-updates-automatically = Se &etter oppdateringer automatisk
 ui-tool-unread-only = Uleste
 ui-no-unread = Det er ingen uleste meldinger her.

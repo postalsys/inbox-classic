@@ -122,17 +122,10 @@ win-installer-remove-mail-ask = アカウント、ダウンロードしたメー
 
 ## Updates (the installer's copy; the Microsoft Store and the other platforms update themselves)
 
-# review: new
 win-check-updates = アップデートを確認(&U)...
-# review: new
-win-update-available-title = Inbox Classic { $version } を利用できます
-# review: new
-win-update-available = 現在のバージョンは { $current } です。アップデートするには、リリースのページからインストーラーをダウンロードして実行してください。メールと設定はそのまま残ります。
-# review: new
-win-update-notify = クリックしてダウンロードします。
-# review: new
+win-update-available-title = Inbox Classic { $version }を利用できます
+win-update-available = 現在のバージョンは{ $current }です。アップデートするには、リリースのページからインストーラーをダウンロードして実行してください。メールと設定はそのまま残ります。
+win-update-notify = クリックするとアップデートの詳細が表示されます。
 win-update-download = ダウンロード(&D)
-# review: new
-win-update-current = 最新バージョンの Inbox Classic { $version } を使用しています。
-# review: new
+win-update-current = 新しいバージョンは見つかりませんでした。現在のバージョンはInbox Classic { $version }です。
 win-update-failed = アップデートを確認できませんでした。インターネット接続を確認して、もう一度お試しください。

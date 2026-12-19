@@ -717,7 +717,6 @@ ui-book-exported = { $count ->
 ui-book-not-exported = Adres defteri kaydedilemedi: { $reason }
 ui-code-copied = Kod kopyalandı
 ui-codes-in-notifications = &Yeni posta bildirimlerinde oturum açma kodlarını göster
-# review: new
 ui-check-updates-automatically = Güncellemeleri &otomatik olarak denetle
 ui-tool-unread-only = Okunmamış
 ui-no-unread = Burada okunmamış ileti yok.

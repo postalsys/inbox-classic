@@ -693,8 +693,7 @@ ui-book-exported = Đã lưu { $count } liên hệ vào { $file }.
 ui-book-not-exported = Không thể lưu sổ địa chỉ: { $reason }
 ui-code-copied = Đã sao chép mã
 ui-codes-in-notifications = &Hiện mã đăng nhập trong thông báo thư mới
-# review: new
-ui-check-updates-automatically = Tự &động kiểm tra cập nhật
+ui-check-updates-automatically = Tự động &kiểm tra cập nhật
 ui-tool-unread-only = Chưa đọc
 ui-no-unread = Không có thư chưa đọc nào ở đây.
 ui-pictures-always-sender = Luôn tải xuống ảnh từ { $sender }

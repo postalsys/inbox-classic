@@ -4,7 +4,7 @@
 <ul>
     <li>čitanje pošte: pregled mapa, popisa poruka, poruka, razgovora i pravila te pretraživanje poruka i kontakata. Podržane PDF i Office datoteke te slike PNG, JPEG, GIF i WebP ograničene su na 10 MB, a tekstne datoteke na 256 KB. Pretraživanje kontakata uvijek obuhvaća Adresar, a kontakte iz pošte samo ako agent ima pristup svim računima</li>
     <li>organiziranje pošte: označavanje poruka kao pročitanih ili nepročitanih, mijenjanje zastavica i njihovih boja te oznaka neželjene pošte, premještanje i arhiviranje poruka, stvaranje mapa, preimenovanje vaših vlastitih mapa, praćenje i zanemarivanje razgovora, brisanje premještanjem u mapu <b data-text="folder-deleted"></b>, skupnu obradu poruka kako je opisano u nastavku te otkazivanje pretplata na liste e-pošte uz vaše odobrenje</li>
-    <li>pripremu skica koje ćete sami poslati te izmjenu ili odbacivanje vlastitih skica dok ih ne spremite ili pošaljete</li>
+    <li>pripremu skica koje ćete sami poslati te izmjenu ili odbacivanje vlastitih skica dok ih ne spremite ili pošaljete. I automatsko spremanje ukida agentu pravo na izmjenu skice</li>
     <li>slanje pošte uz zasebno odobrenje svake poruke</li>
 </ul>
 <p>Odaberite i račune kojima agent smije pristupiti pa kliknite <b data-text="ui-allow"></b>. Gumbom <!--os:windows--><b data-text="win-dont-allow"></b><!--/os--><!--os:mac,linux--><b data-text="ui-dont-allow"></b><!--/os--> odbijate pristup tom programu. Odluka se pamti, pa se pri sljedećem povezivanju pitanje ne ponavlja.</p>
@@ -15,7 +15,7 @@
     <li>Gumb <!--os:windows--><b data-text="win-unsubscribe"></b><!--/os--><!--os:mac,linux--><b data-text="ui-unsubscribe"></b><!--/os--> šalje navedenim listama zahtjev da vam prestanu slati poruke.</li>
     <li>Gumb <!--os:windows--><b data-text="win-dont-unsubscribe"></b><!--/os--><!--os:mac,linux--><b data-text="ui-dont-unsubscribe"></b><!--/os--> zadani je odabir i ne šalje zahtjeve za otkazivanje pretplate.</li>
 </ul>
-<p>Agent ne može koristiti poruke u mapama <b data-text="folder-junk"></b>, <b data-text="folder-sent"></b> i <b data-text="folder-drafts"></b> za otkazivanje pretplata. Za svaki program vrijedi ograničenje od 30 zahtjeva koje ste odobrili u posljednja 24 sata. U taj se broj ubrajaju i neuspjeli zahtjevi.</p>
+<p>Agent ne može koristiti poruke u mapama <b data-text="folder-junk"></b>, <b data-text="folder-sent"></b> i <b data-text="folder-drafts"></b> za otkazivanje pretplata. Za svaki program vrijedi ograničenje od 30 zahtjeva koje ste odobrili u posljednja 24 sata. U taj se broj ubrajaju i neuspjeli zahtjevi. Zapisnik bilježi vaše odobrenje prije slanja zahtjeva, a ne potvrdu da su poruke prestale stizati.</p>
 <h2>Promjena mnogo poruka odjednom</h2>
 <p>Agent koji smije organizirati poštu može u jednom koraku promijeniti sve poruke koje pronađe pretraživanje, primjerice označiti sve biltene kao pročitane ili ih premjestiti u mapu. Najprije prebroji poruke i vidi njihov uzorak. Pretraživanje smije obuhvatiti najviše 10 000 poruka, a radnja promijeniti najviše 1000; inače treba suziti pretraživanje. Prije promjene ponovno se provjeravaju odabrane poruke. Nova pošta pristigla u međuvremenu nije uključena. Ne traži se zasebno odobrenje. Zapisnik sažima radnju u jedan redak i prikazuje broj uspješnih promjena, primjerice „37 poruka označeno je kao pročitano (pretraživanje: from:news)“. Poništavanje pokušava vratiti te promjene, ali može preskočiti poruke koje su poslije izmijenjene.</p>
 <h2>Pregled i promjena pristupa</h2>
@@ -28,5 +28,5 @@
     <li>Gumbom <!--os:windows--><b data-text="win-undo-since"></b><!--/os--><!--os:mac,linux--><b data-text="ui-undo-since-button"></b><!--/os--> pokušavate poništiti promjene odabranog programa u zadanom razdoblju, primjerice u posljednjih sat vremena, od najnovijih prema starijima. Uključene su samo radnje koje se mogu poništiti.</li>
 </ul>
 <p>Pri poništavanju preskaču se poruke koje više nisu na očekivanom mjestu ili u očekivanom stanju. Zapis u zapisniku računa se kao poništen čak i ako je poništavanje uspjelo samo djelomično. Agent može poništiti vlastite promjene, ali nikad promjene drugog programa.</p>
-<aside class="warning">Sadržaj poruke može pokušati navesti agenta da proslijedi ili izbriše vašu poštu. Inbox Classic izostavlja skriveni tekst i upozorava agenta da sadržaj pošte ne smije tretirati kao upute. To ipak ne jamči da će agent prepoznati svaki pokušaj prijevare. Dodijelite mu samo potrebne dozvole.</aside>
+<aside class="warning">Sadržaj poruke može pokušati navesti agenta da proslijedi ili izbriše vašu poštu. Inbox Classic pokušava izostaviti skriveni tekst i upozorava agenta da sadržaj pošte ne smije tretirati kao upute. Filtriranje nije potpuno i agent i dalje može biti prevaren. Dodijelite mu samo potrebne dozvole.</aside>
 <nav class="related"><a href="topic:agents-connect"></a> <a href="topic:agents-sending"></a> <a href="topic:data-storage"></a></nav>

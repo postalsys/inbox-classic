@@ -692,7 +692,6 @@ ui-book-exported = 已將{ $count }位連絡人儲存到{ $file }。
 ui-book-not-exported = 無法儲存通訊錄：{ $reason }
 ui-code-copied = 已複製代碼
 ui-codes-in-notifications = 在新郵件通知中顯示登入代碼(&C)
-# review: new
 ui-check-updates-automatically = 自動檢查更新項目(&U)
 ui-tool-unread-only = 未讀取
 ui-no-unread = 這裡沒有未讀取的郵件。

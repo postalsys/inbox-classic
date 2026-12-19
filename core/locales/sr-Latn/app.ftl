@@ -734,7 +734,6 @@ ui-book-exported = { $count ->
 ui-book-not-exported = Adresar nije moguće sačuvati: { $reason }
 ui-code-copied = Kôd je kopiran
 ui-codes-in-notifications = Pri&kaži kodove za prijavu u obaveštenjima o novoj pošti
-# review: new
 ui-check-updates-automatically = &Automatski traži ažuriranja
 ui-tool-unread-only = Nepročitano
 ui-no-unread = Ovde nema nepročitanih poruka.

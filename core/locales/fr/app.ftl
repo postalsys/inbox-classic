@@ -713,7 +713,6 @@ ui-book-exported = { $count ->
 ui-book-not-exported = Le carnet d'adresses n'a pas pu être enregistré : { $reason }
 ui-code-copied = Code copié
 ui-codes-in-notifications = Affi&cher les codes de connexion dans les notifications de nouveau courrier
-# review: new
 ui-check-updates-automatically = Rechercher automatiquement les mises à &jour
 ui-tool-unread-only = Non lus
 ui-no-unread = Il n'y a aucun message non lu ici.

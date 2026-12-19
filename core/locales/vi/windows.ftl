@@ -127,17 +127,10 @@ win-installer-remove-mail-ask = Xóa cả dữ liệu cục bộ của Inbox Cla
 
 ## Updates (the installer's copy; the Microsoft Store and the other platforms update themselves)
 
-# review: new
 win-check-updates = &Kiểm tra cập nhật...
-# review: new
 win-update-available-title = Đã có Inbox Classic { $version }
-# review: new
 win-update-available = Bạn đang dùng phiên bản { $current }. Để cập nhật, hãy tải trình cài đặt từ trang phát hành và chạy nó. Thư và cài đặt của bạn được giữ nguyên.
-# review: new
-win-update-notify = Bấm để tải xuống.
-# review: new
+win-update-notify = Bấm để xem chi tiết bản cập nhật.
 win-update-download = &Tải xuống
-# review: new
-win-update-current = Bạn đang dùng phiên bản mới nhất, Inbox Classic { $version }.
-# review: new
+win-update-current = Không tìm thấy phiên bản mới hơn. Bạn đang dùng Inbox Classic { $version }.
 win-update-failed = Không thể kiểm tra cập nhật. Hãy kiểm tra kết nối Internet rồi thử lại.

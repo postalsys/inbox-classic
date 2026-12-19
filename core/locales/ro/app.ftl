@@ -731,8 +731,7 @@ ui-book-exported = { $count ->
 ui-book-not-exported = Agenda nu a putut fi salvată: { $reason }
 ui-code-copied = Codul a fost copiat
 ui-codes-in-notifications = Afișare &coduri de conectare în notificările pentru mesaje noi
-# review: new
-ui-check-updates-automatically = Ca&ută automat actualizări
+ui-check-updates-automatically = Că&utare automată a actualizărilor
 ui-tool-unread-only = Necitite
 ui-no-unread = Nu există mesaje necitite aici.
 ui-pictures-always-sender = Descărcați întotdeauna imaginile de la { $sender }

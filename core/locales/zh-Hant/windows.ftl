@@ -127,17 +127,10 @@ win-installer-remove-mail-ask = 要一併移除 Inbox Classic 的本機資料嗎
 
 ## Updates (the installer's copy; the Microsoft Store and the other platforms update themselves)
 
-# review: new
 win-check-updates = 檢查更新項目(&U)...
-# review: new
-win-update-available-title = Inbox Classic { $version } 現已推出
-# review: new
-win-update-available = 您目前的版本是 { $current }。若要更新，請從發行頁面下載安裝程式並執行。您的郵件與設定都會保留。
-# review: new
-win-update-notify = 按一下以下載。
-# review: new
+win-update-available-title = Inbox Classic { $version }現已推出
+win-update-available = 您目前的版本是{ $current }。若要更新，請從發行頁面下載安裝程式並執行。您的郵件與設定都會保留。
+win-update-notify = 按一下可查看更新詳細資料。
 win-update-download = 下載(&D)
-# review: new
-win-update-current = 您使用的是最新版本 Inbox Classic { $version }。
-# review: new
+win-update-current = 未找到較新的版本。您正在使用 Inbox Classic { $version }。
 win-update-failed = 無法檢查更新項目。請檢查網際網路連線，然後再試一次。

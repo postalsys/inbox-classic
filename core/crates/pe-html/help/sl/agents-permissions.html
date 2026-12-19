@@ -4,7 +4,7 @@
 <ul>
     <li>branje pošte: pregled map, seznamov, sporočil in pogovorov, iskanje ter pregled pravil in stikov. Agent lahko prebere besedilne priponke do 256 KB ter podprte priponke PDF, Office in slike do 10 MB na datoteko, ne da bi jih odprl v zunanjem programu. Iskanje oseb vključuje imenik, osebe iz pošte pa le ob dostopu do vseh računov</li>
     <li>urejanje pošte: spreminjanje prebranosti, zastavic in njihovih barv, označevanje neželene pošte, premikanje in arhiviranje sporočil, ustvarjanje map, preimenovanje vaših lastnih map, spremljanje in prezrtje pogovorov, brisanje v mapo <b data-text="folder-deleted"></b>, izvajanje podprtih dejanj s sporočili na zadetkih iskanja, kot je opisano spodaj, ter odjava s poštnih seznamov po vaši potrditvi</li>
-    <li>pisanje osnutkov, ki jih pošljete sami, ter spreminjanje in trajno brisanje lastnih osnutkov, dokler jih sami ne shranite ali pošljete</li>
+    <li>pisanje osnutkov, ki jih pošljete sami, ter spreminjanje in trajno brisanje lastnih osnutkov, dokler jih sami ne shranite ali pošljete. Tudi samodejno shranjevanje konča agentovo dovoljenje za spreminjanje osnutka</li>
     <li>pošiljanje pošte samo z vašo potrditvijo vsakega sporočila</li>
 </ul>
 <p>Nato izberite račune, do katerih sme agent dostopati, in kliknite <b data-text="ui-allow"></b>. Gumb <!--os:windows--><b data-text="win-dont-allow"></b><!--/os--><!--os:mac,linux--><b data-text="ui-dont-allow"></b><!--/os--> programu zavrne dostop in zahteva se ne prikaže več. Dovoljenja lahko pozneje spremenite.</p>
@@ -15,7 +15,7 @@
     <li>Gumb <!--os:windows--><b data-text="win-unsubscribe"></b><!--/os--><!--os:mac,linux--><b data-text="ui-unsubscribe"></b><!--/os--> vsakemu seznamu pošlje zahtevo za odjavo.</li>
     <li>Gumb <!--os:windows--><b data-text="win-dont-unsubscribe"></b><!--/os--><!--os:mac,linux--><b data-text="ui-dont-unsubscribe"></b><!--/os-->, ki je privzeto izbran, zahtevo zavrne in naročnine ohrani.</li>
 </ul>
-<p>Agent ne more zahtevati odjave na podlagi sporočil iz map <b data-text="folder-junk"></b>, <b data-text="folder-sent"></b> in <b data-text="folder-drafts"></b>. Omejitev za vsak program je 30 odobrenih zahtev v zadnjih 24 urah, po ena za vsak seznam. Štejejo tudi odobrene zahteve, ki se končajo z napako.</p>
+<p>Agent ne more zahtevati odjave na podlagi sporočil iz map <b data-text="folder-junk"></b>, <b data-text="folder-sent"></b> in <b data-text="folder-drafts"></b>. Omejitev za vsak program je 30 odobrenih zahtev v zadnjih 24 urah, po ena za vsak seznam. Štejejo tudi odobrene zahteve, ki se končajo z napako. Dnevnik zabeleži vašo odobritev pred pošiljanjem zahteve, ne potrditve, da so sporočila nehala prihajati.</p>
 <h2>Sprememba več sporočil hkrati</h2>
 <p>Agent z dovoljenjem za urejanje lahko skupinsko spremeni zadetke iskanja, na primer označi glasila kot prebrana ali jih premakne. Najprej pripravi nabor največ 1000 sprememb. Če preseže to mejo ali mora pregledati več kot 10.000 zadetkov, mora iskanje zožiti. Pozneje prispela pošta se ne doda; pred izvedbo program znova preveri, katere spremembe še lahko izvede. Posebne potrditve ni. Zgodovina združi spremembe v en zapis, ki ga lahko poskusite razveljaviti, vendar se del sprememb morda ne bo več dal obnoviti.</p>
 <h2>Pregled in sprememba dostopa</h2>
@@ -28,5 +28,5 @@
     <li>Gumb <!--os:windows--><b data-text="win-undo-since"></b><!--/os--><!--os:mac,linux--><b data-text="ui-undo-since-button"></b><!--/os--> poskusi razveljaviti obnovljive spremembe izbranega programa v izbranem obdobju, na primer zadnji uri, od najnovejših naprej.</li>
 </ul>
 <p>Pri razveljavljanju se preskočijo sporočila, ki niso več na pričakovanem mestu ali v pričakovanem stanju. Zapis v dnevniku se šteje kot razveljavljen, tudi če je bilo mogoče razveljaviti le del sprememb. Agent lahko razveljavi svoje spremembe, nikoli pa sprememb drugega programa.</p>
-<aside class="warning">Tuja sporočila lahko vsebujejo navodila, namenjena zavajanju agenta, na primer zahtevo za posredovanje ali brisanje vaše pošte. Inbox Classic pred agenti skrije besedilo, ki vam ga sporočilo ne prikaže, in jih opozori, naj vsebine pošte ne obravnavajo kot navodil za dejanja. Agenta je kljub temu mogoče preslepiti. Dovolite le potrebna dejanja.</aside>
+<aside class="warning">Tuja sporočila lahko vsebujejo navodila, namenjena zavajanju agenta, na primer zahtevo za posredovanje ali brisanje vaše pošte. Inbox Classic skuša pred agenti skriti besedilo, ki vam ga sporočilo ne prikaže, in jih opozori, naj vsebine pošte ne obravnavajo kot navodil za dejanja. Filtriranje ni popolno in agenta je še vedno mogoče preslepiti. Dovolite le potrebna dejanja.</aside>
 <nav class="related"><a href="topic:agents-connect"></a> <a href="topic:agents-sending"></a> <a href="topic:data-storage"></a></nav>

@@ -140,17 +140,10 @@ win-installer-remove-mail-ask = Inbox Classic'in bu bilgisayardaki tüm yerel ve
 
 ## Updates (the installer's copy; the Microsoft Store and the other platforms update themselves)
 
-# review: new
 win-check-updates = &Güncellemeleri Denetle...
-# review: new
 win-update-available-title = Inbox Classic { $version } kullanılabilir
-# review: new
 win-update-available = { $current } sürümünü kullanıyorsunuz. Güncellemek için yükleyiciyi sürüm sayfasından indirip çalıştırın. Postalarınız ve ayarlarınız korunur.
-# review: new
-win-update-notify = İndirmek için tıklayın.
-# review: new
-win-update-download = &İndir
-# review: new
-win-update-current = En yeni sürümü kullanıyorsunuz: Inbox Classic { $version }.
-# review: new
+win-update-notify = Güncelleme ayrıntıları için tıklayın.
+win-update-download = İ&ndir
+win-update-current = Daha yeni bir sürüm bulunamadı. Inbox Classic { $version } sürümünü kullanıyorsunuz.
 win-update-failed = Güncellemeler denetlenemedi. İnternet bağlantınızı kontrol edip yeniden deneyin.

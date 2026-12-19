@@ -140,17 +140,10 @@ win-installer-remove-mail-ask = Ook de lokale gegevensmap van Inbox Classic verw
 
 ## Updates (the installer's copy; the Microsoft Store and the other platforms update themselves)
 
-# review: new
-win-check-updates = &Controleer op updates...
-# review: new
+win-check-updates = &Controleren op updates...
 win-update-available-title = Inbox Classic { $version } is beschikbaar
-# review: new
-win-update-available = U hebt versie { $current }. Download om bij te werken het installatieprogramma van de releasepagina en voer het uit. Uw e-mail en instellingen blijven bewaard.
-# review: new
-win-update-notify = Klik om het te downloaden.
-# review: new
+win-update-available = Je hebt versie { $current }. Download het installatieprogramma van de releasepagina en voer het uit om bij te werken. Je e-mail en instellingen blijven bewaard.
+win-update-notify = Klik voor details over de update.
 win-update-download = &Downloaden
-# review: new
-win-update-current = U hebt de nieuwste versie, Inbox Classic { $version }.
-# review: new
-win-update-failed = Kan niet controleren op updates. Controleer uw internetverbinding en probeer het opnieuw.
+win-update-current = Er is geen nieuwere versie gevonden. Je hebt Inbox Classic { $version }.
+win-update-failed = Kan niet controleren op updates. Controleer je internetverbinding en probeer het opnieuw.

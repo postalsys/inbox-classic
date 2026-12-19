@@ -693,7 +693,6 @@ ui-book-exported = { $count } kontak disimpan ke { $file }.
 ui-book-not-exported = Buku alamat tidak dapat disimpan: { $reason }
 ui-code-copied = Kode disalin
 ui-codes-in-notifications = Tampilkan &kode masuk di pemberitahuan email baru
-# review: new
 ui-check-updates-automatically = Periksa pembaruan &secara otomatis
 ui-tool-unread-only = Belum Dibaca
 ui-no-unread = Tidak ada pesan yang belum dibaca di sini.
