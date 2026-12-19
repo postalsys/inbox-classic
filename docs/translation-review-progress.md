@@ -2,8 +2,10 @@
 
 ## Resume here
 
-All text reviewed; final local content/baseline commits remain. Authoritative checkout: `/Users/andris/Projects/PostalExpress`, branch `master`.
-No pending catalog entries, help topics or English passages remain. REVIEWED stays `f7a105ca30adccf5f010b9df1077db9f6d098a30` until the reviewed content commit exists.
+**Complete.** Authoritative checkout: `/Users/andris/Projects/PostalExpress`, branch `master`.
+No pending catalog entries, help topics or English passages remain.
+REVIEWED, reviewed_content_commit and reviewed_baseline all identify `e0f5bb74cd315189388e335997865ef022e434d6`.
+The baseline, active records and round 21 archives are committed separately from that reviewed content.
 
 ## Work in this invocation
 
@@ -24,3 +26,5 @@ No missing checker was built. Incremental static Fluent syntax proof retains exa
 Before advancing REVIEWED, the Node review check reports zero waiting messages, zero waiting help passages and 525 unmarked changes. Every diagnostic maps to an exact reviewed catalog ID or help line. The final starting-commit scan is captured separately. The late audit found no file/English/caller hash drift, missing language/topic or unrelated change. Read-only `git ls-remote origin refs/heads/master` returned `41183696b50a45705654dd92d7b78175a99b6607`, matching the tracking ref and contained in this checkout.
 
 Evidence: `build/i18n-round21-20261219`. No tests, builds, GUI sessions, CI queries/workflows, release scripts, fetches, pushes or publication were run. Both planned local commits disable all Git hooks. Static review does not claim native-speaker approval or runtime verification.
+
+After REVIEWED was set to the content commit, the Node review check exited zero with exactly **0 waiting messages, 0 waiting help passages and 0 unmarked changes**. The ignored review HTML was regenerated. Final read-only upstream comparison is contained in the checkout. All content, English, caller, guidance and worker-manifest hashes match.

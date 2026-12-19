@@ -1,6 +1,6 @@
 {
   "round": 21,
-  "status": "in_progress",
+  "status": "complete",
   "starting_commit": "41183696b50a45705654dd92d7b78175a99b6607",
   "starting_review_baseline": "f7a105ca30adccf5f010b9df1077db9f6d098a30",
   "previous_round": 20,
@@ -11666,7 +11666,7 @@
   ],
   "missing": [],
   "evidence_checkpoint": "/Users/andris/Projects/PostalExpress/build/i18n-round21-20261219",
-  "next_batch": "Commit reviewed content locally with hooks disabled, then set REVIEWED to that content commit, require exact zero Node review counts, regenerate ignored HTML and archive/commit baseline records.",
+  "next_batch": "No pending work. Preserve the completed round 21 archives; begin a new round only for new source/translation changes.",
   "parallel_review": true,
   "created_at": "2026-12-19T17:26:01.201006+00:00",
   "unresolved": [],
@@ -11683,7 +11683,7 @@
       "static_only": true,
       "tests_run": false,
       "builds_run": false,
-      "complete": false
+      "complete": true
     },
     "final_static_validation": {
       "status": "passed",
@@ -11720,6 +11720,14 @@
       "status": "passed",
       "report": "/Users/andris/Projects/PostalExpress/build/i18n-round21-20261219/late-arrival-audit.json",
       "sha256": "8535d91e6d8251c690eee6188a2e56a63623934a296e656b25c247da01bb06ec"
+    },
+    "final_review_check": {
+      "exit_code": 0,
+      "waiting_messages": 0,
+      "waiting_help_passages": 0,
+      "unmarked_changes": 0,
+      "log": "/Users/andris/Projects/PostalExpress/build/i18n-round21-20261219/final-check.log",
+      "html": "/Users/andris/Projects/PostalExpress/build/i18n-round21-20261219/review.html"
     }
   },
   "publication": {
@@ -11729,7 +11737,7 @@
     "local_commit_authorized": true,
     "hooks_disabled": true
   },
-  "reviewed_baseline": "f7a105ca30adccf5f010b9df1077db9f6d098a30",
+  "reviewed_baseline": "e0f5bb74cd315189388e335997865ef022e434d6",
   "late_inventory_additions": [
     {
       "languages": [
@@ -14325,6 +14333,24 @@
     },
     "late_file_hash_drift": [],
     "source_context_drift": [],
-    "all_prebaseline_changes_accounted": true
+    "all_prebaseline_changes_accounted": true,
+    "final_upstream": {
+      "remote": "41183696b50a45705654dd92d7b78175a99b6607",
+      "local_tracking": "41183696b50a45705654dd92d7b78175a99b6607",
+      "matches_tracking": true,
+      "contained_in_checkout": true
+    }
+  },
+  "reviewed_content_commit": "e0f5bb74cd315189388e335997865ef022e434d6",
+  "completed_at": "2026-12-19T17:38:39.904477+00:00",
+  "archive": {
+    "state": "docs/translation-review-round21-state.json",
+    "progress": "docs/translation-review-round21-progress.md"
+  },
+  "final_audited_source_commits": {
+    "application_source_at_invocation": "41183696b50a45705654dd92d7b78175a99b6607",
+    "origin/master": "41183696b50a45705654dd92d7b78175a99b6607",
+    "ls_remote_origin_master": "41183696b50a45705654dd92d7b78175a99b6607",
+    "reviewed_content": "e0f5bb74cd315189388e335997865ef022e434d6"
   }
 }
