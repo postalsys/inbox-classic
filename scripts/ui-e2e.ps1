@@ -10328,7 +10328,7 @@ public static class Dragger {
     Command $main $IDM_CHECK_FOR_UPDATES
     $box = BoxOf $main 30
     $boxText = if ($box) { Statics $box } else { '' }
-    Check ($boxText -match 'You have the newest version') "and says when this is the newest ($boxText)"
+    Check ($boxText -match (Pattern $en['win-update-current']).Substring(1)) "and says when this is the newest ($boxText)"
     if ($box) {
         [void][Native.Win]::PostMessage($box, $WM_CLOSE, [IntPtr]::Zero, [IntPtr]::Zero)
         [void](WaitFor { -not [Native.Win]::IsWindow($box) } 5)
