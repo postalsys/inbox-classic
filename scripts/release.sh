@@ -12,7 +12,8 @@
 # release-please drafts the release and pushes the tag when its release PR is merged (.github/workflows/release.yaml).
 # This builds from that tag:
 #   Windows  dist/InboxClassic-Setup.exe on the Windows build machine (scripts/build-installer.sh), the exe, the
-#            uninstaller and the installer signed with Azure Artifact Signing, the exe started with --version there
+#            uninstaller and the installer signed with Azure Artifact Signing, the exe started with --version there,
+#            and dist/InboxClassic.msix of the same files for the Microsoft Store (scripts/build-msix.sh)
 #   Mac      dist/InboxClassic.dmg here (scripts/mac-package.sh): Developer ID, notarized and stapled, the app in the
 #            image started with --version
 #   Linux    the x86_64 packages on the Windows build machine, in Docker in its WSL (scripts/build-machine.sh), while
@@ -252,6 +253,8 @@ if building windows; then
     ./scripts/build-installer.sh
     said=$(ssh -n "$WIN_HOST" "$WIN_DIR\\dist\\InboxClassic\\InboxClassic.exe --version" | tr -d '\r')
     [ "$said" = "Inbox Classic ${VERSION}" ] || fail "The Windows app says '${said}', not Inbox Classic ${VERSION}"
+    # the Microsoft Store package of the same signed exe; it goes to Partner Center, not to the GitHub release
+    ./scripts/build-msix.sh
 fi
 if building mac; then
     ./scripts/mac-package.sh
@@ -314,6 +317,11 @@ fi
 # release, scripts/winget.sh can run again on its own
 if gh release view "$TAG" --repo "$REPO" --json assets --jq '.assets[].name' | grep -qx InboxClassic-Setup.exe; then
     ./scripts/winget.sh || echo "winget: no pull request for ${TAG}; run scripts/winget.sh again" >&2
+fi
+
+# the Microsoft Store package is submitted in Partner Center, where the Store signs and certifies it
+if building windows; then
+    echo "Submit dist/InboxClassic.msix in Partner Center: https://partner.microsoft.com/dashboard/products/9NHFWZ6LV51F/overview"
 fi
 
 # the Mac update: the appcast lists the DMG of the release, signed with the update key, with the release notes

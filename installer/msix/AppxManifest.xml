@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- The Microsoft Store package of Inbox Classic (MSIX), filled in by scripts/build-msix.sh: Identity's
-     name and publisher are the package identity Partner Center gives the app (Product identity), its version the
+     name and publisher and PublisherDisplayName are the package identity Partner Center gives the app (Product identity), its version the
      app's with a fourth part 0, which the Store requires. A full-trust desktop app: the same InboxClassic.exe as the installer's,
      which finds it runs in a package (app/src/updates.cpp StoreCopy) and leaves updates to the Store. The package
      registers what the installer writes to the registry: mailto links, .eml files, and the alias InboxClassic.exe in
@@ -18,7 +18,7 @@
 
   <Properties>
     <DisplayName>Inbox Classic</DisplayName>
-    <PublisherDisplayName>Postal Systems OÜ</PublisherDisplayName>
+    <PublisherDisplayName>Postal Systems</PublisherDisplayName>
     <Logo>Assets\StoreLogo.png</Logo>
   </Properties>
 
