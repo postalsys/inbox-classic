@@ -26,36 +26,6 @@ pub const PE_AGENT_DEFAULT: u32 = 3;
 /// How long a message an agent sent waits in the Outbox, in seconds
 pub const PE_AGENT_SEND_DELAY: i64 = 30;
 
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn the_constants_are_the_cores() {
-        assert_eq!(
-            [
-                PE_AGENT_READ,
-                PE_AGENT_ORGANIZE,
-                PE_AGENT_DRAFTS,
-                PE_AGENT_SEND,
-                PE_AGENT_DEFAULT
-            ],
-            [
-                AgentLevels::READ,
-                AgentLevels::ORGANIZE,
-                AgentLevels::DRAFTS,
-                AgentLevels::SEND,
-                AgentLevels::DEFAULT.0
-            ]
-        );
-        assert_eq!(PE_AGENT_SEND_DELAY, pe_core::agents::SEND_DELAY);
-        assert_eq!(PE_AGENT_LEVEL_COUNT, pe_core::agents::LEVEL_BITS.len());
-        assert_eq!(PE_AGENT_UNDO_SPAN_COUNT, pe_core::agents::UNDO_SPANS.len());
-        assert_eq!(pe_agent_level_bit(0), PE_AGENT_READ);
-        assert!(!pe_agent_level_label(3).is_null() && pe_agent_level_label(4).is_null());
-    }
-}
-
 // ---- the server and the relay ----
 
 /// Starts the MCP server agents reach this app on (a socket or named pipe of its own, for this store and this user);
@@ -993,4 +963,34 @@ pub unsafe extern "C" fn pe_agent_undo_since(core: *const PeCore, host_id: i64, 
 pub unsafe extern "C" fn pe_agent_log_clear(core: *const PeCore) -> bool {
     // SAFETY: as the caller guarantees
     unsafe { with(core, false, |core| core.clear_agent_log().is_ok()) }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn the_constants_are_the_cores() {
+        assert_eq!(
+            [
+                PE_AGENT_READ,
+                PE_AGENT_ORGANIZE,
+                PE_AGENT_DRAFTS,
+                PE_AGENT_SEND,
+                PE_AGENT_DEFAULT
+            ],
+            [
+                AgentLevels::READ,
+                AgentLevels::ORGANIZE,
+                AgentLevels::DRAFTS,
+                AgentLevels::SEND,
+                AgentLevels::DEFAULT.0
+            ]
+        );
+        assert_eq!(PE_AGENT_SEND_DELAY, pe_core::agents::SEND_DELAY);
+        assert_eq!(PE_AGENT_LEVEL_COUNT, pe_core::agents::LEVEL_BITS.len());
+        assert_eq!(PE_AGENT_UNDO_SPAN_COUNT, pe_core::agents::UNDO_SPANS.len());
+        assert_eq!(pe_agent_level_bit(0), PE_AGENT_READ);
+        assert!(!pe_agent_level_label(3).is_null() && pe_agent_level_label(4).is_null());
+    }
 }

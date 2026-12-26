@@ -335,73 +335,6 @@ type Outcome = Result<(), Failure>;
 /// The largest message downloaded for the one-time code of its notification
 const CODE_SOURCE_LIMIT: u64 = 1024 * 1024;
 
-#[cfg(test)]
-mod failure_tests {
-    use super::*;
-
-    #[test]
-    fn failures_are_said_plainly() {
-        let said = |kind, detail: &str| Failure::said(kind, detail.into()).message;
-        assert_eq!(
-            said(FailureKind::Authentication, "authentication failed: Login failed"),
-            "the server did not accept the sign-in (Login failed)"
-        );
-        assert_eq!(
-            said(FailureKind::Network, "Connection refused (os error 111)"),
-            "the connection to the server failed (Connection refused)"
-        );
-        assert_eq!(
-            said(FailureKind::Network, "the connection is closed"),
-            "the connection is closed"
-        );
-        assert_eq!(said(FailureKind::Other, "the server refused X"), "the server refused X");
-    }
-
-    #[test]
-    fn a_refused_smtp_sign_in_is_the_outboxs_not_the_accounts() {
-        let refused = Failure::from(pe_smtp::Error::AuthenticationUnavailable);
-        assert_eq!((refused.kind, refused.sign_in), (FailureKind::Authentication, None));
-    }
-
-    #[test]
-    fn what_imap_says_of_a_refused_sign_in() {
-        let login = |code: Option<&str>, text: &str| {
-            Failure::from(pe_imap::Error::AuthenticationFailed {
-                code: code.map(Into::into),
-                text: text.into(),
-            })
-        };
-        let refused = login(None, "Invalid credentials");
-        assert_eq!(
-            (refused.kind, refused.sign_in),
-            (FailureKind::Authentication, Some(SignInReason::Refused))
-        );
-        assert_eq!(
-            login(None, "Your account is not enabled for IMAP use.").sign_in,
-            Some(SignInReason::ImapOff)
-        );
-        // said in a BYE too
-        let bye = Failure::from(pe_imap::Error::Closed(Some(
-            "IMAP access is disabled for your domain.".into(),
-        )));
-        assert_eq!(
-            (bye.kind, bye.sign_in),
-            (FailureKind::Authentication, Some(SignInReason::ImapOff))
-        );
-        // a busy server refuses no sign-in: a connection that failed, the account's token kept
-        let busy = login(Some("UNAVAILABLE"), "Try later");
-        assert_eq!((busy.kind, busy.sign_in), (FailureKind::Network, None));
-        // nor does Exchange's back end that can not be reached, said as a connection that failed, in its words
-        pe_i18n::set_language("en");
-        let away = login(None, "User is authenticated but not connected.");
-        assert_eq!((away.kind, away.sign_in), (FailureKind::Network, None));
-        assert_eq!(
-            away.message,
-            "the connection to the server failed (User is authenticated but not connected.)"
-        );
-    }
-}
-
 impl Worker {
     /// The settings a message of this account goes out with: from its own address, or the other one it names
     fn sender(&self, store: &Store, outgoing: &crate::Outgoing) -> Result<pe_store::AccountSettings, Failure> {
@@ -2473,3 +2406,70 @@ enum SignInError<E> {
 /// Which messages [`Worker::index_texts`] fetches the text of: the store's `messages_to_index` or
 /// `messages_without_snippet` for an account, a batch at most
 pub(crate) type PendingTexts = dyn Fn(&Store, AccountId, usize) -> pe_store::Result<Vec<(i64, FolderId, u64)>> + Sync;
+
+#[cfg(test)]
+mod failure_tests {
+    use super::*;
+
+    #[test]
+    fn failures_are_said_plainly() {
+        let said = |kind, detail: &str| Failure::said(kind, detail.into()).message;
+        assert_eq!(
+            said(FailureKind::Authentication, "authentication failed: Login failed"),
+            "the server did not accept the sign-in (Login failed)"
+        );
+        assert_eq!(
+            said(FailureKind::Network, "Connection refused (os error 111)"),
+            "the connection to the server failed (Connection refused)"
+        );
+        assert_eq!(
+            said(FailureKind::Network, "the connection is closed"),
+            "the connection is closed"
+        );
+        assert_eq!(said(FailureKind::Other, "the server refused X"), "the server refused X");
+    }
+
+    #[test]
+    fn a_refused_smtp_sign_in_is_the_outboxs_not_the_accounts() {
+        let refused = Failure::from(pe_smtp::Error::AuthenticationUnavailable);
+        assert_eq!((refused.kind, refused.sign_in), (FailureKind::Authentication, None));
+    }
+
+    #[test]
+    fn what_imap_says_of_a_refused_sign_in() {
+        let login = |code: Option<&str>, text: &str| {
+            Failure::from(pe_imap::Error::AuthenticationFailed {
+                code: code.map(Into::into),
+                text: text.into(),
+            })
+        };
+        let refused = login(None, "Invalid credentials");
+        assert_eq!(
+            (refused.kind, refused.sign_in),
+            (FailureKind::Authentication, Some(SignInReason::Refused))
+        );
+        assert_eq!(
+            login(None, "Your account is not enabled for IMAP use.").sign_in,
+            Some(SignInReason::ImapOff)
+        );
+        // said in a BYE too
+        let bye = Failure::from(pe_imap::Error::Closed(Some(
+            "IMAP access is disabled for your domain.".into(),
+        )));
+        assert_eq!(
+            (bye.kind, bye.sign_in),
+            (FailureKind::Authentication, Some(SignInReason::ImapOff))
+        );
+        // a busy server refuses no sign-in: a connection that failed, the account's token kept
+        let busy = login(Some("UNAVAILABLE"), "Try later");
+        assert_eq!((busy.kind, busy.sign_in), (FailureKind::Network, None));
+        // nor does Exchange's back end that can not be reached, said as a connection that failed, in its words
+        pe_i18n::set_language("en");
+        let away = login(None, "User is authenticated but not connected.");
+        assert_eq!((away.kind, away.sign_in), (FailureKind::Network, None));
+        assert_eq!(
+            away.message,
+            "the connection to the server failed (User is authenticated but not connected.)"
+        );
+    }
+}

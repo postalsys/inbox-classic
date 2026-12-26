@@ -5,6 +5,7 @@
 # WebKit's web process sandbox (bubblewrap) needs user namespaces, which a container does not give: it is turned off
 # here, for the test only.
 set -euo pipefail
+. "$(dirname "$0")/linux-xvfb.sh"
 binary=$1
 out=$2
 mkdir -p "$out"
@@ -28,7 +29,7 @@ fi
 ulimit -c unlimited 2>/dev/null || true
 started=$(mktemp)
 status=0
-xvfb-run -a -s "-screen 0 1600x1100x24" dbus-run-session -- "$binary" --e2e "$out" || status=$?
+xvfb-run -a -s "$XVFB_SCREEN" dbus-run-session -- "$binary" --e2e "$out" || status=$?
 cat "$out/result.txt" 2>/dev/null || echo "no result"
 echo
 if [ "$status" -gt 128 ]; then
