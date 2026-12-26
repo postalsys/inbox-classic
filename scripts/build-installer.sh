@@ -5,6 +5,9 @@
 #   2. copies the staging folder here
 #   3. signs InboxClassic.exe, then makensis builds the installer and signs the uninstaller and the installer
 #
+# PREBUILT=yes takes the staging folder that is in dist/InboxClassic already and leaves out the build machine, for
+# GitHub Actions (.github/workflows/binaries.yml).
+#
 # Signing uses scripts/sign-win.sh, it needs SIGN_WIN_ACCOUNT and SIGN_WIN_PROFILE (unset: an unsigned build).
 # Sign-in through the browser: the Google and Microsoft clients are built in (pe-oauth); PE_GOOGLE_CLIENT_ID,
 # PE_GOOGLE_CLIENT_SECRET and PE_MICROSOFT_CLIENT_ID in the environment of the Windows build replace them. Needs makensis 3.08 or newer (brew install makensis)
@@ -13,14 +16,16 @@ cd "$(dirname "$0")/.."
 . scripts/win-env.sh
 
 VERSION=$(sed -n 's/^version = "\([0-9.]*\)"/\1/p' core/Cargo.toml | head -1)
-echo "Building Inbox Classic ${VERSION} on ${WIN_HOST}"
-win_sync
-ssh -n "$WIN_HOST" "$WIN_DIR\\scripts\\win-package.cmd"
-
 # only what this builds: the Mac and Linux packages of the same release may be in dist/ already
-rm -rf dist/InboxClassic dist/InboxClassic-Setup.exe
-mkdir -p dist
-ssh -n "$WIN_HOST" "tar -czf - -C $WIN_DIR_FWD/dist InboxClassic" | tar -xzf - -C dist
+rm -f dist/InboxClassic-Setup.exe
+if [ "${PREBUILT:-}" != yes ]; then
+    echo "Building Inbox Classic ${VERSION} on ${WIN_HOST}"
+    win_sync
+    ssh -n "$WIN_HOST" "$WIN_DIR\\scripts\\win-package.cmd"
+    rm -rf dist/InboxClassic
+    mkdir -p dist
+    ssh -n "$WIN_HOST" "tar -czf - -C $WIN_DIR_FWD/dist InboxClassic" | tar -xzf - -C dist
+fi
 
 ./scripts/sign-win.sh dist/InboxClassic/InboxClassic.exe
 

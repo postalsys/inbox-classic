@@ -117,7 +117,15 @@ Signing in to Gmail, Outlook.com and Microsoft 365 through the browser (OAuth 2.
 
 Commits use Conventional Commit messages (`feat:`, `fix:` ...), and release-please keeps a release PR up to date on master (`release-please-config.json`, `.github/workflows/release.yaml`). Merging the PR bumps the version in `core/Cargo.toml` (the workflow brings the lock files along), writes the changelog, pushes the `v<version>` tag and drafts the release.
 
-Then, on the release Mac, check out the tag and run `scripts/release.sh`. It refuses while any translation waits for a review (`ALLOW_UNREVIEWED=1` overrides it): pull requests are never held up by translations, a release is. It builds every platform from the tag: the Windows installer on the build machine (the exe, the uninstaller and the setup signed with Azure Artifact Signing), the Mac disk image (signed with Developer ID and notarized), the two Ubuntu packages and the two Arch packages in Docker, each started with `--version` on a clean system. It writes `hashes.txt` signed with the release GPG key, uploads everything to the draft and publishes it, puts the Ubuntu packages in the apt repository and the Mac update on the homepage. The downloads have no version in their names, so `releases/latest/download/` always gets the latest release. `BUILD_ONLY=yes` builds and signs without uploading; `PLATFORMS=mac` rebuilds one platform to finish a release one of whose builds failed.
+Before merging it, start the deep test on master (`gh workflow run deep.yml --ref master`, about 90 minutes). Everything after the merge is automatic (`.github/workflows/release.yaml`):
+
+1. The checks of `scripts/release-checks.sh`: no translation waits for a review, and the deep test and CI passed. Pull requests are never held up by translations, a release is.
+2. `binaries.yml` builds, signs and tests every asset: the Windows installer (the exe, the uninstaller and the setup signed with Azure Artifact Signing), the Mac disk image (signed with the Developer ID and notarized), and the Ubuntu, Arch and Fedora packages, each installed and started on a clean system. `hashes.txt` is signed with the release GPG key, everything goes to the draft, and the release is published.
+3. `after-release.yml` puts the Linux packages into the apt and dnf repositories, the Mac update and the help on the homepage, and makes the Microsoft Store package.
+
+When a job fails before the release is published it stays a draft, and "Re-run failed jobs" continues it. Two steps are left to do by hand: `scripts/winget.sh`, from a checkout of the tag, opens the pull request of the Windows installer to winget's package list, and the `InboxClassic.msix` artifact of the run is submitted in Partner Center.
+
+The downloads have no version in their names, so `releases/latest/download/` always gets the latest release. The signing credentials are in the `release-signing` environment of the repository, which only master can use, and only the jobs that sign or publish see them. `scripts/release.sh` does all of this from the release Mac, for when GitHub Actions can not: `BUILD_ONLY=yes` builds and signs without uploading; `PLATFORMS=mac` rebuilds one platform to finish a release one of whose builds failed.
 
 ## License
 

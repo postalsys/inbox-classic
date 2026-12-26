@@ -6,14 +6,24 @@
 #
 #   scripts/mac-package.sh
 #   UNSIGNED=yes scripts/mac-package.sh   signed ad hoc and not notarized, to look at
+#   PREBUILT=yes scripts/mac-package.sh   the app that scripts/mac-build.sh left in build/mac, with its notices, not
+#                                         built again
+#   NO_BOOT_TEST=yes                      leaves scripts/mac-check.sh out, for a Mac the app does not run on
 #
 # Needs the certificate in the login keychain and the notarytool credential profile "notarytool"
-# (xcrun notarytool store-credentials notarytool), as ../emailengine-api/upload.sh does.
+# (xcrun notarytool store-credentials notarytool), or in GitHub Actions the App Store Connect key that
+# .github/release/with-apple-credentials.sh sets.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 TEAM_ID="8JM6VJ352Q"
 SIGN_ORG="Postal Systems OU"
 NOTARY_PROFILE="notarytool"
+# the credential arguments of notarytool
+if [ -n "${NOTARY_KEY_FILE:-}" ]; then
+    NOTARY=(--key "$NOTARY_KEY_FILE" --key-id "$NOTARY_KEY_ID" --issuer "$NOTARY_ISSUER_ID")
+else
+    NOTARY=(--keychain-profile "$NOTARY_PROFILE" --team-id "$TEAM_ID")
+fi
 # only a certificate of Apple's G2 intermediate: the first one expires 2027-02-01 (see emailengine-api/upload.sh)
 SIGN_SUBCA_OU="G2"
 APP="build/mac/Inbox Classic.app"
@@ -35,7 +45,7 @@ signing_identity() {
             hit && /^-----BEGIN CERTIFICATE/ { printing = 1 }
             printing { print }
             printing && /^-----END CERTIFICATE/ { exit }')
-        printf '%s\n' "$pem" | openssl x509 -noout -issuer 2>/dev/null | grep -q "OU=${SIGN_SUBCA_OU}," || continue
+        printf '%s\n' "$pem" | openssl x509 -noout -issuer 2>/dev/null | grep -qE "OU ?= ?${SIGN_SUBCA_OU}," || continue
         end=$(printf '%s\n' "$pem" | openssl x509 -noout -enddate | sed 's/notAfter=//' | awk '
             BEGIN { split("Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec", M, " "); for (i = 1; i <= 12; i++) m[M[i]] = sprintf("%02d", i) }
             { t = $3; gsub(/:/, "", t); printf "%s%s%02d%s", $4, m[$1], $2, t }')
@@ -52,11 +62,14 @@ if [ "${UNSIGNED:-}" = yes ]; then
 else
     IDENTITY=$(signing_identity)
     [ -n "$IDENTITY" ] || fail "No Developer ID Application certificate of ${SIGN_ORG} from the ${SIGN_SUBCA_OU} intermediate in the keychain"
-    xcrun notarytool history --keychain-profile "$NOTARY_PROFILE" >/dev/null 2>&1 || fail "No notarytool credential profile '${NOTARY_PROFILE}'"
+    xcrun notarytool history "${NOTARY[@]}" >/dev/null 2>&1 || fail "notarytool does not accept the credentials (the profile '${NOTARY_PROFILE}', or NOTARY_KEY_FILE)"
 fi
 
-scripts/mac-build.sh
-node scripts/notices.mjs --mac "$APP/Contents/Resources"
+if [ "${PREBUILT:-}" != yes ]; then
+    scripts/mac-build.sh
+    node scripts/notices.mjs --mac "$APP/Contents/Resources"
+fi
+[ -f "$APP/Contents/Resources/THIRD-PARTY-NOTICES.txt" ] || fail "The bundle has no THIRD-PARTY-NOTICES.txt"
 
 # inside out: Sparkle's helpers, its framework, the app's executable, the bundle
 sign() {
@@ -79,10 +92,10 @@ codesign --verify --deep --strict --verbose=2 "$APP"
 notarize() {
     [ "$IDENTITY" = "-" ] && return
     local result id
-    result=$(xcrun notarytool submit --keychain-profile "$NOTARY_PROFILE" --team-id "$TEAM_ID" --wait --output-format json "$1")
+    result=$(xcrun notarytool submit "${NOTARY[@]}" --wait --output-format json "$1")
     id=$(printf '%s' "$result" | sed -n 's/.*"id" *: *"\([^"]*\)".*/\1/p')
     if ! printf '%s' "$result" | grep -q '"status" *: *"Accepted"'; then
-        xcrun notarytool log --keychain-profile "$NOTARY_PROFILE" "$id" >&2 || true
+        xcrun notarytool log "${NOTARY[@]}" "$id" >&2 || true
         fail "Notarization of $1 was not accepted: $result"
     fi
 }
@@ -105,16 +118,7 @@ if [ "$IDENTITY" != "-" ]; then
     codesign --force --timestamp --sign "$IDENTITY" "$DMG"
     notarize "$DMG"
     xcrun stapler staple "$DMG"
-    # as Gatekeeper sees it on a user's Mac
-    spctl --assess --type open --context context:primary-signature --verbose=2 "$DMG"
-    xcrun stapler validate "$DMG"
 fi
 
-# the boot test: the app as it is in the image
-mount=$(mktemp -d)
-hdiutil attach -nobrowse -readonly -mountpoint "$mount" -quiet "$DMG"
-said=$("$mount/Inbox Classic.app/Contents/MacOS/Inbox Classic" --version)
-[ "$IDENTITY" = "-" ] || spctl --assess --type execute --verbose=2 "$mount/Inbox Classic.app"
-hdiutil detach -quiet "$mount"
-[ "$said" = "Inbox Classic ${VERSION}" ] || fail "The app in the image says '${said}', not Inbox Classic ${VERSION}"
-echo "Built ${DMG}: ${said}"
+[ "${NO_BOOT_TEST:-}" = yes ] || scripts/mac-check.sh "$DMG"
+echo "Built ${DMG}"

@@ -5,6 +5,8 @@
 #   1. fills in installer/msix/AppxManifest.xml and draws the package's logos from app/res (rsvg-convert)
 #   2. packs it with makeappx on the Windows build machine and copies it back
 #
+# PREPARE_ONLY=yes stops after step 1, .github/workflows/after-release.yml packs it on a Windows runner.
+#
 # The package identity is the one Partner Center gives the app (Apps and games > Inbox Classic > Product identity,
 # Store ID 9NHFWZ6LV51F): Package/Identity/Name, Package/Identity/Publisher and PublisherDisplayName, which the
 # manifest must carry exactly. MSIX_NAME and MSIX_PUBLISHER replace the first two. The Store signs what is uploaded,
@@ -46,6 +48,8 @@ done
 logo app/res/app-icon.svg 44 Square44x44Logo.png
 logo app/res/app-icon.svg 150 Square150x150Logo.png
 logo app/res/app-icon.svg 50 StoreLogo.png
+
+[ "${PREPARE_ONLY:-}" != yes ] || exit 0
 
 echo "Packing ${NAME} ${VERSION}.0 on ${WIN_HOST}"
 REMOTE="$WIN_DIR\\build\\msix"

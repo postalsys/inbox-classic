@@ -1,0 +1,199 @@
+name: After the release
+
+# What follows a published release: the apt and dnf repositories, the Mac update and the help on the homepage, and the
+# package for the Microsoft Store, which is submitted by hand in Partner Center. It works from the files that
+# binaries.yml left in the same run. winget is not here: scripts/winget.sh opens that pull request from the release Mac.
+#
+# The release is out by now, so a job that fails here takes nothing back: "Re-run failed jobs" does it again.
+#
+# As in binaries.yml, the jobs with a secret of the "release-signing" environment run nothing from crates.io or npm.
+on:
+    workflow_call:
+        inputs:
+            staging:
+                description: Publish the repositories under /ci-test/ and leave the homepage alone, to test all of this
+                type: boolean
+                default: false
+
+permissions: {}
+
+env:
+    STAGING: ${{ inputs.staging && 'ci-test' || '' }}
+
+jobs:
+    repositories:
+        name: Publish to the apt and dnf repositories
+        runs-on: ubuntu-24.04
+        timeout-minutes: 20
+        environment: release-signing
+        # two releases never write there at the same time
+        concurrency: linux-repositories
+        permissions:
+            contents: read
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false
+            - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+              with:
+                  name: release
+                  path: dist
+            - run: .github/release/with-gpg-key.sh .github/release/publish-linux-repos.sh
+              env:
+                  GPG_PRIVATE_KEY: ${{ secrets.GPG_PRIVATE_KEY }}
+                  GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
+                  APT_SSH_KEY: ${{ secrets.APT_SSH_KEY }}
+                  RPM_SSH_KEY: ${{ secrets.RPM_SSH_KEY }}
+
+    test_repositories:
+        name: Install from the repositories (${{ matrix.deb }})
+        needs: repositories
+        runs-on: ${{ matrix.runner }}
+        timeout-minutes: 30
+        permissions:
+            contents: read
+        strategy:
+            fail-fast: false
+            matrix:
+                include:
+                    - { deb: amd64, rpm: x86_64, runner: ubuntu-24.04 }
+                    - { deb: arm64, rpm: aarch64, runner: ubuntu-24.04-arm }
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false
+            - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+              with:
+                  name: release
+                  path: dist
+            - run: scripts/apt-repo.sh test "$DEB"
+              env:
+                  DEB: ${{ matrix.deb }}
+            - run: scripts/dnf-repo.sh test "$RPM"
+              env:
+                  RPM: ${{ matrix.rpm }}
+
+    help:
+        name: Make the help pages
+        runs-on: ubuntu-24.04
+        timeout-minutes: 20
+        permissions:
+            contents: read
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false
+            - run: rustup toolchain install stable --profile minimal --no-self-update && rustup default stable
+            - run: mkdir site && HOMEPAGE="$PWD/site" scripts/homepage-help.sh
+            - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+              with:
+                  name: help
+                  path: site/help
+                  if-no-files-found: error
+                  retention-days: 7
+
+    homepage:
+        name: The Mac update and the help on the homepage
+        needs: help
+        # Sparkle's tools need a Mac
+        runs-on: macos-26-intel
+        timeout-minutes: 20
+        environment: release-signing
+        permissions:
+            contents: read
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  repository: postalsys/inboxclassic.com
+                  path: site
+                  # a deploy key, which can write to that repository and nothing else
+                  ssh-key: ${{ secrets.HOMEPAGE_DEPLOY_KEY }}
+            - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+              with:
+                  name: release
+                  path: dist
+            - run: rm -rf site/help
+            - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+              with:
+                  name: help
+                  path: site/help
+            - name: The appcast
+              run: |
+                  if [ -n "$STAGING" ]; then
+                      echo 'A test of the release workflow' >notes.md
+                      export NOTES=$PWD/notes.md
+                  fi
+                  scripts/appcast.sh
+              env:
+                  HOMEPAGE: site
+                  GH_TOKEN: ${{ github.token }}
+                  SPARKLE_PRIVATE_KEY: ${{ secrets.SPARKLE_PRIVATE_KEY }}
+            - name: Commit and push
+              working-directory: site
+              run: |
+                  version=$(sed -n 's/^version = "\([0-9.]*\)"/\1/p' ../core/Cargo.toml | head -1)
+                  git add appcast.xml help
+                  git diff --cached --stat | tail -5
+                  if [ -n "$STAGING" ]; then
+                      git diff --cached appcast.xml | head -40
+                      git push --dry-run origin HEAD
+                      exit 0
+                  fi
+                  # nothing to commit when the job runs a second time
+                  git diff --cached --quiet && exit 0
+                  git config user.name "github-actions[bot]"
+                  git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+                  git commit -q -m "Inbox Classic $version for the Mac updater, and its help"
+                  git pull -q --rebase
+                  git push -q
+
+    store_files:
+        name: The files of the Store package
+        runs-on: ubuntu-24.04
+        timeout-minutes: 10
+        permissions:
+            contents: read
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false
+            - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+              with:
+                  name: windows-signed
+                  path: dist/InboxClassic
+            - run: sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends librsvg2-bin
+            - run: PREPARE_ONLY=yes scripts/build-msix.sh
+            - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+              with:
+                  name: msix-files
+                  path: build/msix/pkg
+                  if-no-files-found: error
+                  retention-days: 7
+
+    store_package:
+        name: The Store package, to submit in Partner Center
+        needs: store_files
+        runs-on: windows-2025
+        timeout-minutes: 15
+        permissions:
+            contents: read
+        steps:
+            - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+              with:
+                  name: msix-files
+                  path: pkg
+            - shell: pwsh
+              run: |
+                  $tool = Get-ChildItem "${env:ProgramFiles(x86)}\Windows Kits\10\bin\10.*\x64\makeappx.exe" | Sort-Object FullName | Select-Object -Last 1
+                  & $tool.FullName pack /o /d pkg /p InboxClassic.msix
+                  if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+                  "Download the ``InboxClassic.msix`` artifact of this run and submit it in [Partner Center](https://partner.microsoft.com/dashboard/products/9NHFWZ6LV51F/overview)." >> $env:GITHUB_STEP_SUMMARY
+            - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+              with:
+                  name: InboxClassic.msix
+                  path: InboxClassic.msix
+                  if-no-files-found: error
+                  retention-days: 90

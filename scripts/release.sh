@@ -64,125 +64,11 @@ building() {
 if [ -n "$(git status --porcelain)" ]; then
     fail "The working tree has changes, the release is built from the files on disk and must match the tag"
 fi
-# translations never block a pull request, a release they do: every one reviewed (no marks left), every new or changed
-# one marked, every language with every message and help topic. ALLOW_UNREVIEWED=1 releases anyway.
-translations_ok=yes
-if ! waiting=$(node scripts/i18n-review.mjs --summary); then
-    translations_ok=no
-    echo "Translations wait for a native review (node scripts/i18n-review.mjs [--language <code>] [--html out.html] lists them):" >&2
-    echo "$waiting" | sed 's/^/  /' >&2
-fi
-if ! unmarked=$(node scripts/i18n-review.mjs --check 2>&1); then
-    translations_ok=no
-    echo "New or changed translations without a review mark (node scripts/i18n-review.mjs --check):" >&2
-    echo "$unmarked" | sed 's/^/  /' >&2
-fi
-if ! complete=$(cd core && cargo test -q --locked -p pe-i18n -p pe-html -- --ignored 2>&1); then
-    translations_ok=no
-    echo "A language lacks messages or help topics (cd core && cargo test -p pe-i18n -p pe-html -- --ignored):" >&2
-    echo "$complete" | grep -E "panicked|lacks|missing" | sed 's/^/  /' >&2 || true
-fi
-if [ "$translations_ok" = "no" ]; then
-    if [ "${ALLOW_UNREVIEWED:-}" = "1" ]; then
-        echo "" >&2
-        echo "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!" >&2
-        echo "!!  ALLOW_UNREVIEWED=1: releasing with the translations above NOT reviewed     !!" >&2
-        echo "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!" >&2
-        echo "" >&2
-        sleep 5
-    else
-        fail "No release while translations wait: review them on master first, or ALLOW_UNREVIEWED=1 to release anyway"
-    fi
-fi
-# The commits whose CI and deep test count for this one: itself, and its parent when this commit changes only what
-# release-please writes (the changelog, its manifest, the version in core/Cargo.toml and its extra-files of
-# release-please-config.json, and in the lockfiles the version of the workspace's own packages, nothing else). So the
-# green CI and deep test of master before the release PR was merged count for the tag: one round of each, not two.
-release_only() {
-    local parent=$1 commit=$2 file old new
-    old=$(git show "$parent:core/Cargo.toml" | sed -n 's/^version = "\([0-9.]*\)"/\1/p' | head -1)
-    new=$(git show "$commit:core/Cargo.toml" | sed -n 's/^version = "\([0-9.]*\)"/\1/p' | head -1)
-    [ -n "$old" ] && [ -n "$new" ] && [ "$old" != "$new" ] || return 1
-    while IFS= read -r file; do
-        case "$file" in
-            CHANGELOG.md | .release-please-manifest.json) ;;
-            core/Cargo.toml | linux/Cargo.toml | linux/arch/PKGBUILD | linux/fedora/inbox-classic.spec)
-                # the lines changed, the old version in them and the new one taken for the same word, pair up
-                [ -z "$(git diff -U0 "$parent" "$commit" -- "$file" | OLD=$old NEW=$new awk '
-                    function word(line, version, at) {
-                        at = index(line, version)
-                        return at ? substr(line, 1, at - 1) "<version>" substr(line, at + length(version)) : line "<none>"
-                    }
-                    /^(---|\+\+\+) / { next }
-                    /^-/ { lines[word(substr($0, 2), ENVIRON["OLD"])]++ }
-                    /^\+/ { lines[word(substr($0, 2), ENVIRON["NEW"])]-- }
-                    END { for (line in lines) if (lines[line] || line ~ /<none>$/) print line }')" ] || return 1
-                ;;
-            core/Cargo.lock | linux/Cargo.lock)
-                # the parent's lockfile with the version of the workspace's own packages (those without a source)
-                # moved to the new one is the commit's, byte for byte
-                lock_moved "$parent" "$file" "$old" "$new" | cmp -s - <(git show "$commit:$file") || return 1
-                ;;
-            *) return 1 ;;
-        esac
-    done < <(git diff --name-only "$parent" "$commit")
-}
-lock_moved() {
-    git show "$1:$2" | OWN=$(git show "$1:$2" | awk '
-        /^\[\[package\]\]/ { if (name && !source) print name; name = ""; source = 0 }
-        /^name = / { name = $3 }
-        /^source = / { source = 1 }
-        END { if (name && !source) print name }') OLD=$3 NEW=$4 awk '
-        BEGIN { n = split(ENVIRON["OWN"], names, "\n"); for (i = 1; i <= n; i++) own[names[i]] = 1 }
-        /^\[\[package\]\]/ { name = "" }
-        /^name = / { name = $3 }
-        (name in own) && $0 == "version = \"" ENVIRON["OLD"] "\"" { print "version = \"" ENVIRON["NEW"] "\""; next }
-        { print }'
-}
-COMMITS=$(git rev-parse HEAD)
-if parent=$(git rev-parse -q --verify HEAD^1) && release_only "$parent" HEAD; then
-    COMMITS="$COMMITS $parent"
-fi
-# the deep test (docs/deep-test-plan.md): a passing run of the deep workflow on one of COMMITS for every platform that
-# has a driver, started by hand: on master before the release PR is merged (gh workflow run deep.yml --ref master), or
-# on the tag (gh workflow run deep.yml --ref <tag>). ALLOW_NO_DEEP=1 releases anyway.
-DEEP_PLATFORMS="linux mac windows"
-deep_job() {
-    case "$1" in
-        linux) echo "The Linux app" ;;
-        mac) echo "The Mac app" ;;
-        windows) echo "The Windows app" ;;
-    esac
-}
-# the jobs that passed in the deep test of a commit, one name a line
-deep_passed() {
-    gh run list --repo "$REPO" --workflow deep.yml --commit "$1" --event workflow_dispatch \
-        --json databaseId --jq '.[].databaseId' 2>/dev/null | while read -r run; do
-        gh run view "$run" --repo "$REPO" --json jobs --jq '.jobs[] | select(.conclusion == "success") | .name'
-    done || true
-}
-deep_missing=""
-for platform in $DEEP_PLATFORMS; do
-    found=""
-    for commit in $COMMITS; do
-        if grep -qxF "$(deep_job "$platform")" <<<"$(deep_passed "$commit")"; then
-            found=$commit
-            break
-        fi
-    done
-    if [ -n "$found" ]; then
-        echo "Deep test of ${platform}: passed on $(git log -1 --format='%h %s' "$found")"
-    else
-        deep_missing="$deep_missing $platform"
-    fi
-done
-if [ -n "$deep_missing" ]; then
-    if [ "${ALLOW_NO_DEEP:-}" = "1" ]; then
-        echo "!!  ALLOW_NO_DEEP=1: releasing without a passing deep test of:${deep_missing}" >&2
-        sleep 5
-    else
-        fail "No passing deep test of $(echo $COMMITS | tr ' ' '/') for:${deep_missing} (gh workflow run deep.yml --ref ${TAG}), or ALLOW_NO_DEEP=1 to release anyway"
-    fi
+# the translations reviewed, and the deep test and (not for BUILD_ONLY) CI passed
+if [ "$BUILD_ONLY" = "yes" ]; then
+    NO_CI=yes scripts/release-checks.sh
+else
+    scripts/release-checks.sh
 fi
 if building windows; then
     [ -n "${SIGN_WIN_ACCOUNT:-}" ] && [ -n "${SIGN_WIN_PROFILE:-}" ] || fail "SIGN_WIN_ACCOUNT and SIGN_WIN_PROFILE are not set, a release is always signed"
@@ -205,19 +91,6 @@ if [ "$BUILD_ONLY" != "yes" ]; then
     git fetch --quiet --tags origin
     git rev-parse -q --verify "refs/tags/${TAG}" >/dev/null || fail "No tag ${TAG}"
     [ "$(git rev-parse HEAD)" = "$(git rev-parse "${TAG}^{commit}")" ] || fail "HEAD is not ${TAG}, check out the tag (git checkout ${TAG}) and run again"
-    # a run of all of CI (a push or one started by hand, never a pull request's) that passed on one
-    # of COMMITS
-    ci_commit=""
-    for commit in $COMMITS; do
-        passed=$(gh run list --repo "$REPO" --workflow CI --commit "$commit" --json event,conclusion \
-            --jq '[.[] | select(.event != "pull_request" and .conclusion == "success")] | length')
-        if [ "${passed:-0}" -gt 0 ]; then
-            ci_commit=$commit
-            break
-        fi
-    done
-    [ -n "$ci_commit" ] || fail "No passing CI of $(echo $COMMITS | tr ' ' '/') (the tag, or its parent when the tag changes only release-please's files)"
-    echo "CI: passed on $(git log -1 --format='%h %s' "$ci_commit")"
     [ -d "$HOMEPAGE/.git" ] || fail "No homepage checkout at ${HOMEPAGE}"
     [ -z "$(git -C "$HOMEPAGE" status --porcelain)" ] || fail "The homepage checkout has changes"
 fi
@@ -273,27 +146,7 @@ if building linux; then
     ./scripts/rpm-sign.sh
 fi
 
-cd dist
-for file in "${FILES[@]}"; do
-    [ -f "$file" ] || fail "dist/${file} is missing: build its platform (PLATFORMS=...) first"
-done
-{
-    echo "Inbox Classic ${VERSION} (https://github.com/${REPO})"
-    echo ""
-    echo "Signed with ${GPG_KEY}"
-    echo "https://api.github.com/users/andris9/gpg_keys"
-    echo ""
-    echo "Built from $(git rev-parse --short HEAD)"
-    echo ""
-    for file in "${FILES[@]}"; do
-        openssl sha256 "$file"
-    done
-} >hashes.txt
-gpg --clearsign --default-key "$GPG_KEY" hashes.txt
-mv hashes.txt.asc hashes.txt
-# hashes.txt is what users verify, check that it carries a good signature of the release key in particular
-gpg --verify --status-fd 1 hashes.txt 2>/dev/null | grep -q "^\[GNUPG:\] VALIDSIG [0-9A-F]*${GPG_KEY} " || fail "hashes.txt is not signed with ${GPG_KEY}"
-cd ..
+scripts/hashes.sh "${FILES[@]}"
 
 if [ "$BUILD_ONLY" = "yes" ]; then
     echo "Built $(printf 'dist/%s ' "${FILES[@]}")and dist/hashes.txt, nothing uploaded"
@@ -324,19 +177,9 @@ if building windows; then
     echo "Submit dist/InboxClassic.msix in Partner Center: https://partner.microsoft.com/dashboard/products/9NHFWZ6LV51F/overview"
 fi
 
-# the Mac update: the appcast lists the DMG of the release, signed with the update key, with the release notes
-appcast=$(mktemp -d)
-cp dist/InboxClassic.dmg "$appcast/InboxClassic-${VERSION}.dmg"
-gh release view "$TAG" --repo "$REPO" --json body --jq .body >"$appcast/InboxClassic-${VERSION}.md"
-cp "$HOMEPAGE/appcast.xml" "$appcast/" 2>/dev/null || true
-"$SPARKLE/bin/generate_appcast" --account inbox-classic --embed-release-notes \
-    --download-url-prefix "https://github.com/${REPO}/releases/download/${TAG}/" -o "$appcast/appcast.xml" "$appcast"
-# the download as GitHub names it: the DMG of the release
-sed -i '' "s|releases/download/${TAG}/InboxClassic-${VERSION}.dmg|releases/download/${TAG}/InboxClassic.dmg|" "$appcast/appcast.xml"
-cp "$appcast/appcast.xml" "$HOMEPAGE/appcast.xml"
-rm -rf "$appcast"
-# the help of the release on the website
-scripts/homepage-help.sh
+# the Mac update and the help on the homepage
+HOMEPAGE=$HOMEPAGE scripts/homepage-help.sh
+HOMEPAGE=$HOMEPAGE scripts/appcast.sh
 git -C "$HOMEPAGE" add appcast.xml help
 git -C "$HOMEPAGE" commit -q -m "Inbox Classic ${VERSION} for the Mac updater, and its help"
 git -C "$HOMEPAGE" push -q
