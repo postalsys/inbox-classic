@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.30.1](https://github.com/postalsys/inbox-classic/compare/v0.30.0...v0.30.1) (2026-12-26)
+
+
+### Bug Fixes
+
+* clippy 1.101 and the Arch UI test with Xvfb 26.1 ([8a139b9](https://github.com/postalsys/inbox-classic/commit/8a139b96e7fd028507dd865e35dd51d26b1926e2))
+
 ## [0.30.0](https://github.com/postalsys/inbox-classic/compare/v0.29.1...v0.30.0) (2026-12-19)
 
 
