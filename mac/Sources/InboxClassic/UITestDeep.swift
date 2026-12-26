@@ -113,7 +113,7 @@ final class DeepDriver {
             return ["seen": observe()]
         }
         if request["health"] != nil {
-            return [:]
+            return footprintKiB().map { ["memory_kib": $0] } ?? [:]
         }
         if let path = request["screenshot"] as? String {
             if let frame = main.window.contentView?.superview,
@@ -249,10 +249,11 @@ final class DeepDriver {
             let to = min(sight.location + sight.length * (request["times"] as? Int ?? 1), last)
             list.scroll(NSPoint(x: 0, y: list.rect(ofRow: to).minY))
         case "click":
-            guard row < rows else { throw DeepError("no row \(row) in a list of \(rows)") }
+            // drawn from the list before, which a shorter one may have replaced since: its last row then
+            guard rows > 0 else { break }
             list.window?.makeFirstResponder(list)
-            list.selectRowIndexes(IndexSet(integer: row), byExtendingSelection: false)
-            list.scrollRowToVisible(row)
+            list.selectRowIndexes(IndexSet(integer: min(row, last)), byExtendingSelection: false)
+            list.scrollRowToVisible(min(row, last))
         case "shiftclick":
             let from = list.selectedRowIndexes.first ?? 0
             let to = min(row, last)
@@ -394,6 +395,19 @@ final class DeepDriver {
             "pending": mailbox.listCovered,
         ]
     }
+}
+
+/// The app's memory in KiB as macOS charges it to the process and Activity Monitor shows it. Not the resident size:
+/// that counts pages the app has freed too, for as long as the system has no other use for them
+func footprintKiB() -> UInt64? {
+    var info = task_vm_info_data_t()
+    var count = mach_msg_type_number_t(MemoryLayout<task_vm_info_data_t>.size / MemoryLayout<natural_t>.size)
+    let result = withUnsafeMutablePointer(to: &info) {
+        $0.withMemoryRebound(to: integer_t.self, capacity: Int(count)) {
+            task_info(mach_task_self_, task_flavor_t(TASK_VM_INFO), $0, &count)
+        }
+    }
+    return result == KERN_SUCCESS ? info.phys_footprint / 1024 : nil
 }
 
 /// the views of a kind under `root`

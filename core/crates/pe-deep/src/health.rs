@@ -8,7 +8,7 @@ use std::path::Path;
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
 pub struct Sample {
     pub step: u64,
-    /// Resident memory in KiB, 0 when not known
+    /// Memory in KiB, 0 when not known: the footprint the Mac app tells of itself, elsewhere the resident memory
     pub memory_kib: u64,
     pub open_files: u64,
     pub sessions: u64,
