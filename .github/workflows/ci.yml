@@ -7,9 +7,6 @@ on:
     pull_request:
         # labelled too, so the shells check sees a "shells: partial" label added after the push, and full-ci runs all
         types: [opened, synchronize, reopened, labeled, unlabeled]
-    # all of it every night, Arch and Fedora in full too
-    schedule:
-        - cron: '23 2 * * *'
     workflow_dispatch:
 
 # actions: write for the fail-fast job, which cancels a pull request's run when a job failed. No checkout keeps the
@@ -26,9 +23,9 @@ env:
     CARGO_TERM_COLOR: always
 
 # A pull request's run fails fast: the fail-fast job cancels the whole run once a job has failed (the job itself stays
-# "failure", the others end "cancelled"), and a matrix stops at its first failure. A push to master, the nightly run and a run started by hand go on to the end, so every
-# failure there shows. A pull request runs only the jobs of what it touches (the changes job); everything else runs all
-# of them.
+# "failure", the others end "cancelled"), and a matrix stops at its first failure. A push to
+# master and a run started by hand go on to the end, so every failure there shows. A pull request runs only the jobs of
+# what it touches (the changes job); everything else runs all of them.
 jobs:
     changes:
         name: What the change touches

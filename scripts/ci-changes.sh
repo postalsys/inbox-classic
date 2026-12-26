@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Which of CI's jobs a change needs (.github/workflows/ci.yml, its first job). The changed files, one a line, come on
-# standard input; with --all (a push to master, the nightly run, a run started by hand) everything runs in full. Prints
+# standard input; with --all (a push to master, a run started by hand) everything runs in full. Prints
 # what the jobs read, as name=value lines for $GITHUB_OUTPUT:
 #
 #   core      the Rust tests, the list speed test, OpenPGP against the others and the fuzzing

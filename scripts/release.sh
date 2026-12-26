@@ -205,7 +205,7 @@ if [ "$BUILD_ONLY" != "yes" ]; then
     git fetch --quiet --tags origin
     git rev-parse -q --verify "refs/tags/${TAG}" >/dev/null || fail "No tag ${TAG}"
     [ "$(git rev-parse HEAD)" = "$(git rev-parse "${TAG}^{commit}")" ] || fail "HEAD is not ${TAG}, check out the tag (git checkout ${TAG}) and run again"
-    # a run of all of CI (a push, the nightly run or one started by hand, never a pull request's) that passed on one
+    # a run of all of CI (a push or one started by hand, never a pull request's) that passed on one
     # of COMMITS
     ci_commit=""
     for commit in $COMMITS; do
