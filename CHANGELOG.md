@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.30.1](https://github.com/postalsys/inbox-classic/compare/v0.30.0...v0.30.1) (2026-12-27)
+
+
+### Bug Fixes
+
+* clippy 1.101 and the Arch UI test with Xvfb 26.1 ([8a139b9](https://github.com/postalsys/inbox-classic/commit/8a139b96e7fd028507dd865e35dd51d26b1926e2))
+* **mac:** the message list's memory grew with every folder opened ([ec508c2](https://github.com/postalsys/inbox-classic/commit/ec508c2e47f3b75ab79d3f9d3541fbfe8c1be46a))
+* **mac:** use the message list's spare rows and cells again after a reload ([b1c2d7d](https://github.com/postalsys/inbox-classic/commit/b1c2d7d274c4ea4ecc1728cd3f2f37b0c3f4e4b8))
+
 ## [0.30.0](https://github.com/postalsys/inbox-classic/compare/v0.29.1...v0.30.0) (2026-12-19)
 
 
