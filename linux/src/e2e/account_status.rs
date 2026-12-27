@@ -79,9 +79,23 @@ fn account_count() -> u64 {
     shell().core.accounts().map_or(1, |a| a.len() as u64)
 }
 
+/// `text` without the time of its last error, "(15:27)": the same error again moves the time and the core does not
+/// tell the windows, so they may still say the minute before
+fn timeless(text: &str) -> String {
+    let digit = |c: char| c.is_ascii_digit();
+    text.split_inclusive('(')
+        .map(|part| match part.get(..6) {
+            Some(time) if time.chars().all(|c| digit(c) || c == ':' || c == ')') => &part[6..],
+            _ => part,
+        })
+        .collect()
+}
+
 /// The row `id` shows the account's mark and its tooltip as the core says them
 fn marked(id: i64, status: &pe_core::AccountStatus) -> bool {
-    status.mark != TreeMark::None && shell().main().folders.mark_of(id) == Some((status.mark, status.tooltip.clone()))
+    let shown = shell().main().folders.mark_of(id);
+    status.mark != TreeMark::None
+        && shown.is_some_and(|(mark, tooltip)| mark == status.mark && timeless(&tooltip) == timeless(&status.tooltip))
 }
 
 fn unmarked(id: i64) -> bool {

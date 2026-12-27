@@ -205,11 +205,10 @@ async fn act_on(act: &Act) -> Result<(), String> {
                 .scroll_to((from + page_rows() * times).min(last), gtk::ListScrollFlags::NONE);
         }
         Act::Click(row) => {
-            let row = *row as u32;
-            if row >= rows {
-                return Err(format!("no row {row} in a list of {rows}"));
+            // drawn from the list before, which a shorter one may have replaced since: its last row then
+            if rows > 0 {
+                main.list.select((*row as u32).min(last));
             }
-            main.list.select(row);
         }
         Act::ShiftClick(row) => {
             let from = main.list.selected_ranges().first().map_or(0, |(a, _)| *a);

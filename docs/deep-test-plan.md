@@ -103,7 +103,7 @@ They live where the UI tests live: Linux in `linux/src/e2e/deep.rs` behind the `
 
 ### Health
 
-Resident memory, open files or handles, IMAP connections (ImapKit's `/v1/sessions`) and the store's size, sampled through the walk. Judged as growth between the first and the last third of the run, with wide margins, so a slow runner fails nothing.
+Memory, open files or handles, IMAP connections (ImapKit's `/v1/sessions`) and the store's size, sampled through the walk. Judged as growth between the first and the last third of the run, with wide margins, so a slow runner fails nothing. Memory is the resident size on Linux and the working set on Windows. The Mac app tells its footprint, which Activity Monitor shows too: its resident size also counts memory the app has freed, for as long as macOS has no other use for it.
 
 ### Running it
 

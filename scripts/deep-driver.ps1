@@ -168,8 +168,11 @@ function Act($request) {
             [void](Ask "scroll`t$([Math]::Min($top + $page * [int]$request.times, $last))")
         }
         'click' {
-            if ([int]$request.row -ge $rows) { throw "no row $($request.row) in a list of $rows" }
-            [void](Ask "select`t$($request.row)`t$($request.row)")
+            # drawn from the list before, which a shorter one may have replaced since: its last row then
+            if ($rows -gt 0) {
+                $row = [Math]::Min([int]$request.row, $last)
+                [void](Ask "select`t$row`t$row")
+            }
         }
         'shiftclick' {
             $from = [int][Deep.Win]::SendMessage($list, 0x100C, [IntPtr](-1), [IntPtr]2)
