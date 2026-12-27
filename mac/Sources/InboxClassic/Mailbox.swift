@@ -3143,11 +3143,11 @@ extension Mailbox: NSTableViewDataSource, NSTableViewDelegate {
         guard let column = tableColumn, let message = row(index) else { return nil }
         let id = column.identifier
         if id == MessageRowCell.identifier {
-            return rowCell(tableView, message)
+            return rowCell(index, message)
         }
         switch ColumnID(rawValue: id.rawValue) {
         case .attach, .flag, .secure:
-            let cell = (tableView.makeView(withIdentifier: id, owner: nil) as? IconCell) ?? IconCell(id)
+            let cell = list.cell(id, row: index, make: IconCell.init)
             switch ColumnID(rawValue: id.rawValue) {
             // a bounce's mark in the paper clip's place, whether or not it has files
             case .attach: cell.show(message.attachIcon)
@@ -3156,11 +3156,11 @@ extension Mailbox: NSTableViewDataSource, NSTableViewDelegate {
             }
             return cell
         case .subject:
-            let cell = (tableView.makeView(withIdentifier: id, owner: nil) as? SubjectCell) ?? SubjectCell(id)
+            let cell = list.cell(id, row: index, make: SubjectCell.init)
             cell.show(message, grouped: grouped)
             return cell
         default:
-            let cell = (tableView.makeView(withIdentifier: id, owner: nil) as? TextCell) ?? TextCell(id)
+            let cell = list.cell(id, row: index, make: TextCell.init)
             let value: String
             switch ColumnID(rawValue: id.rawValue) {
             case .from: value = recipientsColumn ? message.recipients : message.from
@@ -3174,9 +3174,17 @@ extension Mailbox: NSTableViewDataSource, NSTableViewDelegate {
         }
     }
 
+    public func tableView(_ tableView: NSTableView, rowViewForRow row: Int) -> NSTableRowView? {
+        list.spareRow()
+    }
+
+    public func tableView(_ tableView: NSTableView, didRemove rowView: NSTableRowView, forRow row: Int) {
+        list.spare(rowView)
+    }
+
     /// a row of the column layout: who, the subject, the first words, the marks
-    private func rowCell(_ tableView: NSTableView, _ message: Message) -> NSView {
-        let cell = (tableView.makeView(withIdentifier: MessageRowCell.identifier, owner: nil) as? MessageRowCell) ?? MessageRowCell()
+    private func rowCell(_ index: Int, _ message: Message) -> NSView {
+        let cell = list.cell(MessageRowCell.identifier, row: index, make: MessageRowCell.init)
         let who = recipientsColumn ? Text.headerTo.text + ": " + message.recipients : message.from
         cell.show(message, who: who, date: message.date.map { shortDate($0, at: dateClock) } ?? "",
                   folder: severalFolders ? rowFolder(message.folder) : "")
@@ -3495,12 +3503,24 @@ final class AccountMark: NSButton {
     }
 }
 
-final class IconCell: NSTableCellView {
+/// A cell of the message list, which the list keeps for another row by its column. It has no identifier: with one AppKit
+/// would keep it for another row as well
+class ListCell: NSTableCellView {
+    let column: NSUserInterfaceItemIdentifier
+
+    init(_ column: NSUserInterfaceItemIdentifier) {
+        self.column = column
+        super.init(frame: .zero)
+    }
+
+    required init?(coder: NSCoder) { fatalError() }
+}
+
+final class IconCell: ListCell {
     private let icon = NSImageView()
 
-    init(_ id: NSUserInterfaceItemIdentifier) {
-        super.init(frame: .zero)
-        identifier = id
+    override init(_ id: NSUserInterfaceItemIdentifier) {
+        super.init(id)
         icon.translatesAutoresizingMaskIntoConstraints = false
         addSubview(icon)
         NSLayoutConstraint.activate([
@@ -3567,7 +3587,7 @@ final class IconHeaderCell: NSTableHeaderCell {
     }
 }
 
-final class TextCell: NSTableCellView {
+final class TextCell: ListCell {
     private let label = NSTextField(labelWithString: "")
     /// the row is of an ignored conversation, whatever colour the selection gives it
     private(set) var grey = false {
@@ -3578,9 +3598,8 @@ final class TextCell: NSTableCellView {
         didSet { label.textColor = Mailbox.rowColor(grey: grey, style: backgroundStyle) }
     }
 
-    init(_ id: NSUserInterfaceItemIdentifier) {
-        super.init(frame: .zero)
-        identifier = id
+    override init(_ id: NSUserInterfaceItemIdentifier) {
+        super.init(id)
         label.lineBreakMode = .byTruncatingTail
         label.translatesAutoresizingMaskIntoConstraints = false
         label.cell?.usesSingleLineMode = true
@@ -3648,7 +3667,7 @@ private final class ThreadMark: NSImageView {
 
 /// The subject of a row; grouped by conversation, a conversation's row of several has its mark and the count of its
 /// messages
-final class SubjectCell: NSTableCellView {
+final class SubjectCell: ListCell {
     private let label = NSTextField(labelWithString: "")
     /// the emoji reactions after the subject, in the secondary colour, kept whole while the subject is cut short
     private let badge = NSTextField(labelWithString: "")
@@ -3668,9 +3687,8 @@ final class SubjectCell: NSTableCellView {
     /// where the subject starts in a list that is not grouped
     static let inset: CGFloat = 2
 
-    init(_ id: NSUserInterfaceItemIdentifier) {
-        super.init(frame: .zero)
-        identifier = id
+    override init(_ id: NSUserInterfaceItemIdentifier) {
+        super.init(id)
         mark.translatesAutoresizingMaskIntoConstraints = false
         for field in [label, badge] {
             field.lineBreakMode = .byTruncatingTail
@@ -3726,7 +3744,7 @@ final class SubjectCell: NSTableCellView {
 /// the classic columns (and the folder, in a search or All Inboxes); the first words of the message, with a
 /// conversation's count and its mark. An unread row has a dot in the gutter. The text is in a stack of
 /// its own, so a picture can go before it.
-final class MessageRowCell: NSTableCellView {
+final class MessageRowCell: ListCell {
     static let identifier = NSUserInterfaceItemIdentifier("row")
     static let height: CGFloat = 62
 
@@ -3779,9 +3797,8 @@ final class MessageRowCell: NSTableCellView {
         return stack
     }
 
-    init() {
-        super.init(frame: .zero)
-        identifier = MessageRowCell.identifier
+    override init(_ column: NSUserInterfaceItemIdentifier) {
+        super.init(column)
         dot.wantsLayer = true
         dot.layer?.cornerRadius = 3.5
         dot.translatesAutoresizingMaskIntoConstraints = false
@@ -4049,6 +4066,49 @@ public final class MessageTable: NSTableView {
             selectRowIndexes(IndexSet(integer: row), byExtendingSelection: false)
         }
         return mailbox?.messageMenu()
+    }
+
+    /// The rows taken off the screen and their cells, each used again before a new one is made. AppKit does so by
+    /// itself, but it forgets the spare ones when the list is read again, and what it forgot stays (seen on macOS 26):
+    /// it holds on to every row it took off until that row is used again, and a row keeps some bytes of every new
+    /// label or picture ever put in it. None is forgotten here, so there are never more than the screen once showed.
+    private var spareRows: [NSTableRowView] = []
+    private var spareCells: [NSUserInterfaceItemIdentifier: [ListCell]] = [:]
+    /// how many were ever made, for the tests
+    private(set) var rowsMade = 0
+    private(set) var cellsMade = 0
+
+    /// `row`, taken off the screen, and its cells to be used again
+    func spare(_ row: NSTableRowView) {
+        guard !spareRows.contains(where: { $0 === row }) else { return }
+        spareRows.append(row)
+        for case let cell as ListCell in row.subviews where spareCells[cell.column]?.contains(where: { $0 === cell }) != true {
+            spareCells[cell.column, default: []].append(cell)
+        }
+    }
+
+    func spareRow() -> NSTableRowView {
+        if let row = spareRows.popLast() {
+            row.prepareForReuse()
+            return row
+        }
+        rowsMade += 1
+        return NSTableRowView()
+    }
+
+    /// the cell of `column` for a row: the one it has when only its content is read again, a spare one, or a new one
+    func cell<Cell: ListCell>(_ column: NSUserInterfaceItemIdentifier, row: Int,
+                              make: (NSUserInterfaceItemIdentifier) -> Cell) -> Cell {
+        let index = self.column(withIdentifier: column)
+        if index >= 0, let cell = view(atColumn: index, row: row, makeIfNecessary: false) as? Cell, cell.column == column {
+            return cell
+        }
+        if let cell = spareCells[column]?.popLast() as? Cell {
+            cell.prepareForReuse()
+            return cell
+        }
+        cellsMade += 1
+        return make(column)
     }
 
     /// Edit > Undo with the list (or the tree) in front: the core's last move, delete or junk, named in the menu

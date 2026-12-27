@@ -317,6 +317,9 @@ final class DeepDriver {
         }
         // taken in a turn of the run loop later
         try? await Task.sleep(nanoseconds: 50_000_000)
+        // the rows and their cells are used again: no window shows this many
+        if list.rowsMade > 400 { throw DeepError("the list made \(list.rowsMade) rows, the spare ones are not used again") }
+        if list.cellsMade > 4000 { throw DeepError("the list made \(list.cellsMade) cells, the spare ones are not used again") }
     }
 
     // ---- quiet ----
